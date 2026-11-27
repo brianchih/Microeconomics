@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holmström (1979) 道德風險與可觀察性｜互動式課程導讀教材</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for crisp LaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false}
+      ],
+      throwOnError: false
+    });"></script>
+
+  <!-- Desmos Graphing Calculator API v1.9 -->
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            academic: {
+              900: '#0f172a',
+              800: '#1e293b',
+              700: '#334155',
+              600: '#475569',
+              100: '#f1f5f9',
+              50: '#f8fafc',
+            },
+            navy: {
+              800: '#1e3a5f',
+              700: '#234876',
+              600: '#2c5a94',
+              50: '#eff6ff',
+            },
+            amberwarm: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              600: '#d97706',
+              800: '#92400e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #1e293b;
+      -webkit-font-smoothing: antialiased;
+    }
+    .desmos-container {
+      width: 100%;
+      height: 440px;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+    }
+    @media (min-width: 1024px) {
+      .desmos-container {
+        height: 500px;
+      }
+    }
+    .tab-btn-active {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      border-color: #1e3a5f;
+      box-shadow: 0 4px 6px -1px rgba(30, 58, 95, 0.2);
+    }
+    .tab-btn-inactive {
+      background-color: #ffffff;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .tab-btn-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部學術講義標頭 -->
+  <header class="bg-navy-800 text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-700 text-blue-200 text-xs font-medium tracking-wide mb-2">
+            <span>經典論文互動導讀講義</span>
+            <span>•</span>
+            <span>The Bell Journal of Economics (1979)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+            道德風險與可觀察性 <span class="text-blue-200 font-normal text-lg sm:text-xl block sm:inline">Moral Hazard and Observability</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base mt-1">
+            作者：Bengt Holmström（2016 年諾貝爾經濟學獎得主）｜契約理論與資訊經濟學奠基之作
+          </p>
+        </div>
+        <div class="bg-navy-700/70 border border-blue-400/20 rounded-xl p-3.5 text-xs sm:text-sm text-blue-100 max-w-md">
+          <p class="font-semibold text-white mb-1">💡 閱讀心法：數學只是精準的翻譯機</p>
+          <p class="leading-relaxed">
+            本講義將微積分與拉格朗日乘數轉化為白話直覺，並內建 <strong>Desmos 互動圖表</strong>，讓學生直接拖動滑桿感受「誘因與風險」的拉鋸。
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 分頁導覽列 (Tab Navigation) -->
+  <nav class="sticky top-0 z-30 bg-slate-100/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5" role="tablist">
+        <button id="tab-btn-1" onclick="switchTab(1)" role="tab" aria-selected="true"
+          class="tab-btn-active text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 flex flex-col">
+          <span class="text-xs opacity-80 font-medium">單元一｜第 1–2 節</span>
+          <span class="text-sm sm:text-base font-bold truncate">核心兩難與最適合約</span>
+        </button>
+
+        <button id="tab-btn-2" onclick="switchTab(2)" role="tab" aria-selected="false"
+          class="tab-btn-inactive text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 flex flex-col">
+          <span class="text-xs opacity-80 font-medium">單元二｜第 3 節</span>
+          <span class="text-sm sm:text-base font-bold truncate">保險為何有「自負額」？</span>
+        </button>
+
+        <button id="tab-btn-3" onclick="switchTab(3)" role="tab" aria-selected="false"
+          class="tab-btn-inactive text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 flex flex-col">
+          <span class="text-xs opacity-80 font-medium">單元三｜第 4–5 節</span>
+          <span class="text-sm sm:text-base font-bold truncate">資訊性原則與額外線索</span>
+        </button>
+
+        <button id="tab-btn-4" onclick="switchTab(4)" role="tab" aria-selected="false"
+          class="tab-btn-inactive text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 flex flex-col">
+          <span class="text-xs opacity-80 font-medium">單元四｜第 6–7 節</span>
+          <span class="text-sm sm:text-base font-bold truncate">進階延伸與課堂思辨</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主要內容區 -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+    <!-- ==================== 分頁 1：核心兩難與最適合約 ==================== -->
+    <section id="tab-panel-1" class="space-y-8">
+      <!-- 頂部老師帶讀提示 -->
+      <div class="bg-amberwarm-50 border-l-4 border-amberwarm-600 rounded-r-xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl leading-none">🎓</span>
+          <div>
+            <h2 class="font-bold text-amberwarm-800 text-base sm:text-lg">老師帶讀提示：先忘掉微積分，抓住「兩大目標的拔河」</h2>
+            <p class="text-slate-700 text-sm sm:text-base mt-1 leading-relaxed">
+              請先問學生一個問題：「如果你是餐廳老闆，你是願意給廚師每個月固定 5 萬元死薪水，還是底薪 2 萬＋依營業額抽成？」透過這個生活問題，帶出<strong>風險分擔</strong>與<strong>工作誘因</strong>無法兩全的根本矛盾。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心概念雙欄卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div class="inline-block px-2.5 py-1 rounded-lg bg-blue-50 text-navy-700 text-xs font-bold mb-3">理想烏托邦：First-best（第一佳解）</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">完美風險分擔（Risk Sharing）</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+            假設員工很討厭收入忽高忽低（風險趨避 $U'' < 0$），而老闆財力雄厚（風險中立 $G'' = 0$）。如果老闆<strong>看得到</strong>員工有沒有認真工作，最完美的合約就是「強制合約」：只要你認真，不管今天下雨沒客人還是大晴天爆滿，老闆都給你<strong>固定薪水 $s_\lambda(x) = \lambda^2$</strong>，所有營業額波動的風險都由老闆扛。
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 border border-slate-200">
+            <strong>經濟意義：</strong>風險交給最不怕風險的人（老闆）承擔，社會總福利達到最高點。
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div class="inline-block px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold mb-3">殘酷的現實：Second-best（次佳解）</div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">道德風險下的妥協（Moral Hazard）</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+            現實中，最終業績 $x = x(a, \theta)$ 同時取決於<strong>員工努力 $a$</strong> 與<strong>運氣 $\theta$</strong>，且老闆看不見 $a$。若給固定薪水，員工一定會偷懶（因為努力很辛苦 $V'(a)>0$）。老闆只好犧牲完美的風險分擔，讓薪水 $s(x)$ 隨業績波動，強迫員工承擔一部分運氣風險，換取他努力的動機。
+          </p>
+          <div class="bg-slate-50 rounded-xl p-3.5 text-xs sm:text-sm text-slate-700 border border-slate-200">
+            <strong>論文命題 1 & 推論 2：</strong>只要努力需要代價，次佳解的總福利必然<strong>嚴格低於</strong>第一佳解（這就是資訊不對稱的代價）。
+          </div>
+        </div>
+      </div>
+
+      <!-- 公式白話翻譯機 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 class="text-lg sm:text-xl font-bold text-navy-800 mb-4 flex items-center gap-2">
+          <span>🔍</span> 論文第 (7) 式白話翻譯機：獎金到底該怎麼發？
+        </h3>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-xl p-5 text-center shadow-inner">
+            <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Holmström (1979) Equation (7)</p>
+            <div class="text-lg sm:text-xl py-2 overflow-x-auto">
+              $$\frac{G'(x - s(x))}{U'(s(x))} = \lambda + \mu \cdot \frac{f_a(x, a)}{f(x, a)}$$
+            </div>
+            <p class="text-xs text-slate-300 mt-2">最適風險分擔比例 ＝ 基準線 $\lambda$ ＋ 誘因調整項</p>
+          </div>
+
+          <div class="lg:col-span-7 space-y-3 text-sm sm:text-base text-slate-700">
+            <div class="p-3.5 rounded-xl bg-blue-50/70 border border-blue-100">
+              <p class="font-bold text-navy-800">關鍵比率 $\dfrac{f_a(x,a)}{f(x,a)}$（概似比 Likelihood Ratio）的白話文：</p>
+              <p class="mt-1">
+                這不是用來嚇人的微積分，它的意思是：<strong>「看到最終業績 $x$ 之後，老闆有多強烈地推斷『你有認真工作』？」</strong>
+              </p>
+            </div>
+            <ul class="space-y-2 pl-1">
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>當業績 $x$ 很高，使 $f_a / f > 0$（代表努力時出現這業績的機率大幅上升）：薪水 $s(x)$ 必須<strong>高於</strong>固定薪資水準 $s_\lambda(x)$，給予超額獎金。</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-rose-600 font-bold">✕</span>
+                <span>當業績 $x$ 很差，使 $f_a / f < 0$（代表偷懶時特別容易出現這爛成績）：薪水 $s(x)$ 必須<strong>低於</strong> $s_\lambda(x)$，進行扣薪懲罰。</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desmos 互動模擬器 1：論文 Figure 1 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-navy-800 text-white text-xs font-semibold mb-1">Desmos 互動實驗室 1</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">重現論文 Figure 1：機器維修工的最適薪資曲線</h3>
+            <p class="text-slate-600 text-sm mt-1">
+              設定：老闆風險中立 $G(w)=w$，維修工效用 $U(w)=2\sqrt{w}$、努力成本 $V(a)=a^2$，機器正常運作時間 $x \sim \text{Exp}(1/a)$。
+            </p>
+          </div>
+          <!-- 快速情境按鈕 -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setDemo1Preset('paper')" class="px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs sm:text-sm font-medium hover:bg-navy-700 transition">
+              📌 論文基準解 ($a=0.5, \lambda=0.5$)
+            </button>
+            <button onclick="setDemo1Preset('highIncentive')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-300 text-xs sm:text-sm font-medium hover:bg-slate-200 transition">
+              🔥 提高誘因強度 ($\mu$ 變大)
+            </button>
+            <button onclick="setDemo1Preset('firstBest')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-300 text-xs sm:text-sm font-medium hover:bg-slate-200 transition">
+              🌈 零道德風險 ($\mu = 0$)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8">
+            <div id="desmos-1" class="desmos-container"></div>
+          </div>
+          <div class="lg:col-span-4 flex flex-col justify-between bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm space-y-4">
+            <div>
+              <h4 class="font-bold text-slate-900 mb-2">📊 圖形線條說明</h4>
+              <ul class="space-y-2.5 text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="w-3 h-3 rounded-full bg-blue-600 mt-1 shrink-0"></span>
+                  <span><strong>藍線（次佳解 $s(x)$）</strong>：$s(x) = \left[\lambda + \mu \frac{x-a}{a^2}\right]^2$。呈現「業績越好、獎金跳升越快」的凸函數。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-3 h-3 rounded-full bg-emerald-600 mt-1 shrink-0"></span>
+                  <span><strong>綠線（第一佳解 $s_\lambda(x)$）</strong>：$y = \lambda^2$。無道德風險時的固定薪水水平線。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-3 h-3 rounded-full bg-slate-500 mt-1 shrink-0"></span>
+                  <span><strong>灰虛線（業績機率密度）</strong>：$f(x,a) = \frac{1}{a}e^{-x/a}$。顯示機器壽命落在各區間的機率。</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-lg p-3.5 border border-slate-200">
+              <p class="font-bold text-navy-800 text-xs uppercase mb-1">💡 課堂觀察重點</p>
+              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                在論文基準解中，機器平均壽命 $x = 0.5$ 是分水嶺：當 $x < 0.5$ 時，因為發生機率高且維修工怕風險，扣薪幅度較溫和（最低仍有 $1/16$）；一旦 $x > 0.5$，獎金則快速攀升以激勵維修工。試著在左側拖動 <strong>$a$</strong> 或 <strong>$\mu$</strong> 觀察曲線如何扭轉！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：現實應用——為什麼保險都有「自負額」？ ==================== -->
+    <section id="tab-panel-2" class="hidden space-y-8">
+      <!-- 老師帶讀提示 -->
+      <div class="bg-amberwarm-50 border-l-4 border-amberwarm-600 rounded-r-xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl leading-none">🎓</span>
+          <div>
+            <h2 class="font-bold text-amberwarm-800 text-base sm:text-lg">老師帶讀提示：把抽象公式搬進「車險保單」</h2>
+            <p class="text-slate-700 text-sm sm:text-base mt-1 leading-relaxed">
+              第 3 節是整篇論文最接地氣的應用。請引導學生思考：如果保險公司推出「零自負額、全額理賠」的汽車全險，保戶開車會發生什麼事？Holmström 用第 (7) 式證明，為了防止保戶變粗心，保單在「出事那一瞬間」必須產生一個<strong>斷崖式的財務懲罰</strong>。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 混合分布與命題 2 解說 -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold mb-3">機率結構的特殊性</span>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">為什麼保險合約會「不連續跳躍」？</h3>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+            意外險的結果分布由兩部分組成（混合分布）：
+          </p>
+          <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+            <li class="p-3 bg-emerald-50/70 rounded-xl border border-emerald-100">
+              <strong>1. 平安無事 ($x = 0$)：</strong>機率集中在一點。保戶越小心開車 ($a$ 越大)，平安無事的機率就上升（$f_a(0,a) > 0$）。
+            </li>
+            <li class="p-3 bg-rose-50/70 rounded-xl border border-rose-100">
+              <strong>2. 發生車禍 ($x < 0$)：</strong>產生連續的損失金額 $x$。保戶越小心，出車禍的機率就下降（$f_a(x,a) < 0$）。
+            </li>
+          </ul>
+          <p class="text-slate-600 text-sm mt-4 leading-relaxed">
+            因為概似比 $f_a/f$ 在 $x=0$（正值）與 $x<0$（負值）之間發生符號反轉，根據第 (7) 式，保戶的最終財富 $s(x)$ 在 $x=0$ 處必然出現一個向下的落差 $d > 0$——這就是<strong>自負額（Deductible）</strong>！
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-navy-50 text-navy-700 text-xs font-bold mb-3">論文命題 2（Proposition 2）</span>
+            <h3 class="text-xl font-bold text-slate-900 mb-3">兩種不同性質的風險情境</h3>
+            <div class="bg-slate-900 text-white rounded-xl p-4 text-center mb-4">
+              $$s(x) = \begin{cases} k, & \text{if } x = 0 \text{（平安無事）} \\ k - d - t(x), & \text{if } x < 0 \text{（發生事故）} \end{cases}$$
+            </div>
+            <div class="space-y-3 text-sm text-slate-700">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-navy-800">情境 A：謹慎只影響「出事機率」，不影響「撞多嚴重」</p>
+                <p class="mt-1 text-slate-600">
+                  例如小心駕駛能降低發生碰撞的機率 $p(a)$，但一旦被撞，維修費分布 $g(x)$ 跟努力無關。此時在 $x<0$ 區間內，概似比 $p'(a)/p(a)$ 為常數，<strong>「純自負額（$t(x)=0$）」就是最適保單</strong>！超過自負額的部分保險公司全賠。
+                </p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-navy-800">情境 B：謹慎同時影響「出事機率」與「損失大小」</p>
+                <p class="mt-1 text-slate-600">
+                  例如開慢一點不僅較不易撞車，就算撞車也只是小擦傷而非全毀。此時除了固定自負額 $d$ 之外，保戶還需隨損失擴大承擔額外共付比例 $t(x) > 0$。
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desmos 互動模擬器 2：意外險自負額 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-navy-800 text-white text-xs font-semibold mb-1">Desmos 互動實驗室 2</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">意外險最適合約視覺化：觀察 $x=0$ 處的斷崖跳躍</h3>
+            <p class="text-slate-600 text-sm mt-1">
+              橫軸 $x$ 為事故損失（$x=0$ 平安無事，$x<0$ 代表損失金額），縱軸為保戶繳完保費後的最終財富 $s(x)$。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setDemo2Preset('pureDeductible')" class="px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs sm:text-sm font-medium hover:bg-navy-700 transition">
+              🛡️ 純自負額合約 ($d=2, t=0$)
+            </button>
+            <button onclick="setDemo2Preset('coinsurance')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-300 text-xs sm:text-sm font-medium hover:bg-slate-200 transition">
+              📉 自負額＋額外共付 ($d=2, t=0.25$)
+            </button>
+            <button onclick="setDemo2Preset('fullInsurance')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-300 text-xs sm:text-sm font-medium hover:bg-slate-200 transition">
+              ☁️ 無道德風險全險 ($d=0, t=0$)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8">
+            <div id="desmos-2" class="desmos-container"></div>
+          </div>
+          <div class="lg:col-span-4 flex flex-col justify-between bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm space-y-4">
+            <div>
+              <h4 class="font-bold text-slate-900 mb-2">📊 圖形關鍵點位解析</h4>
+              <ul class="space-y-2.5 text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="w-3 h-3 rounded-full bg-blue-600 mt-1 shrink-0"></span>
+                  <span><strong>藍點 $(0, k)$（實心）</strong>：平安無事時的財富水準 $k=10$。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-600 mt-1 shrink-0"></span>
+                  <span><strong>紅點 $(0, k-d)$（空心）與紅線</strong>：一旦發生事故（$x < 0$），財富立刻向下跳躍扣掉自負額 $d$。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-3 h-3 rounded-full bg-emerald-600 mt-1 shrink-0"></span>
+                  <span><strong>綠虛線 $y = k$</strong>：沒有道德風險時的理想全額理賠線。</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-lg p-3.5 border border-slate-200">
+              <p class="font-bold text-navy-800 text-xs uppercase mb-1">💡 課堂觀察重點</p>
+              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                請學生觀察 <strong>$x=0$ 處的垂直落差 $d$</strong>：只要紅線在 $x<0$ 是水平的（$t=0$），代表無論小擦撞（$x=-1$）或嚴重車禍（$x=-8$），保戶的最終財富都停留在 $k-d=8$，也就是<strong>風險全部由保險公司承擔，保戶只承擔「出事門檻」的激勵懲罰</strong>。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：全篇亮點——資訊性原則與額外線索 ==================== -->
+    <section id="tab-panel-3" class="hidden space-y-8">
+      <!-- 老師帶讀提示 -->
+      <div class="bg-amberwarm-50 border-l-4 border-amberwarm-600 rounded-r-xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl leading-none">🎓</span>
+          <div>
+            <h2 class="font-bold text-amberwarm-800 text-base sm:text-lg">老師帶讀提示：全篇靈魂——「過濾運氣」的藝術</h2>
+            <p class="text-slate-700 text-sm sm:text-base mt-1 leading-relaxed">
+              第 4–5 節提出了契約理論史上最著名的<strong>「資訊性原則（Informativeness Principle）」</strong>。核心直覺非常簡單：如果業績不好可能是「員工偷懶」或「大環境景氣差」，那麼任何能幫老闆區分這兩者的線索 $y$，哪怕非常模糊、充滿雜訊，只要免費取得，寫進合約裡一定讓<strong>老闆與員工雙贏</strong>！
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 充分統計量與資訊性原則卡片 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">論文命題 3（Proposition 3）：Informativeness Principle</span>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900">什麼時候額外訊號 $y$ 有價值？</h3>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+              假設除了最終業績 $x$ 之外，雙方還能觀察到另一個訊號 $y$（例如：零件故障報告、同業平均業績、客戶滿意度）。合約該不該把 $y$ 納進來？
+            </p>
+            <div class="p-4 rounded-xl bg-navy-50 border border-blue-200 text-navy-900">
+              <p class="font-bold text-base sm:text-lg mb-1">黃金法則（必要且充分條件）：</p>
+              <p class="text-sm sm:text-base leading-relaxed">
+                <strong>「只要最終業績 $x$ 不是推斷努力程度 $a$ 的『充分統計量（Sufficient Statistic）』——也就是說，訊號 $y$ 還能提供哪怕一丁點關於 $a$ 的額外線索——那麼在零成本下，把 $y$ 納入合約一定能創造嚴格柏拉圖改善（雙方都變好）！」</strong>
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-slate-900 text-white rounded-xl p-5 space-y-3">
+            <p class="text-xs text-slate-400 uppercase tracking-wider">無資訊性條件（Noninformativeness, Eq. 17）</p>
+            <div class="text-base sm:text-lg text-center py-2 overflow-x-auto">
+              $$f(x, y; a) = g(x, y) \cdot h(x, a)$$
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              <strong>白話解讀：</strong>如果聯合機率可以拆解成「跟努力 $a$ 無關的純雜訊 $g(x,y)$」乘上「只跟業績 $x$ 有關的 $h(x,a)$」，代表 $y$ 只是純隨機擲骰子，對判斷努力毫無幫助，不應放進合約（避免讓員工多扛無謂風險）。<strong>只要上式不成立，$y$ 就有價值！</strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 雙零件維修工例子 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mb-3">🔧 進階案例解析：雙零件機器維修工（論文第 4 節）</h3>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+          延續單元一的維修工故事，現在機器有<strong>兩個獨立零件</strong>，任何一個壞掉機器就會停擺（故障率相加）：
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-navy-800 mb-1">1. 維修工負責的零件 ($y = 0$)</div>
+            <p class="text-slate-600">故障率為 $1/a$。維修工越努力 ($a$ 越大)，這個零件越不容易壞。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-bold text-navy-800 mb-1">2. 外部不可控零件 ($y = 1$)</div>
+            <p class="text-slate-600">故障率為 $1/k$（例如台電跳電或原廠瑕疵），維修工再努力也無法控制。</p>
+          </div>
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="font-bold text-emerald-900 mb-1">3. 事後拆機報告的威力</div>
+            <p class="text-emerald-800">當老闆能查明故障原因 $y \in \{0, 1\}$ 時，若發現是外部零件壞掉 ($y=1$)，就不該無辜扣維修工薪水！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Desmos 互動模擬器 3：論文 Figure 2 -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-navy-800 text-white text-xs font-semibold mb-1">Desmos 互動實驗室 3</span>
+            <h3 class="text-lg sm:text-xl font-bold text-slate-900">重現論文 Figure 2：有監控訊號 $y$ vs. 無監控訊號</h3>
+            <p class="text-slate-600 text-sm mt-1">
+              比較查明外部故障 $s(x,1)$、查明內部故障 $s(x,0)$，以及沒有監控資訊時的單一合約 $s(x)$。
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setDemo3Preset('noisyEnv')" class="px-3 py-1.5 rounded-lg bg-navy-800 text-white text-xs sm:text-sm font-medium hover:bg-navy-700 transition">
+              🌪️ 外部雜訊大 ($k = 0.5$)
+            </button>
+            <button onclick="setDemo3Preset('moderateEnv')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-300 text-xs sm:text-sm font-medium hover:bg-slate-200 transition">
+              ⚖️ 中度外部風險 ($k = 1.5$)
+            </button>
+            <button onclick="setDemo3Preset('safeEnv')" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-300 text-xs sm:text-sm font-medium hover:bg-slate-200 transition">
+              ☀️ 外部幾乎不壞 ($k = 10$)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8">
+            <div id="desmos-3" class="desmos-container"></div>
+          </div>
+          <div class="lg:col-span-4 flex flex-col justify-between bg-slate-50 rounded-xl p-4 border border-slate-200 text-sm space-y-4">
+            <div>
+              <h4 class="font-bold text-slate-900 mb-2">📊 三條薪資曲線對照</h4>
+              <ul class="space-y-2.5 text-slate-700">
+                <li class="flex items-start gap-2">
+                  <span class="w-3 h-3 rounded-full bg-emerald-600 mt-1 shrink-0"></span>
+                  <span><strong>綠線 $s(x, 1)$（外部不可控故障）</strong>：薪水最高！因為證明不是維修工的錯，給予較高保障。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-3 h-3 rounded-full bg-blue-600 mt-1 shrink-0"></span>
+                  <span><strong>藍線 $s(x, 0)$（負責零件故障）</strong>：曲線整體向右平移（同一業績下領較少），精準針對責任歸屬獎懲。</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="w-3 h-3 rounded-full bg-rose-500 mt-1 shrink-0"></span>
+                  <span><strong>紅虛線 $s(x)$（無監控單一合約）</strong>：因為分不清誰的錯，低業績時誤傷好人，高業績時又被迫給更高獎金（$\mu_1 > \mu_2$），激勵成本大幅上升！</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-white rounded-lg p-3.5 border border-slate-200">
+              <p class="font-bold text-navy-800 text-xs uppercase mb-1">💡 課堂觀察重點</p>
+              <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                點擊上方 <strong>「外部幾乎不壞 ($k=10$)」</strong> 或拖動滑桿把 $k$ 拉大，學生會看到紅虛線 $s(x)$ 逐漸向藍線 $s(x,0)$ 靠攏——因為外部風險趨近於零時，機器壞掉幾乎肯定就是維修工的責任，額外調查的邊際價值就變小了！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 4：進階延伸與課堂互動討論 ==================== -->
+    <section id="tab-panel-4" class="hidden space-y-8">
+      <!-- 老師帶讀提示 -->
+      <div class="bg-amberwarm-50 border-l-4 border-amberwarm-600 rounded-r-xl p-4 sm:p-5 shadow-sm">
+        <div class="flex items-start gap-3">
+          <span class="text-2xl leading-none">🎓</span>
+          <div>
+            <h2 class="font-bold text-amberwarm-800 text-base sm:text-lg">老師帶讀提示：從理論走向管理實務與制度設計</h2>
+            <p class="text-slate-700 text-sm sm:text-base mt-1 leading-relaxed">
+              最後兩節（第 6–7 節）把模型推向更真實的組織情境：當員工比老闆更懂前線難度時怎麼辦？如果監控需要花錢又該如何取捨？建議用下方的<strong>制度工具箱</strong>與<strong>三題隨堂思辨題</strong>與學生展開互動討論。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 第 6–7 節精華整理 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-blue-100 text-navy-800 flex items-center justify-center font-bold text-lg mb-3">1</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">事前資訊不對稱（第 6 節）</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            業務員出門跑客戶前，往往先觀察到今天市場好不好做（訊號 $z$），才決定要付出多少努力 $a(z)$。Holmström 證明在這個更複雜的情境下，<strong>資訊性原則依然成立</strong>：只要外部訊號 $y$ 能輔助判斷不同難度下的努力程度，納入合約依然有益。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-lg mb-3">2</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">條件式稽核（Conditional Monitoring）</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            第 5 節末段指出，實務上取得訊號 $y$ 需要成本。因此企業常設計「條件式資訊系統」：<strong>平常業績達標 ($x > \bar{x}$) 時完全不查，只有業績低於門檻 ($x \le \bar{x}$) 時才啟動專案稽核</strong>。這能大幅省下監控費用，同時保留威嚇偷懶的效果。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-lg mb-3">3</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">相對績效與隱性合約</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            為什麼大企業評估 CEO 績效時，要把公司股價 ($x$) 與同業指數 ($y$) 比較？因為同業表現能過濾產業景氣雜訊。此外，許多內部勞動合約雖未明文寫出所有指標，但企業基於<strong>勞動市場聲譽</strong>會履行這些隱性評核標準（註腳 19）。
+          </p>
+        </div>
+      </div>
+
+      <!-- 課堂互動思辨題（可點擊展開解析） -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+        <div class="mb-5">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-navy-800 text-white text-xs font-semibold mb-1">課堂互動討論區</span>
+          <h3 class="text-xl font-bold text-slate-900">隨堂思辨與案例挑戰（點擊選項或按鈕查看經濟學解析）</h3>
+          <p class="text-slate-600 text-sm mt-1">適合投影在教室大螢幕上，先讓學生舉手表決或分組討論 2 分鐘，再點擊展開解析。</p>
+        </div>
+
+        <div class="space-y-6">
+          <!-- 問題 1 -->
+          <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/60">
+            <p class="font-bold text-slate-900 text-base sm:text-lg mb-3">
+              Q1. 既然命題 3 說「任何帶有資訊的訊號 $y$ 都能創造雙贏」，為什麼現實中老闆不在每位員工頭頂裝 24 小時監視器？
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+              <button onclick="selectQuizOption(1, 'A')" id="q1-opt-A" class="quiz-opt text-left p-3 rounded-lg bg-white border border-slate-300 hover:border-navy-600 text-sm transition">
+                A. 因為監視器拍到的畫面屬於「無資訊性」純雜訊
+              </button>
+              <button onclick="selectQuizOption(1, 'B')" id="q1-opt-B" class="quiz-opt text-left p-3 rounded-lg bg-white border border-slate-300 hover:border-navy-600 text-sm transition">
+                B. 因為命題 3 假設「資訊獲取與合約執行零成本」，實務上監控成本與反感會抵銷效益
+              </button>
+            </div>
+            <button onclick="toggleAnswer(1)" class="text-xs sm:text-sm font-semibold text-navy-700 hover:text-navy-900 underline">
+              顯示 / 隱藏完整教學解析
+            </button>
+            <div id="ans-1" class="hidden mt-3 p-4 rounded-xl bg-white border border-blue-200 text-sm text-slate-700 leading-relaxed">
+              <p class="font-bold text-emerald-700 mb-1">✓ 正確觀念：B（資訊成本與制度設計的權衡）</p>
+              <p>
+                在論文第 87 頁中，Holmström 特別強調命題 3 成立的前提是 <em>"if costlessly obtained and administered into the contract"</em>（若零成本取得並寫入合約）。當監控設備、數據分析或員工心理反彈的成本過高時，企業就會改用<strong>「隨機抽查」</strong>或<strong>「業績低於門檻才稽核」</strong>來節省成本。
+              </p>
+            </div>
+          </div>
+
+          <!-- 問題 2 -->
+          <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/60">
+            <p class="font-bold text-slate-900 text-base sm:text-lg mb-3">
+              Q2. 某半導體公司董事會決定：執行長（CEO）的年終獎金不僅取決於自家公司獲利 $x$，還必須減去「同業平均獲利指數 $y$」。這背後體現了論文的哪個核心概念？
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+              <button onclick="selectQuizOption(2, 'A')" id="q2-opt-A" class="quiz-opt text-left p-3 rounded-lg bg-white border border-slate-300 hover:border-navy-600 text-sm transition">
+                A. 自家獲利 $x$ 不是推斷 CEO 努力的「充分統計量」，$y$ 可過濾景氣共同風險
+              </button>
+              <button onclick="selectQuizOption(2, 'B')" id="q2-opt-B" class="quiz-opt text-left p-3 rounded-lg bg-white border border-slate-300 hover:border-navy-600 text-sm transition">
+                B. 為了讓 CEO 承擔更多總體經濟景氣風險，達到第一佳解
+              </button>
+            </div>
+            <button onclick="toggleAnswer(2)" class="text-xs sm:text-sm font-semibold text-navy-700 hover:text-navy-900 underline">
+              顯示 / 隱藏完整教學解析
+            </button>
+            <div id="ans-2" class="hidden mt-3 p-4 rounded-xl bg-white border border-blue-200 text-sm text-slate-700 leading-relaxed">
+              <p class="font-bold text-emerald-700 mb-1">✓ 正確觀念：A（相對績效評估與充分統計量）</p>
+              <p>
+                這正是<strong>資訊性原則</strong>在公司治理最經典的應用！晶圓代工或記憶體產業受全球景氣循環影響極大。如果只看自家獲利 $x$，景氣好時平庸的 CEO 也能領高薪，景氣差時努力的 CEO 卻被懲罰。納入同業表現 $y$ 後，就能把「大環境好壞」從績效中剝離，降低 CEO 承擔的無謂風險，同時精準獎勵真正跑贏大盤的努力。
+              </p>
+            </div>
+          </div>
+
+          <!-- 問題 3 -->
+          <div class="border border-slate-200 rounded-xl p-5 bg-slate-50/60">
+            <p class="font-bold text-slate-900 text-base sm:text-lg mb-3">
+              Q3. 近年產險公司推出「UBI 駕駛行為計費車險」（在車上裝設感測器記錄急煞車、超速與夜間行駛頻率，表現良好者保費打折），這如何同時連結本論文的第 3 節與第 5 節？
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mb-3">
+              <button onclick="selectQuizOption(3, 'A')" id="q3-opt-A" class="quiz-opt text-left p-3 rounded-lg bg-white border border-slate-300 hover:border-navy-600 text-sm transition">
+                A. 感測器提供了關於預防努力 $a$ 的新訊號 $y$，緩解車險道德風險並降低保戶自負額負擔
+              </button>
+              <button onclick="selectQuizOption(3, 'B')" id="q3-opt-B" class="quiz-opt text-left p-3 rounded-lg bg-white border border-slate-300 hover:border-navy-600 text-sm transition">
+                B. 感測器消除了車禍發生的隨機性，使保險公司不再需要計算機率分布
+              </button>
+            </div>
+            <button onclick="toggleAnswer(3)" class="text-xs sm:text-sm font-semibold text-navy-700 hover:text-navy-900 underline">
+              顯示 / 隱藏完整教學解析
+            </button>
+            <div id="ans-3" class="hidden mt-3 p-4 rounded-xl bg-white border border-blue-200 text-sm text-slate-700 leading-relaxed">
+              <p class="font-bold text-emerald-700 mb-1">✓ 正確觀念：A（科技降低監控成本，釋放資訊價值）</p>
+              <p>
+                過去保險公司只能觀察「有沒有出險 ($x$)」，所以必須靠高自負額（第 3 節）來約束駕駛。如今透過低成本物聯網感測器取得駕駛行為訊號 $y$（第 5 節），保險公司能更直接觀察到預防努力 $a$，因此可以減少對粗糙自負額的依賴，為謹慎駕駛提供更優惠且風險分擔更好的保單！
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 底部上一頁 / 下一頁導覽按鈕 -->
+    <div class="mt-10 pt-6 border-t border-slate-200 flex items-center justify-between">
+      <button id="prev-btn" onclick="navigateTab(-1)"
+        class="px-5 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-medium text-sm sm:text-base hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+        <span>←</span>
+        <span>上一單元</span>
+      </button>
+
+      <div class="text-xs sm:text-sm text-slate-500 font-medium">
+        第 <span id="current-step-num" class="text-navy-800 font-bold">1</span> / 4 單元
+      </div>
+
+      <button id="next-btn" onclick="navigateTab(1)"
+        class="px-5 py-2.5 rounded-xl bg-navy-800 text-white font-medium text-sm sm:text-base hover:bg-navy-700 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2 shadow-sm">
+        <span>下一單元</span>
+        <span>→</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-slate-900 text-slate-400 text-xs sm:text-sm py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p>參考文獻：Holmström, B. (1979). "Moral Hazard and Observability." <em>The Bell Journal of Economics</em>, 10(1), 74–91.</p>
+      <p>互動式經濟學課程導讀教材</p>
+    </div>
+  </footer>
+
+  <script>
+    // 全域狀態管理
+    let currentTab = 1;
+    const totalTabs = 4;
+    let calc1 = null;
+    let calc2 = null;
+    let calc3 = null;
+
+    // 初始化 Desmos 計算機實例
+    function initDesmosCalculators() {
+      if (typeof Desmos === 'undefined') {
+        ['desmos-1', 'desmos-2', 'desmos-3'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.innerHTML = `
+              <div class="h-full flex flex-col items-center justify-center p-6 text-center bg-slate-50 text-slate-600">
+                <p class="font-bold text-slate-800 mb-1">⚠️ Desmos 繪圖引擎暫時無法連線</p>
+                <p class="text-sm">請確認網路連線狀態，或重新整理頁面以載入互動式數學圖表。</p>
+              </div>
+            `;
+          }
+        });
+        return;
+      }
+
+      // 1. 初始化 Desmos 1（論文 Figure 1：機器維修工基礎模型）
+      const el1 = document.getElementById('desmos-1');
+      if (el1) {
+        calc1 = Desmos.GraphingCalculator(el1, {
+          expressions: true,
+          settingsMenu: false,
+          zoomButtons: true,
+          expressionsCollapsed: false
+        });
+        setDemo1Preset('paper');
+      }
+
+      // 2. 初始化 Desmos 2（第 3 節：意外險自負額模型）
+      const el2 = document.getElementById('desmos-2');
+      if (el2) {
+        calc2 = Desmos.GraphingCalculator(el2, {
+          expressions: true,
+          settingsMenu: false,
+          zoomButtons: true,
+          expressionsCollapsed: false
+        });
+        setDemo2Preset('pureDeductible');
+      }
+
+      // 3. 初始化 Desmos 3（論文 Figure 2：雙零件監控模型）
+      const el3 = document.getElementById('desmos-3');
+      if (el3) {
+        calc3 = Desmos.GraphingCalculator(el3, {
+          expressions: true,
+          settingsMenu: false,
+          zoomButtons: true,
+          expressionsCollapsed: false
+        });
+        setDemo3Preset('noisyEnv');
+      }
+    }
+
+    // Desmos 1 情境預設
+    function setDemo1Preset(mode) {
+      if (!calc1) return;
+      calc1.setBlank();
+
+      let aVal = 0.5;
+      let lambdaVal = 0.5;
+      let muVal = 0.125;
+
+      if (mode === 'paper') {
+        aVal = 0.5;
+        lambdaVal = 0.5;
+        muVal = 0.125; // a^3
+      } else if (mode === 'highIncentive') {
+        aVal = 0.65;
+        lambdaVal = 0.5;
+        muVal = 0.275; // 較高的激勵乘數
+      } else if (mode === 'firstBest') {
+        aVal = 1.0;
+        lambdaVal = 0.5;
+        muVal = 0; // 無道德風險時 mu = 0
+      }
+
+      calc1.setExpressions([
+        { id: 'a', latex: `a=${aVal}`, sliderBounds: { min: 0.2, max: 1.5, step: 0.05 } },
+        { id: 'lambda', latex: `\\lambda=${lambdaVal}`, sliderBounds: { min: 0.1, max: 1.2, step: 0.05 } },
+        { id: 'mu', latex: `\\mu=${muVal}`, sliderBounds: { min: 0, max: 0.6, step: 0.005 } },
+        {
+          id: 'second_best',
+          latex: 'y=\\left(\\lambda+\\mu\\cdot\\frac{x-a}{a^{2}}\\right)^{2}\\left\\{x\\ge0\\right\\}',
+          color: '#2563eb',
+          lineWidth: 3
+        },
+        {
+          id: 'first_best',
+          latex: 'y=\\lambda^{2}\\left\\{x\\ge0\\right\\}',
+          color: '#059669',
+          lineWidth: 2.5
+        },
+        {
+          id: 'density',
+          latex: 'y=\\frac{1}{a}e^{-\\frac{x}{a}}\\left\\{x\\ge0\\right\\}',
+          color: '#64748b',
+          lineStyle: Desmos.Styles.DASHED,
+          lineWidth: 2
+        },
+        {
+          id: 'mean_point',
+          latex: '(a, \\lambda^2)',
+          color: '#dc2626',
+          pointSize: 9,
+          label: '分水嶺 (x=a)',
+          showLabel: true
+        }
+      ]);
+
+      calc1.setMathBounds({
+        left: -0.15,
+        right: 2.2,
+        bottom: -0.15,
+        top: 2.3
+      });
+    }
+
+    // Desmos 2 情境預設（意外險自負額）
+    function setDemo2Preset(mode) {
+      if (!calc2) return;
+      calc2.setBlank();
+
+      let kVal = 10;
+      let dVal = 2;
+      let tVal = 0;
+
+      if (mode === 'pureDeductible') {
+        dVal = 2;
+        tVal = 0;
+      } else if (mode === 'coinsurance') {
+        dVal = 2;
+        tVal = 0.25;
+      } else if (mode === 'fullInsurance') {
+        dVal = 0;
+        tVal = 0;
+      }
+
+      calc2.setExpressions([
+        { id: 'k', latex: `k=${kVal}`, sliderBounds: { min: 5, max: 15, step: 0.5 } },
+        { id: 'd', latex: `d=${dVal}`, sliderBounds: { min: 0, max: 5, step: 0.2 } },
+        { id: 't', latex: `t=${tVal}`, sliderBounds: { min: 0, max: 0.8, step: 0.05 } },
+        {
+          id: 'full_ins',
+          latex: 'y=k\\left\\{-10\\le x\\le0\\right\\}',
+          color: '#059669',
+          lineStyle: Desmos.Styles.DASHED,
+          lineWidth: 2
+        },
+        {
+          id: 'accident_payoff',
+          latex: 'y=k-d+t\\cdot x\\left\\{-10\\le x<0\\right\\}',
+          color: '#dc2626',
+          lineWidth: 3
+        },
+        {
+          id: 'safe_point',
+          latex: '(0, k)',
+          color: '#2563eb',
+          pointStyle: Desmos.Styles.POINT,
+          pointSize: 10,
+          label: '平安無事 (0, k)',
+          showLabel: true
+        },
+        {
+          id: 'jump_point',
+          latex: '(0, k-d)',
+          color: '#dc2626',
+          pointStyle: Desmos.Styles.OPEN,
+          pointSize: 10,
+          label: '出事跳躍落差 d',
+          showLabel: true
+        }
+      ]);
+
+      calc2.setMathBounds({
+        left: -10.5,
+        right: 2.2,
+        bottom: 2,
+        top: 12.5
+      });
+    }
+
+    // Desmos 3 情境預設（論文 Figure 2 雙零件監控模型）
+    function setDemo3Preset(mode) {
+      if (!calc3) return;
+      calc3.setBlank();
+
+      let kVal = 0.5;
+      if (mode === 'noisyEnv') kVal = 0.5;
+      else if (mode === 'moderateEnv') kVal = 1.5;
+      else if (mode === 'safeEnv') kVal = 10;
+
+      calc3.setExpressions([
+        { id: 'a', latex: 'a=0.5', sliderBounds: { min: 0.2, max: 1.2, step: 0.05 } },
+        { id: 'lambda', latex: '\\lambda=0.5', sliderBounds: { min: 0.1, max: 1.2, step: 0.05 } },
+        { id: 'k', latex: `k=${kVal}`, sliderBounds: { min: 0.2, max: 12, step: 0.1 } },
+        { id: 'mu1', latex: '\\mu_{1}=a^{3}\\left(1+\\frac{a}{k}\\right)^{2}' },
+        { id: 'mu2', latex: '\\mu_{2}=a^{3}\\left(1+\\frac{a}{k}\\right)' },
+        {
+          id: 's_x_1',
+          latex: 'y=\\left(\\lambda+\\mu_{2}\\cdot\\frac{x}{a^{2}}\\right)^{2}\\left\\{x\\ge0\\right\\}',
+          color: '#059669',
+          lineWidth: 3
+        },
+        {
+          id: 's_x_0',
+          latex: 'y=\\left(\\lambda+\\mu_{2}\\cdot\\left(\\frac{x}{a^{2}}-\\frac{1}{a}\\right)\\right)^{2}\\left\\{x\\ge0\\right\\}',
+          color: '#2563eb',
+          lineWidth: 3
+        },
+        {
+          id: 's_x_nomonitor',
+          latex: 'y=\\left(\\lambda+\\mu_{1}\\cdot\\left(\\frac{x}{a^{2}}-\\frac{k}{a(a+k)}\\right)\\right)^{2}\\left\\{x\\ge0\\right\\}',
+          color: '#ef4444',
+          lineStyle: Desmos.Styles.DASHED,
+          lineWidth: 2.5
+        }
+      ]);
+
+      calc3.setMathBounds({
+        left: -0.15,
+        right: 1.8,
+        bottom: -0.1,
+        top: 2.5
+      });
+    }
+
+    // 分頁切換與 Desmos resize() 修正
+    function switchTab(tabIndex) {
+      if (tabIndex < 1 || tabIndex > totalTabs) return;
+      currentTab = tabIndex;
+
+      for (let i = 1; i <= totalTabs; i++) {
+        const panel = document.getElementById(`tab-panel-${i}`);
+        const btn = document.getElementById(`tab-btn-${i}`);
+        if (i === tabIndex) {
+          panel.classList.remove('hidden');
+          btn.classList.remove('tab-btn-inactive');
+          btn.classList.add('tab-btn-active');
+          btn.setAttribute('aria-selected', 'true');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('tab-btn-active');
+          btn.classList.add('tab-btn-inactive');
+          btn.setAttribute('aria-selected', 'false');
+        }
+      }
+
+      // 更新底部導覽狀態
+      document.getElementById('current-step-num').textContent = currentTab;
+      document.getElementById('prev-btn').disabled = (currentTab === 1);
+      document.getElementById('next-btn').disabled = (currentTab === totalTabs);
+
+      // 關鍵：切換顯示容器後強制重新計算 Desmos 尺寸，避免跑版
+      setTimeout(() => {
+        if (currentTab === 1 && calc1) calc1.resize();
+        if (currentTab === 2 && calc2) calc2.resize();
+        if (currentTab === 3 && calc3) calc3.resize();
+      }, 30);
+
+      // 平滑捲動至分頁頂部
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function navigateTab(delta) {
+      switchTab(currentTab + delta);
+    }
+
+    // 隨堂思辨題互動邏輯
+    function selectQuizOption(qNum, opt) {
+      const btnA = document.getElementById(`q${qNum}-opt-A`);
+      const btnB = document.getElementById(`q${qNum}-opt-B`);
+      const ansBox = document.getElementById(`ans-${qNum}`);
+
+      // 重設樣式
+      [btnA, btnB].forEach(b => {
+        b.classList.remove('ring-2', 'ring-emerald-500', 'bg-emerald-50', 'ring-rose-500', 'bg-rose-50');
+      });
+
+      const correctMap = { 1: 'B', 2: 'A', 3: 'A' };
+      const chosenBtn = document.getElementById(`q${qNum}-opt-${opt}`);
+
+      if (opt === correctMap[qNum]) {
+        chosenBtn.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-50');
+      } else {
+        chosenBtn.classList.add('ring-2', 'ring-rose-500', 'bg-rose-50');
+      }
+
+      ansBox.classList.remove('hidden');
+    }
+
+    function toggleAnswer(qNum) {
+      const ansBox = document.getElementById(`ans-${qNum}`);
+      ansBox.classList.toggle('hidden');
+    }
+
+    // 視窗載入完成後初始化
+    window.addEventListener('load', () => {
+      initDesmosCalculators();
+      switchTab(1);
+    });
+  </script>
+</body>
+</html>
