@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Holmström (1979) 道德風險與可觀察性｜生活化故事與情境劇場導讀</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Noto Sans TC & Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif'],
+          },
+          colors: {
+            paper: {
+              bg: '#FAF8F5',
+              card: '#FFFFFF',
+              warm: '#F4EFE6',
+              border: '#E5DEC9',
+            },
+            ink: {
+              900: '#1E293B',
+              700: '#334155',
+              500: '#64748B',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+    }
+    .story-quote {
+      border-left: 4px solid #D97706;
+      background-color: #FFFBEB;
+    }
+    .nav-pill-active {
+      background-color: #1E293B;
+      color: #FAF8F5;
+      border-color: #1E293B;
+      box-shadow: 0 4px 10px rgba(30, 41, 59, 0.15);
+    }
+    .nav-pill-inactive {
+      background-color: #FFFFFF;
+      color: #475569;
+      border-color: #E5DEC9;
+    }
+    .nav-pill-inactive:hover {
+      background-color: #F4EFE6;
+      color: #1E293B;
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部專題雜誌風標頭 -->
+  <header class="bg-ink-900 text-paper-bg border-b border-stone-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-medium tracking-wider mb-3">
+            <span>經濟學故事劇場</span>
+            <span>•</span>
+            <span>無微積分純白話深度導讀</span>
+          </div>
+          <h1 class="font-serif text-2xl sm:text-4xl font-bold tracking-tight text-white leading-snug">
+            看不見的努力，該怎麼寫進合約裡？
+          </h1>
+          <p class="text-stone-300 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+            透過五個貼近日常生活的商業與職場故事，完整拆解 2016 年諾貝爾經濟學獎得主 Bengt Holmström (1979)《道德風險與可觀察性》各章節的核心精神。
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3 shrink-0">
+          <a id="top-guide-link" href="holmstrom_1979_guide.html#unit1"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shadow-md transition-all">
+            <span>📐 返回數理與 Desmos 互動版</span>
+            <span>→</span>
+          </a>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl px-3.5 py-2.5 text-xs text-stone-200 max-w-xs">
+            <p class="leading-relaxed">
+              💡 <strong>雙教材連動：</strong>本頁完全拿掉微積分與函數圖形，專注於人物心理與合約博弈；點擊上方按鈕可隨時跳回對應的數學圖形單元。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 黏性章節分頁導覽列 -->
+  <nav class="sticky top-0 z-30 bg-paper-bg/95 backdrop-blur border-b border-paper-border shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2" role="tablist">
+        <button id="tab-btn-1" onclick="switchPage(1, true)" role="tab" aria-selected="true"
+          class="nav-pill-active text-left px-3 py-2.5 rounded-xl border transition-all flex flex-col">
+          <span class="text-[11px] opacity-75 font-medium">故事一｜第 1–2 節基礎</span>
+          <span class="text-xs sm:text-sm font-bold truncate">手搖飲店老闆的兩難</span>
+        </button>
+
+        <button id="tab-btn-2" onclick="switchPage(2, true)" role="tab" aria-selected="false"
+          class="nav-pill-inactive text-left px-3 py-2.5 rounded-xl border transition-all flex flex-col">
+          <span class="text-[11px] opacity-75 font-medium">故事二｜第 2 節 Figure 1</span>
+          <span class="text-xs sm:text-sm font-bold truncate">精密機台維修師老林</span>
+        </button>
+
+        <button id="tab-btn-3" onclick="switchPage(3, true)" role="tab" aria-selected="false"
+          class="nav-pill-inactive text-left px-3 py-2.5 rounded-xl border transition-all flex flex-col">
+          <span class="text-[11px] opacity-75 font-medium">故事三｜第 3 節車險</span>
+          <span class="text-xs sm:text-sm font-bold truncate">新車車主小美與自負額</span>
+        </button>
+
+        <button id="tab-btn-4" onclick="switchPage(4, true)" role="tab" aria-selected="false"
+          class="nav-pill-inactive text-left px-3 py-2.5 rounded-xl border transition-all flex flex-col">
+          <span class="text-[11px] opacity-75 font-medium">故事四｜第 4–5 節資訊性</span>
+          <span class="text-xs sm:text-sm font-bold truncate">雙零件故障與 CEO 獎金</span>
+        </button>
+
+        <button id="tab-btn-5" onclick="switchPage(5, true)" role="tab" aria-selected="false"
+          class="nav-pill-inactive text-left px-3 py-2.5 rounded-xl border transition-all flex flex-col col-span-2 sm:col-span-1">
+          <span class="text-[11px] opacity-75 font-medium">故事五｜第 6–7 節延伸</span>
+          <span class="text-xs sm:text-sm font-bold truncate">暴雨外送員與條件稽核</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 故事主舞台 -->
+  <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- ==================== 分頁一 (#story1)：手搖飲店老闆陳哥與店長阿哲 ==================== -->
+    <section id="page-1" class="fade-in space-y-8">
+      <!-- 章節標題卡 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paper-border shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-amber-700 uppercase tracking-wider mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-amber-100">故事一｜對應論文第 1–2 節基礎</span>
+          <span>核心概念：風險分擔 vs. 工作誘因（第一佳解 vs. 次佳解）</span>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 mb-4">
+          手搖飲店老闆陳哥與店長阿哲 — 為什麼不能只給固定死薪水？
+        </h2>
+        <p class="text-ink-700 text-base sm:text-lg leading-relaxed">
+          所有委託代理問題，都始於一個再平凡不過的場景：<strong>「一個人出錢當老闆，請另一個人幫忙顧店。」</strong>當老闆轉身離開、看不見員工的一舉一動時，薪水合約該怎麼設計，才不會讓雙方都吃虧？
+        </p>
+      </div>
+
+      <!-- 故事背景與角色設定 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-paper-warm rounded-2xl p-6 border border-paper-border">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-3xl">🧑‍💼</span>
+            <div>
+              <h3 class="font-bold text-lg text-ink-900">委託人（Principal）：老闆「陳哥」</h3>
+              <p class="text-xs text-ink-500">角色設定：出資開店、同時擁有多家分店（風險承擔能力較強）</p>
+            </div>
+          </div>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            陳哥在大學商圈開了一家手搖飲店，因為還要顧其他生意，決定聘請一位店長全權打理。店裡的最終營業額，同時取決於兩件事：<strong>「阿哲是否用心研發新品、熱情招呼客人（努力 $a$）」</strong>，以及<strong>「天氣晴雨與商圈人流變化（運氣 $\theta$）」</strong>。陳哥最頭痛的是：他每天只能看到結帳機的營業額數字，卻看不到阿哲上班時到底有沒有認真。
+          </p>
+        </div>
+
+        <div class="bg-paper-warm rounded-2xl p-6 border border-paper-border">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="text-3xl">🧑‍🍳</span>
+            <div>
+              <h3 class="font-bold text-lg text-ink-900">代理人（Agent）：店長「阿哲」</h3>
+              <p class="text-xs text-ink-500">角色設定：要繳房貸養家、討厭收入忽高忽低（風險趨避者）</p>
+            </div>
+          </div>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            阿哲手腳俐落、很會招呼學生客人，但他每個月有固定的房貸與家庭開銷，非常害怕收入不穩定。同時，阿哲也是個普通人——<strong>認真搖飲料、擦拭吧台、對每個客人微笑是很花力氣的（努力有負效用）</strong>；如果不管怎麼做領的錢都一樣，躲在冷氣房滑手機當然比較輕鬆。
+          </p>
+        </div>
+      </div>
+
+      <!-- 互動情境模擬器 1：三種合約實驗 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paper-border shadow-sm">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">🎭 互動情境模擬器：點擊切換三種薪資合約</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">陳哥的「薪資合約實驗室」：遇到連續下雨天時會發生什麼事？</h3>
+          <p class="text-ink-500 text-sm sm:text-base mt-1">請依序點擊下方三種合約，觀察阿哲的心理獨白、雨天真實行動選擇與店鋪整體效益。</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+          <button id="exp1-btn-A" onclick="selectContractExp('A')"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-indigo-50 border-indigo-600 shadow-sm">
+            <div class="text-xs font-bold text-indigo-700 mb-1">合約 A｜第一佳風險分擔</div>
+            <div class="font-bold text-ink-900 text-base">純固定月薪 45,000 元</div>
+            <div class="text-xs text-ink-500 mt-1">旱澇保收，但零工作誘因</div>
+          </button>
+
+          <button id="exp1-btn-B" onclick="selectContractExp('B')"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm">
+            <div class="text-xs font-bold text-rose-700 mb-1">合約 B｜風險全丟給員工</div>
+            <div class="font-bold text-ink-900 text-base">純看業績抽成（無底薪）</div>
+            <div class="text-xs text-ink-500 mt-1">衝勁最強，但阿哲不敢承擔風險</div>
+          </button>
+
+          <button id="exp1-btn-C" onclick="selectContractExp('C')"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm">
+            <div class="text-xs font-bold text-emerald-700 mb-1">合約 C｜次佳解折衷（Second-best）</div>
+            <div class="font-bold text-ink-900 text-base">底薪 32,000 元 ＋ 業績獎金</div>
+            <div class="text-xs text-ink-500 mt-1">兼顧基本保障與努力動機</div>
+          </button>
+        </div>
+
+        <div id="exp1-display" class="rounded-2xl bg-paper-bg border border-paper-border p-5 sm:p-6 space-y-4">
+          <!-- 由 JS 動態填入 -->
+        </div>
+      </div>
+
+      <!-- 白話經濟學翻譯機 -->
+      <div class="story-quote rounded-r-2xl p-5 sm:p-6 space-y-2">
+        <h4 class="font-bold text-amber-900 text-base sm:text-lg">📖 白話經濟學翻譯機（對應論文第 1–2 節）</h4>
+        <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+          • <strong>第一佳解（First-best）：</strong>假如店裡裝了完美透視鏡，陳哥一眼就能看出阿哲有沒有認真，那最好的合約就是「只要認真就給 45,000 元固定薪（合約 A）」，讓不怕風險的老闆扛下所有天氣波動。<br/>
+          • <strong>道德風險（Moral Hazard）與次佳解（Second-best）：</strong>因為努力看不見，發死薪水會讓員工偷懶；老闆只好被迫放棄完美的風險分擔，設計「底薪＋獎金（合約 C）」，讓員工承擔一部分業績波動的風險，藉此換取努力的誘因。
+        </p>
+      </div>
+
+      <!-- 課堂討論提問 -->
+      <div class="bg-white rounded-2xl p-6 border border-paper-border shadow-sm">
+        <h4 class="font-bold text-ink-900 text-base sm:text-lg mb-2 flex items-center gap-2">
+          <span>💬</span> 課堂討論提問
+        </h4>
+        <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+          請同學想想看：在「合約 C（底薪 32,000 元＋業績獎金）」下，雖然手搖飲店順利營運了，但為什麼經濟學家說它的總福利還是<strong>低於</strong>「老闆看得到努力時的合約 A」？這中間損失掉的福利跑到哪裡去了？（提示：阿哲因為收入不確定而產生的焦慮感，以及陳哥為了安撫這種焦慮必須多付的風險貼水。）
+        </p>
+      </div>
+
+      <!-- 返回對應數理單元連結 -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-amber-300 font-bold uppercase">對照數理與函數圖形</p>
+          <p class="text-sm sm:text-base font-medium mt-0.5">想看看第一佳解水平線與次佳解曲線在數學上長什麼樣子嗎？</p>
+        </div>
+        <a href="holmstrom_1979_guide.html#unit1"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shrink-0 transition">
+          <span>前往數理版｜單元一：第一佳解與次佳解</span>
+          <span>→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁二 (#story2)：精密機台維修師老林 ==================== -->
+    <section id="page-2" class="hidden fade-in space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paper-border shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-sky-700 uppercase tracking-wider mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-sky-100">故事二｜對應論文第 2 節維修工例子與 Figure 1</span>
+          <span>核心概念：概似比推理與「緩跌急升」的獎金曲線</span>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 mb-4">
+          精密機台維修師老林 — 為什麼業績越好，獎金跳升越快？
+        </h2>
+        <p class="text-ink-700 text-base sm:text-lg leading-relaxed">
+          既然不能發固定薪水，那獎金應該「每多做一點就加固定金額」，還是有更聰明的發法？Holmström 在論文第 2 節親自寫了一個<strong>「機器維修工（Machine Repairman）」</strong>的經典故事，揭開了老闆像偵探一樣「從結果反推努力」的秘密。
+        </p>
+      </div>
+
+      <!-- 故事背景與角色設定 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-paper-border shadow-sm space-y-4">
+          <div class="inline-block px-3 py-1 rounded-lg bg-sky-50 text-sky-800 text-xs font-bold">故事背景｜工廠精密機台與資深維修師「老林」</div>
+          <h3 class="font-serif text-xl font-bold text-ink-900">機台撐越久工廠賺越多，但零件本身也有隨機故障率</h3>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            工廠老闆買進一台高價精密機台，每正常運作一天就能幫工廠賺進大把鈔票。老闆聘請資深維修師<strong>老林</strong>負責定期保養。老林有沒有細心拆解清潔、精準校準螺絲（努力 $a$），老闆在辦公室裡根本看不見；老闆唯一能看到的指標，就是<strong>「每次保養後，機台連續正常運作了幾天才故障（結果 $x$）」</strong>。
+          </p>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            這個機台有個關鍵特性：<strong>就算老林超級認真保養，精密電子元件偶爾還是會因為偶然的電流突波在兩三天內突然故障（運氣差）</strong>；反過來說，如果老林偷懶沒保養，機台通常很快就壞了，<strong>幾乎不可能靠純運氣連撐 45 天不壞！</strong>
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 bg-paper-warm rounded-2xl p-6 border border-paper-border flex flex-col justify-between space-y-4">
+          <div>
+            <div class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold mb-3">偵探老闆的推理邏輯</div>
+            <h3 class="font-serif text-xl font-bold text-ink-900">為什麼獎金要設計成「低谷溫和、高峰重賞」？</h3>
+            <ul class="mt-3 space-y-3 text-sm text-ink-700 leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="text-sky-600 font-bold mt-0.5">1.</span>
+                <span><strong>低谷溫和（早壞少扣一點）：</strong>機台第 3 天就壞掉時，雖然有偷懶嫌疑，但認真工作的人也常遇到這種倒楣事。因為老林很怕收入暴跌，如果早壞就重罰，老林會嚇到不敢接這份工作，所以<strong>底薪保護要厚實，扣薪幅度要緩</strong>。</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-sky-600 font-bold mt-0.5">2.</span>
+                <span><strong>高峰重賞（撐久獎金急升）：</strong>機台連撐 45 天沒壞，靠運氣絕對發生不了，百分百是老林細心保養的功勞！在這個區間<strong>把獎金拉得特別陡峭</strong>，就能用最划算的激勵成本讓老林每天乖乖認真保養。</span>
+              </li>
+            </ul>
+          </div>
+          <div class="bg-white rounded-xl p-3.5 border border-paper-border text-xs text-ink-600">
+            這就是論文 Figure 1 中薪資曲線呈現<strong>「左邊平緩、右邊陡峭向上彎曲（凸函數）」</strong>的生活直覺！
+          </div>
+        </div>
+      </div>
+
+      <!-- 互動情境模擬器 2：機台運作結果推理器 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paper-border shadow-sm">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold mb-2">🔍 互動情境模擬器：點擊三種機台運作結果</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">結算日到了！看看不同運作天數下，老闆如何推斷老林的努力？</h3>
+          <p class="text-ink-500 text-sm sm:text-base mt-1">假設老林正常認真保養時，機台平均能撐 15 天（基準月薪 40,000 元）。請點擊下方三種結果：</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+          <button id="exp2-btn-3" onclick="selectMachineResult(3)"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-sky-50 border-sky-600 shadow-sm">
+            <div class="text-xs text-sky-700 font-bold">情況 1｜偏低結果</div>
+            <div class="text-lg font-bold text-ink-900 mt-0.5">第 3 天就故障</div>
+            <div class="text-xs text-ink-500 mt-0.5">遠低於平均 15 天水準</div>
+          </button>
+
+          <button id="exp2-btn-15" onclick="selectMachineResult(15)"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm">
+            <div class="text-xs text-ink-500 font-bold">情況 2｜平均水準</div>
+            <div class="text-lg font-bold text-ink-900 mt-0.5">第 15 天故障</div>
+            <div class="text-xs text-ink-500 mt-0.5">剛好符合正常預期壽命</div>
+          </button>
+
+          <button id="exp2-btn-45" onclick="selectMachineResult(45)"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm">
+            <div class="text-xs text-ink-500 font-bold">情況 3｜超水準表現</div>
+            <div class="text-lg font-bold text-ink-900 mt-0.5">連續運作 45 天沒壞</div>
+            <div class="text-xs text-ink-500 mt-0.5">平均壽命的 3 倍奇蹟</div>
+          </button>
+        </div>
+
+        <div id="exp2-display" class="rounded-2xl bg-paper-bg border border-paper-border p-5 sm:p-6">
+          <!-- 由 JS 動態填入 -->
+        </div>
+      </div>
+
+      <!-- 白話經濟學翻譯機 -->
+      <div class="story-quote rounded-r-2xl p-5 sm:p-6 space-y-2">
+        <h4 class="font-bold text-amber-900 text-base sm:text-lg">📖 白話經濟學翻譯機（對應論文第 2 節 Eq. 7 與 Figure 1）</h4>
+        <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+          • <strong>概似比（Likelihood Ratio, $f_a / f$）：</strong>統計學上的這個名詞，翻譯成生活白話就是<strong>「看到這個成績單後，老闆有多確定你有認真工作？」</strong><br/>
+          • 獎金的多寡不是單純看「你賺了多少錢」，而是取決於<strong>「這個結果有多能證明你沒有偷懶」</strong>，同時還要扣掉「員工怕風險的程度」——所以在發生機率很高的低業績區間，扣薪不能太狠；在只有努力才達得到的高業績區間，獎金則會加速跳升。
+        </p>
+      </div>
+
+      <!-- 課堂討論提問 -->
+      <div class="bg-white rounded-2xl p-6 border border-paper-border shadow-sm">
+        <h4 class="font-bold text-ink-900 text-base sm:text-lg mb-2 flex items-center gap-2">
+          <span>💬</span> 課堂討論提問
+        </h4>
+        <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+          許多科技公司或業務團隊的年終獎金制度，常設計成「業績達成率 80%～100% 之間獎金增加得很慢，但一旦突破 110%～130%，每多 1% 獎金就會倍數跳升（Accelerator 加速條款）」。請用老林修機器的故事，向同學解釋為什麼這不只是老闆大方，而是精算後的統計推論結果？
+        </p>
+      </div>
+
+      <!-- 返回對應數理單元連結 -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-amber-300 font-bold uppercase">對照 Desmos 互動實驗室 1</p>
+          <p class="text-sm sm:text-base font-medium mt-0.5">想親自拖動參數滑桿，看看老林的「緩跌急升」薪資曲線嗎？</p>
+        </div>
+        <a href="holmstrom_1979_guide.html#unit1"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shrink-0 transition">
+          <span>前往數理版｜單元一：Figure 1 互動圖表</span>
+          <span>→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁三 (#story3)：新車車主小美與車險公司 ==================== -->
+    <section id="page-3" class="hidden fade-in space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paper-border shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-rose-700 uppercase tracking-wider mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-rose-100">故事三｜對應論文第 3 節 Deductibles in Insurance</span>
+          <span>核心概念：保險道德風險與「自負額（Deductible）」的最優性</span>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 mb-4">
+          新車車主小美與車險公司 — 為什麼意外險一定有「自負額」？
+        </h2>
+        <p class="text-ink-700 text-base sm:text-lg leading-relaxed">
+          我們日常生活中買的汽車保險、醫療險、手機碎屏險，為什麼幾乎都有<strong>「自負額（Deductible）」</strong>——也就是出事時，保戶自己要先掏出一筆錢，超過的部分保險公司才賠？Holmström 用車險的故事，解釋了這道「斷崖條款」背後的精妙設計。
+        </p>
+      </div>
+
+      <!-- 故事背景與兩幕對照 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-paper-border shadow-sm space-y-3">
+          <div class="inline-block px-3 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold">情境一｜如果買到「零自負額、全額理賠」保單</div>
+          <h3 class="font-serif text-xl font-bold text-ink-900">新車車主「小美」雨夜趕路的心理變化</h3>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            上班族<strong>小美</strong>剛牽了一輛新車並投保車體險。如果保單規定「只要出車禍，無論修理費多少，小美一毛都不用出、保險公司 100% 買單」，小美每天握著方向盤時會怎麼想？
+          </p>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            遇到下大雨視線不好、或是趕著上班想切車道時，小美很容易變得鬆懈：「反正小心開車很耗神，萬一真的擦撞到前車，全部叫保險公司賠就好了！」結果就是出險率大增，保險公司不堪虧損，隔年所有人的保費都暴漲。
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-paper-border shadow-sm space-y-3">
+          <div class="inline-block px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">情境二｜加上「1 萬元自負額」的聰明保單</div>
+          <h3 class="font-serif text-xl font-bold text-ink-900">懲罰「出事門檻」，但全額吸收「天價車禍風險」</h3>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            保險精算師發現一個關鍵：小美專心開車（努力 $a$），可以大幅降低<strong>「會不會出車禍」</strong>的機率；但是一旦真的不小心撞上了，<strong>「修車費是 1.8 萬還是 12 萬」</strong>往往取決於對方開的是普通國產車還是進口豪車——這點小美在撞車瞬間根本無法控制！
+          </p>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            因此，最適合的保單是在<strong>「沒出事（$x=0$）」與「出事（$x<0$）」之間設下一道 1 萬元的門檻（自負額）</strong>：平安無事 0 負擔；一旦出事，小美自己先付 1 萬元（足以讓她不敢粗心），<strong>超過 1 萬元的部分保險公司全額賠付</strong>，讓小美完全不用擔心撞車傾家蕩產！
+          </p>
+        </div>
+      </div>
+
+      <!-- 互動情境模擬器 3：車險理賠試算與行為模擬 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paper-border shadow-sm">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold mb-2">🚗 互動情境模擬器：比較保單與三種行車結果</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">切換保單條款與事故大小，看看小美與保險公司各自負擔多少錢？</h3>
+          <p class="text-ink-500 text-sm sm:text-base mt-1">先選擇保單類型，再點擊三種不同的行車結果進行測試：</p>
+        </div>
+
+        <!-- 步驟 1：選擇保單 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <button id="exp3-pol-zero" onclick="setInsuranceState('zero', null)"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-rose-50 border-rose-600 shadow-sm">
+            <div class="text-xs font-bold text-rose-700 mb-1">保單 A｜零自負額全險</div>
+            <div class="font-bold text-ink-900 text-base">出事 0 元自付，保險公司 100% 全賠</div>
+          </button>
+
+          <button id="exp3-pol-ded" onclick="setInsuranceState('deductible', null)"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm">
+            <div class="text-xs font-bold text-emerald-700 mb-1">保單 B｜自負額 10,000 元保單（論文命題 2）</div>
+            <div class="font-bold text-ink-900 text-base">車主先付 10,000 元，超過部分保險公司全賠</div>
+          </button>
+        </div>
+
+        <!-- 步驟 2：選擇事故結果 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+          <button id="exp3-evt-safe" onclick="setInsuranceState(null, 'safe')"
+            class="p-3.5 rounded-xl border-2 text-center transition-all bg-ink-900 text-white border-ink-900">
+            <div class="text-xs opacity-80">結果 1 ($x = 0$)</div>
+            <div class="font-bold text-sm sm:text-base mt-0.5">平安無事（修車費 0 元）</div>
+          </button>
+
+          <button id="exp3-evt-minor" onclick="setInsuranceState(null, 'minor')"
+            class="p-3.5 rounded-xl border-2 text-center transition-all bg-white text-ink-800 border-paper-border hover:bg-paper-warm">
+            <div class="text-xs text-ink-500">結果 2（小事故）</div>
+            <div class="font-bold text-sm sm:text-base mt-0.5">小擦撞（修車費 18,000 元）</div>
+          </button>
+
+          <button id="exp3-evt-major" onclick="setInsuranceState(null, 'major')"
+            class="p-3.5 rounded-xl border-2 text-center transition-all bg-white text-ink-800 border-paper-border hover:bg-paper-warm">
+            <div class="text-xs text-ink-500">結果 3（大事故）</div>
+            <div class="font-bold text-sm sm:text-base mt-0.5">嚴重追撞（修車費 120,000 元）</div>
+          </button>
+        </div>
+
+        <div id="exp3-display" class="rounded-2xl bg-paper-bg border border-paper-border p-5 sm:p-6">
+          <!-- 由 JS 動態填入 -->
+        </div>
+      </div>
+
+      <!-- 白話經濟學翻譯機 -->
+      <div class="story-quote rounded-r-2xl p-5 sm:p-6 space-y-2">
+        <h4 class="font-bold text-amber-900 text-base sm:text-lg">📖 白話經濟學翻譯機（對應論文第 3 節 Proposition 2）</h4>
+        <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+          • <strong>混合機率分布與合約斷崖：</strong>「沒出事（$x=0$）」是一個獨立的機率點，而「出事（$x<0$）」是連續的損失金額。只要小心開車能降低出事機率，最適保單在 $x=0$ 處就一定會出現一個向下的落差（<strong>自負額 $d > 0$</strong>）。<br/>
+          • <strong>純自負額的最優性：</strong>如果駕駛的謹慎程度只影響「會不會撞車」，不影響「撞車後的修理費高低」，那麼在出事之後，保戶不需要再承擔任何比例共付（$t=0$），超過自負額的部分由風險中立的保險公司全額理賠即可！
+        </p>
+      </div>
+
+      <!-- 課堂討論提問 -->
+      <div class="bg-white rounded-2xl p-6 border border-paper-border shadow-sm">
+        <h4 class="font-bold text-ink-900 text-base sm:text-lg mb-2 flex items-center gap-2">
+          <span>💬</span> 課堂討論提問
+        </h4>
+        <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+          有些保險公司的車險會設計成「自負額 1 萬元，且超過 1 萬元的部分保戶還需再負擔 10% 維修費（共付額 Coinsurance）」。根據小美的故事，什麼情況下保險公司會需要加上這額外的 10% 負擔？（提示：當車主開快車不僅更容易撞車，還會讓撞擊力道與修車費變得更慘重時！）
+        </p>
+      </div>
+
+      <!-- 返回對應數理單元連結 -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-amber-300 font-bold uppercase">對照 Desmos 互動實驗室 2</p>
+          <p class="text-sm sm:text-base font-medium mt-0.5">想看看保單在 $x=0$ 處的「不連續跳躍斷崖」函數圖形嗎？</p>
+        </div>
+        <a href="holmstrom_1979_guide.html#unit2"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shrink-0 transition">
+          <span>前往數理版｜單元二：意外險自負額圖表</span>
+          <span>→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁四 (#story4)：雙零件故障與 CEO 獎金 ==================== -->
+    <section id="page-4" class="hidden fade-in space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paper-border shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-emerald-700 uppercase tracking-wider mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-emerald-100">故事四｜對應論文第 4–5 節資訊性原則與 Figure 2</span>
+          <span>全篇最高光時刻：什麼樣的「額外線索」才值得寫進合約？</span>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 mb-4">
+          雙零件故障與 CEO 獎金 — 什麼樣的「額外線索」才值得寫進合約？
+        </h2>
+        <p class="text-ink-700 text-base sm:text-lg leading-relaxed">
+          第 4 與第 5 節是這篇論文奠定諾貝爾獎地位的核心貢獻，提出了著名的<strong>「資訊性原則（Informativeness Principle）」</strong>：除了最終業績（$x$）之外，如果老闆還看到另一個額外訊號（$y$），到底該不該放進薪資合約裡？
+        </p>
+      </div>
+
+      <!-- 故事升級：老林的雙零件機台 + 現代 CEO 相對績效 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-paper-border shadow-sm space-y-4">
+          <div class="inline-block px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">故事主線｜老林的機台多了一個「外部穩壓模組」</div>
+          <h3 class="font-serif text-xl font-bold text-ink-900">感測器燈號 $y$：分辨是「內部保養問題」還是「外部零件故障」</h3>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            延續故事二，現在工廠的精密機台連接了一個老林完全無法控制的<strong>「外部穩壓模組」</strong>（受台電供電品質與環境溫度影響）。只要「內部核心零件」或「外部穩壓模組」任何一個壞掉，機台就會停擺！
+          </p>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            過去沒有診斷感測器時，只要機台第 4 天壞掉，老闆分不清是誰的錯，只好一律扣老林薪水。老林心裡超委屈，要求老闆平常必須給更高的風險補償。後來工廠加裝了故障診斷燈號（訊號 $y$）：
+          </p>
+          <ul class="space-y-2 text-sm text-ink-700 bg-paper-bg p-4 rounded-xl border border-paper-border">
+            <li>• <strong>訊號 $y = 0$（內部零件故障）：</strong>代表問題出在老林負責保養的零件，依正常績效標準獎懲。</li>
+            <li>• <strong>訊號 $y = 1$（外部穩壓模組故障）：</strong>證明機台停擺純屬外在環境運氣差！老闆立刻幫老林洗刷冤屈，給予更高的保障薪水、不無辜扣薪。</li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-5 bg-paper-warm rounded-2xl p-6 border border-paper-border flex flex-col justify-between space-y-4">
+          <div>
+            <div class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold mb-3">現代職場延伸｜董事會與 CEO 獎金</div>
+            <h3 class="font-serif text-xl font-bold text-ink-900">為什麼發 CEO 獎金一定要看「同業平均股價」？</h3>
+            <p class="text-ink-700 text-sm leading-relaxed mt-2">
+              想像你是某科技公司的董事，今年自家公司股價下跌了 10%（結果 $x$）。該不該開除 CEO？
+            </p>
+            <p class="text-ink-700 text-sm leading-relaxed mt-2">
+              這時你必須看額外線索 $y$——<strong>「同業競爭對手的平均股價」</strong>！如果同業今年平均暴跌 35%，代表遇到全球產業寒冬（外部穩壓模組故障），自家 CEO 只跌 10% 其實非常努力抗跌，應該發獎金！反之若同業平均大漲 20%，自家卻跌 10%，那就證明 CEO 真的沒做好。
+            </p>
+          </div>
+          <div class="bg-white rounded-xl p-3.5 border border-paper-border text-xs text-ink-600">
+            這也解釋了為什麼商業合約裡充滿<strong>「天災、罷工、供應鏈斷鏈豁免條款」</strong>——因為在不可抗力發生時免除罰則，能讓合作雙方都更願意簽約！
+          </div>
+        </div>
+      </div>
+
+      <!-- 互動情境模擬器 4：故障診斷燈號與雙贏效果 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paper-border shadow-sm">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">🚦 互動情境模擬器：比較「盲測合約」與「啟用故障診斷燈號」</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">假設機台在第 4 天突然停擺了！切換制度與故障原因看看結果：</h3>
+          <p class="text-ink-500 text-sm sm:text-base mt-1">先選擇是否啟用診斷訊號 $y$，再選擇實際壞掉的零件：</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <button id="exp4-sys-blind" onclick="setMonitorState('blind', null)"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-rose-50 border-rose-600 shadow-sm">
+            <div class="text-xs font-bold text-rose-700 mb-1">制度 A｜沒有診斷燈號（只看天數 $x$）</div>
+            <div class="font-bold text-ink-900 text-base">老闆分不清壞哪裡，一律按天數算薪水</div>
+          </button>
+
+          <button id="exp4-sys-smart" onclick="setMonitorState('smart', null)"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm">
+            <div class="text-xs font-bold text-emerald-700 mb-1">制度 B｜啟用故障診斷燈號（同時看 $x$ 與 $y$）</div>
+            <div class="font-bold text-ink-900 text-base">合約區分「內部零件 ($y=0$)」與「外部穩壓器 ($y=1$)」</div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+          <button id="exp4-cause-int" onclick="setMonitorState(null, 'internal')"
+            class="p-3.5 rounded-xl border-2 text-center transition-all bg-ink-900 text-white border-ink-900">
+            <div class="text-xs opacity-80">實際原因 1 ($y = 0$)</div>
+            <div class="font-bold text-sm sm:text-base mt-0.5">內部核心零件故障（老林管轄範圍）</div>
+          </button>
+
+          <button id="exp4-cause-ext" onclick="setMonitorState(null, 'external')"
+            class="p-3.5 rounded-xl border-2 text-center transition-all bg-white text-ink-800 border-paper-border hover:bg-paper-warm">
+            <div class="text-xs text-ink-500">實際原因 2 ($y = 1$)</div>
+            <div class="font-bold text-sm sm:text-base mt-0.5">外部穩壓模組故障（老林無法控制）</div>
+          </button>
+        </div>
+
+        <div id="exp4-display" class="rounded-2xl bg-paper-bg border border-paper-border p-5 sm:p-6">
+          <!-- 由 JS 動態填入 -->
+        </div>
+      </div>
+
+      <!-- 白話經濟學翻譯機 -->
+      <div class="story-quote rounded-r-2xl p-5 sm:p-6 space-y-2">
+        <h4 class="font-bold text-amber-900 text-base sm:text-lg">📖 白話經濟學翻譯機（對應論文第 4–5 節 Proposition 3 資訊性原則）</h4>
+        <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+          • <strong>充分統計量（Sufficient Statistic）：</strong>如果光看最終業績 $x$ 就已經包含所有能推斷努力的線索，那額外訊號 $y$ 就是沒用的純雜訊（就像擲骰子決定獎金），放進合約反而有害。<br/>
+          • <strong>資訊性原則（Informativeness Principle）：</strong>反之，只要訊號 $y$ 能提供哪怕一丁點關於「員工是否努力」或「外部環境好壞」的新線索（哪怕這個訊號很模糊、有誤差），在零成本的前提下，把它寫進合約<strong>一定能同時提升老闆與員工的福祉（達到柏拉圖改善 Pareto Improvement）</strong>！
+        </p>
+      </div>
+
+      <!-- 課堂討論提問 -->
+      <div class="bg-white rounded-2xl p-6 border border-paper-border shadow-sm">
+        <h4 class="font-bold text-ink-900 text-base sm:text-lg mb-2 flex items-center gap-2">
+          <span>💬</span> 課堂討論提問
+        </h4>
+        <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+          很多同學直覺以為「老闆蒐集更多員工的監督資訊 $y$，是為了方便抓包、扣員工薪水」。請根據老林與外部穩壓模組的故事，說明為什麼「納入額外資訊 $y$」反而讓員工更開心、且老闆也能省下薪資支出？（提示：過濾掉無辜的運氣風險，降低了風險貼水！）
+        </p>
+      </div>
+
+      <!-- 返回對應數理單元連結 -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-amber-300 font-bold uppercase">對照 Desmos 互動實驗室 3</p>
+          <p class="text-sm sm:text-base font-medium mt-0.5">想在圖形上親自調整外部風險參數 $k$，觀察兩條薪資曲線如何分離嗎？</p>
+        </div>
+        <a href="holmstrom_1979_guide.html#unit3"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shrink-0 transition">
+          <span>前往數理版｜單元三：資訊性原則與 Figure 2</span>
+          <span>→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁五 (#story5)：暴雨清晨的外送員阿凱與條件式稽核 ==================== -->
+    <section id="page-5" class="hidden fade-in space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paper-border shadow-sm">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-purple-700 uppercase tracking-wider mb-2">
+          <span class="px-2.5 py-1 rounded-md bg-purple-100">故事五｜對應論文第 6–7 節延伸</span>
+          <span>核心概念：事前私有資訊（現場難度）＆ 監控成本下的「條件式稽核」</span>
+        </div>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink-900 mb-4">
+          暴雨清晨的外送員阿凱與「條件式稽核」— 當員工比老闆更懂現場難度
+        </h2>
+        <p class="text-ink-700 text-base sm:text-lg leading-relaxed">
+          論文最後兩節把情境推向更貼近真實職場的挑戰：如果員工在開始工作前，就比老闆更早看到「今天任務有多難（訊號 $z$）」，資訊性原則還有效嗎？此外，既然監督資訊這麼好用，為什麼現實中老闆不在每個員工桌上裝滿監視器？
+        </p>
+      </div>
+
+      <!-- 兩個核心故事卡片 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl p-6 border border-paper-border shadow-sm space-y-3">
+          <div class="inline-block px-3 py-1 rounded-lg bg-purple-50 text-purple-800 text-xs font-bold">前半段故事｜外送員「阿凱」與事前現場難度 $z$</div>
+          <h3 class="font-serif text-xl font-bold text-ink-900">拉開窗簾看到暴雨（私有訊號 $z$），外送員會動態調整努力</h3>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            外送員<strong>阿凱</strong>每天早上出門接單前，一推開門就能看到今天是「陽光普照、馬路暢通（$z = \text{容易}$）」還是「颱風外圍狂風暴雨、餐廳大排長龍（$z = \text{困難}$）」。阿凱會先看清楚今天的難度 $z$，再決定自己要多拼命騎車（努力程度 $a(z)$）。
+          </p>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            雖然遠在總部的平台演算法不知道每個巷口的積水狀況，但 Holmström 在第 6 節證明：<strong>只要平台能蒐集到「同一個小時內，該區域所有外送員的平均送達時間（額外訊號 $y$）」，就依然能精準過濾掉暴雨難度</strong>，給暴雨中堅持送餐的阿凱加發津貼、免除超時扣款！
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-paper-border shadow-sm space-y-3">
+          <div class="inline-block px-3 py-1 rounded-lg bg-amber-50 text-amber-800 text-xs font-bold">後半段故事｜當監督要花錢時的「條件式稽核」</div>
+          <h3 class="font-serif text-xl font-bold text-ink-900">為什麼老闆不在每個人桌上裝監視器？因為「查核有成本」！</h3>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            命題 3 有一個關鍵前提：<strong>「取得與執行資訊 $y$ 的成本為零」</strong>。但現實生活中，派督導巡店、調閱行車紀錄、核對客戶拜訪日誌都要花大錢，甚至會引起員工反感。
+          </p>
+          <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+            因此，Holmström 在第 5 節末段與第 7 節指出兩種極聰明的省錢制度：<br/>
+            1. <strong>條件式稽核（Conditional Monitoring）：</strong>平常業績達標（$x > \bar{x}$）時完全信任、一毛錢監控費都不花；<strong>唯有當業績跌破警戒線（$x \le \bar{x}$）時，才啟動專案調查</strong>！<br/>
+            2. <strong>隨機抽查（Random Auditing）：</strong>用低成本的隨機抽檢（例如海關抽查行李、會計師抽查憑證），就能維持足夠的嚇阻力。
+          </p>
+        </div>
+      </div>
+
+      <!-- 互動情境模擬器 5：天候難度與平台制度對照 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-paper-border shadow-sm">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold mb-2">🛵 互動情境模擬器：切換天氣難度與平台考核制度</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink-900">阿凱早上推開門了！看看不同天氣與平台制度下的運作結果：</h3>
+          <p class="text-ink-500 text-sm sm:text-base mt-1">先選擇阿凱早上看到的天氣難度（$z$），再切換平台的合約制度：</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+          <button id="exp5-w-sunny" onclick="setDeliveryState('sunny', null)"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-amber-50 border-amber-500 shadow-sm">
+            <div class="text-xs font-bold text-amber-800 mb-1">事前私有資訊 1 ($z = \text{容易}$)</div>
+            <div class="font-bold text-ink-900 text-base">☀️ 大晴天順風日（路況極佳、出餐快速）</div>
+          </button>
+
+          <button id="exp5-w-storm" onclick="setDeliveryState('storm', null)"
+            class="p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm">
+            <div class="text-xs font-bold text-purple-700 mb-1">事前私有資訊 2 ($z = \text{困難}$)</div>
+            <div class="font-bold text-ink-900 text-base">⛈️ 颱風外圍暴雨日（馬路積水、店家大塞單）</div>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+          <button id="exp5-m-rigid" onclick="setDeliveryState(null, 'rigid')"
+            class="p-3.5 rounded-xl border-2 text-center transition-all bg-ink-900 text-white border-ink-900">
+            <div class="text-xs opacity-80">制度 A｜僵化單一標準</div>
+            <div class="font-bold text-sm sm:text-base mt-0.5">只看個人送達時間 $x$（超過 30 分鐘一律罰款）</div>
+          </button>
+
+          <button id="exp5-m-smart" onclick="setDeliveryState(null, 'smart')"
+            class="p-3.5 rounded-xl border-2 text-center transition-all bg-white text-ink-800 border-paper-border hover:bg-paper-warm">
+            <div class="text-xs text-ink-500">制度 B｜同區基準 $y$ ＋ 條件式稽核</div>
+            <div class="font-bold text-sm sm:text-base mt-0.5">對照同區外送員平均時間 $y$，僅異常落後才查核</div>
+          </button>
+        </div>
+
+        <div id="exp5-display" class="rounded-2xl bg-paper-bg border border-paper-border p-5 sm:p-6">
+          <!-- 由 JS 動態填入 -->
+        </div>
+      </div>
+
+      <!-- 白話經濟學翻譯機 -->
+      <div class="story-quote rounded-r-2xl p-5 sm:p-6 space-y-2">
+        <h4 class="font-bold text-amber-900 text-base sm:text-lg">📖 白話經濟學翻譯機（對應論文第 6–7 節全篇總結）</h4>
+        <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+          • <strong>事前資訊不對稱下的穩健性（第 6 節）：</strong>即使員工在行動前就掌握了老闆不知道的現場難度（$z$），資訊性原則在絕大多數情況下依然成立——只要外部線索（$y$）能反映大環境難度，就應該納入合約。<br/>
+          • <strong>現實制度設計的終極智慧（第 7 節）：</strong>從保險自負額、CEO 相對績效、免責條款到條件式異常稽核，Holmström 用一套統一的邏輯解釋了為什麼現實世界的合約看起來如此複雜——因為每一條附帶條件，都是為了<strong>用最低的成本，把「運氣」與「努力」分開計算</strong>！
+        </p>
+      </div>
+
+      <!-- 課堂討論提問 -->
+      <div class="bg-white rounded-2xl p-6 border border-paper-border shadow-sm">
+        <h4 class="font-bold text-ink-900 text-base sm:text-lg mb-2 flex items-center gap-2">
+          <span>💬</span> 課堂討論提問
+        </h4>
+        <p class="text-ink-700 text-sm sm:text-base leading-relaxed">
+          請同學舉出一個學校、社團或打工場所中「平常不查、只有成績或表現低於某個門檻才啟動調查（條件式稽核）」的例子，並討論如果改成「天天全天候緊迫盯人」，會產生哪些額外的成本與副作用？
+        </p>
+      </div>
+
+      <!-- 返回對應數理單元連結 -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs text-amber-300 font-bold uppercase">對照數理互動版總結與測驗</p>
+          <p class="text-sm sm:text-base font-medium mt-0.5">想回到數理版第 4 單元挑戰隨堂思辨選擇題嗎？</p>
+        </div>
+        <a href="holmstrom_1979_guide.html#unit4"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shrink-0 transition">
+          <span>前往數理版｜單元四：事前資訊不對稱與隨堂測驗</span>
+          <span>→</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 底部章節切換列 -->
+    <div class="mt-10 pt-6 border-t border-paper-border flex items-center justify-between">
+      <button id="prev-page-btn" onclick="stepPage(-1)"
+        class="px-5 py-2.5 rounded-xl bg-white border border-paper-border text-ink-700 font-bold text-sm sm:text-base hover:bg-paper-warm disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
+        <span>←</span>
+        <span>上一篇故事</span>
+      </button>
+
+      <div class="text-xs sm:text-sm text-ink-500 font-medium">
+        故事 <span id="page-indicator" class="text-ink-900 font-bold">1</span> / 5
+      </div>
+
+      <button id="next-page-btn" onclick="stepPage(1)"
+        class="px-5 py-2.5 rounded-xl bg-ink-900 text-white font-bold text-sm sm:text-base hover:bg-stone-800 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2 shadow-sm">
+        <span>下一篇故事</span>
+        <span>→</span>
+      </button>
+    </div>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-ink-900 text-stone-400 text-xs sm:text-sm py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p>故事改編自：Bengt Holmström (1979), <em>"Moral Hazard and Observability"</em>, The Bell Journal of Economics, 10(1), 74–91.</p>
+      <p>生活化故事與情境劇場導讀｜課堂專用教材</p>
+    </div>
+  </footer>
+
+  <script>
+    let activePage = 1;
+    const maxPages = 5;
+
+    // 對應每個故事分頁在數理版中的單元錨點
+    const storyToUnitHash = {
+      1: '#unit1',
+      2: '#unit1',
+      3: '#unit2',
+      4: '#unit3',
+      5: '#unit4'
+    };
+
+    // ==================== 模擬器 1 資料：手搖飲店合約實驗 ====================
+    const contractExperiments = {
+      A: {
+        badge: '結局：道德風險爆發，店面虧損',
+        badgeClass: 'bg-rose-100 text-rose-800',
+        title: '合約 A：純固定月薪 45,000 元（第一佳風險分擔，但零誘因）',
+        monologue: '「陳哥真是好人！不管這個月刮風下雨還是大太陽，我月底都能穩穩拿 45,000 元繳房貸。既然多搖 500 杯也不會多一毛錢，我何必這麼累？」',
+        rainyAction: '連續下雨天的午後，商圈人流變少。阿哲心想：「反正天氣不好老闆也知道，乾脆提早把珍珠收起來、有客人上門也不主動推銷新品，躲在吧台後面追劇最輕鬆！」月底營業額慘跌，阿哲兩手一攤：「都是下雨害的！」',
+        efficiency: '店鋪整體效益：低落。雖然阿哲完全沒有收入波動風險，但因為陳哥看不見阿哲在店裡摸魚，高昂的固定薪資全成了無效成本。'
+      },
+      B: {
+        badge: '結局：風險過度集中，阿哲拒絕簽約',
+        badgeClass: 'bg-rose-100 text-rose-800',
+        title: '合約 B：純看業績抽成（零底薪，營業額全部由阿哲自負盈虧）',
+        monologue: '「雖然生意好時我可以賺很多，但萬一這個月遇到兩個颱風、或是學校放暑假人潮銳減，我連 20,000 元都領不到，下個月房貸跟小孩學費怎麼辦？太可怕了，我不敢簽！」',
+        rainyAction: '面對不可預測的天氣風險，極度厭惡收入大起大落的阿哲直接放棄這份工作，轉而去隔壁連鎖超商領安穩的固定薪水。陳哥根本找不到好店長。',
+        efficiency: '店鋪整體效益：破局（無法成交）。把所有老天爺的運氣風險全壓在怕風險的員工身上，會直接逼走人才。'
+      },
+      C: {
+        badge: '結局：成功達成協議！（次佳解折衷）',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        title: '合約 C：底薪 32,000 元 ＋ 營業額超標獎金（風險與誘因的平衡）',
+        monologue: '「有 32,000 元底薪保底，就算遇到連續暴雨我也能安心繳基本開銷；只要我把服務做好、留住熟客，業績一衝高我就能拿到豐厚獎金，拼一下很值得！」',
+        rainyAction: '下雨天外送單變多、店內冷清時，阿哲主動在社群發雨天優惠券、細心檢查外送封口品質，努力把天氣的負面衝擊降到最低，爭取月底達標領獎金。',
+        efficiency: '店鋪整體效益：資訊受限下的最佳解（Second-best）。陳哥用合理的成本激發出阿哲的努力，阿哲也在基本保障下願意為業績打拼。'
+      }
+    };
+
+    function selectContractExp(key) {
+      ['A', 'B', 'C'].forEach(k => {
+        const btn = document.getElementById(`exp1-btn-${k}`);
+        if (k === key) {
+          btn.className = 'p-4 rounded-2xl border-2 text-left transition-all bg-indigo-50 border-indigo-600 shadow-sm';
+        } else {
+          btn.className = 'p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm';
+        }
+      });
+
+      const d = contractExperiments[key];
+      document.getElementById('exp1-display').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="font-bold text-lg text-ink-900">${d.title}</h4>
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${d.badgeClass}">${d.badge}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div class="bg-white p-4 rounded-xl border border-paper-border">
+            <div class="text-xs font-bold text-indigo-700 mb-1">💭 店長阿哲的心理獨白</div>
+            <p class="text-sm text-ink-700 leading-relaxed">${d.monologue}</p>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-paper-border">
+            <div class="text-xs font-bold text-amber-700 mb-1">🌧️ 遇到連續下雨天時的真實行動</div>
+            <p class="text-sm text-ink-700 leading-relaxed">${d.rainyAction}</p>
+          </div>
+        </div>
+        <div class="text-xs sm:text-sm font-medium text-slate-800 bg-white px-4 py-3 rounded-xl border border-paper-border">
+          <strong>📊 整體效益評估：</strong>${d.efficiency}
+        </div>
+      `;
+    }
+
+    // ==================== 模擬器 2 資料：維修師老林與機台壽命 ====================
+    const machineResults = {
+      3: {
+        badge: '老闆推理：有偷懶嫌疑，但也可能是運氣差',
+        badgeClass: 'bg-rose-100 text-rose-800',
+        pay: '老林實領薪資：36,000 元（僅溫和扣薪 4,000 元，保留厚實底薪）',
+        logic: '機台才第 3 天就停擺，遠低於 15 天平均水準。老闆心裡雖然懷疑老林沒認真上油，但也知道精密零件本來就有一定機率提早故障（發生機率不低）。因為老林很怕收入暴跌，如果早壞就重罰 2 萬元，老林平常就會要求極高的底薪補償。因此老闆「低谷溫和扣薪」，維持老林的安全感。'
+      },
+      15: {
+        badge: '老闆推理：符合正常保養預期（分水嶺）',
+        badgeClass: 'bg-amber-100 text-amber-800',
+        pay: '老林實領薪資：40,000 元（剛好領取基準線薪資）',
+        logic: '機台連續運作 15 天後故障，與認真保養下的平均壽命完全吻合。這個數字在統計上「不偏不倚」，老闆不扣薪也不發超額獎金，平穩結算基準薪資。'
+      },
+      45: {
+        badge: '老闆推理：幾乎不可能是純運氣，必定下足苦功！',
+        badgeClass: 'bg-emerald-100 text-emerald-800',
+        pay: '老林實領薪資：64,000 元（基準薪 40,000 元 ＋ 跳級高額獎金 24,000 元！）',
+        logic: '連續運作 45 天不壞，是平均壽命的 3 倍！如果老林平常有偷懶，靠運氣撐過 45 天的機率微乎其微。因為這個結果提供了最強力的「努力證據」，老闆在這個區間讓獎金大幅跳升（緩跌急升的凸函數設計），讓老林每天都有強烈動機把每顆螺絲校準到極致！'
+      }
+    };
+
+    function selectMachineResult(days) {
+      [3, 15, 45].forEach(d => {
+        const btn = document.getElementById(`exp2-btn-${d}`);
+        if (d === days) {
+          btn.className = 'p-4 rounded-2xl border-2 text-left transition-all bg-sky-50 border-sky-600 shadow-sm';
+        } else {
+          btn.className = 'p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm';
+        }
+      });
+
+      const r = machineResults[days];
+      document.getElementById('exp2-display').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h4 class="font-bold text-lg text-ink-900">${r.pay}</h4>
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${r.badgeClass}">${r.badge}</span>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-paper-border text-sm sm:text-base text-ink-700 leading-relaxed">
+          <strong class="text-sky-800">🕵️ 老闆的偵探推理與薪資設計邏輯：</strong><br/>
+          ${r.logic}
+        </div>
+      `;
+    }
+
+    // ==================== 模擬器 3 資料：新車車主小美與車險自負額 ====================
+    let insPolicy = 'zero';
+    let insEvent = 'safe';
+
+    function setInsuranceState(pol, evt) {
+      if (pol) insPolicy = pol;
+      if (evt) insEvent = evt;
+
+      // 更新按鈕樣式
+      document.getElementById('exp3-pol-zero').className = insPolicy === 'zero'
+        ? 'p-4 rounded-2xl border-2 text-left transition-all bg-rose-50 border-rose-600 shadow-sm'
+        : 'p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm';
+
+      document.getElementById('exp3-pol-ded').className = insPolicy === 'deductible'
+        ? 'p-4 rounded-2xl border-2 text-left transition-all bg-emerald-50 border-emerald-600 shadow-sm'
+        : 'p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm';
+
+      ['safe', 'minor', 'major'].forEach(e => {
+        const btn = document.getElementById(`exp3-evt-${e}`);
+        btn.className = insEvent === e
+          ? 'p-3.5 rounded-xl border-2 text-center transition-all bg-ink-900 text-white border-ink-900'
+          : 'p-3.5 rounded-xl border-2 text-center transition-all bg-white text-ink-800 border-paper-border hover:bg-paper-warm';
+      });
+
+      const costMap = { safe: 0, minor: 18000, major: 120000 };
+      const totalCost = costMap[insEvent];
+      let userPay = 0;
+      let insurerPay = 0;
+
+      if (insPolicy === 'zero') {
+        userPay = 0;
+        insurerPay = totalCost;
+      } else {
+        userPay = totalCost === 0 ? 0 : Math.min(10000, totalCost);
+        insurerPay = Math.max(0, totalCost - 10000);
+      }
+
+      const cautionText = insPolicy === 'zero'
+        ? '⚠️ <strong>小美的開車謹慎度（低）：</strong>因為不管撞多嚴重都不用自己掏錢，小美在雨夜趕路或窄巷停車時容易掉以輕心，出事機率大幅上升。'
+        : '✅ <strong>小美的開車謹慎度（高）：</strong>因為只要出事就得立刻自掏腰包 10,000 元，小美會專注保持安全車距；同時她知道大車禍超過 1 萬元的部分保險公司全扛，因此開車既謹慎又安心！';
+
+      document.getElementById('exp3-display').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+          <div class="bg-white p-4 rounded-xl border border-paper-border text-center">
+            <div class="text-xs text-ink-500">本次事故總維修費</div>
+            <div class="text-xl font-bold text-ink-900 mt-1">NT$ ${totalCost.toLocaleString()}</div>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-paper-border text-center">
+            <div class="text-xs text-rose-600 font-bold">小美自負金額</div>
+            <div class="text-xl font-bold text-rose-700 mt-1">NT$ ${userPay.toLocaleString()}</div>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-paper-border text-center">
+            <div class="text-xs text-emerald-600 font-bold">保險公司理賠金額</div>
+            <div class="text-xl font-bold text-emerald-700 mt-1">NT$ ${insurerPay.toLocaleString()}</div>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-xl border border-paper-border text-sm sm:text-base text-ink-700 leading-relaxed">
+          ${cautionText}
+        </div>
+      `;
+    }
+
+    // ==================== 模擬器 4 資料：雙零件故障診斷燈號 ====================
+    let monSys = 'blind';
+    let monCause = 'internal';
+
+    function setMonitorState(sys, cause) {
+      if (sys) monSys = sys;
+      if (cause) monCause = cause;
+
+      document.getElementById('exp4-sys-blind').className = monSys === 'blind'
+        ? 'p-4 rounded-2xl border-2 text-left transition-all bg-rose-50 border-rose-600 shadow-sm'
+        : 'p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm';
+
+      document.getElementById('exp4-sys-smart').className = monSys === 'smart'
+        ? 'p-4 rounded-2xl border-2 text-left transition-all bg-emerald-50 border-emerald-600 shadow-sm'
+        : 'p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm';
+
+      document.getElementById('exp4-cause-int').className = monCause === 'internal'
+        ? 'p-3.5 rounded-xl border-2 text-center transition-all bg-ink-900 text-white border-ink-900'
+        : 'p-3.5 rounded-xl border-2 text-center transition-all bg-white text-ink-800 border-paper-border hover:bg-paper-warm';
+
+      document.getElementById('exp4-cause-ext').className = monCause === 'external'
+        ? 'p-3.5 rounded-xl border-2 text-center transition-all bg-ink-900 text-white border-ink-900'
+        : 'p-3.5 rounded-xl border-2 text-center transition-all bg-white text-ink-800 border-paper-border hover:bg-paper-warm';
+
+      let title = '';
+      let badge = '';
+      let badgeClass = '';
+      let desc = '';
+
+      if (monSys === 'blind') {
+        title = '無診斷燈號：老闆只看到「第 4 天停擺」，老林實領 35,000 元（被扣薪）';
+        badge = '資訊不足：好人易受冤枉，激勵成本高';
+        badgeClass = 'bg-rose-100 text-rose-800';
+        desc = monCause === 'internal'
+          ? '這次確實是老林負責的內部零件壞掉，扣薪算合理。但問題在於：因為沒有燈號，老林平常每天都在擔心「萬一外部穩壓器壞掉我也要跟著被扣薪」，因此他要求老闆在正常運作時必須給更高的風險貼水，導致老闆的總用人成本偏高。'
+          : '<strong>老林蒙受不白之冤！</strong>明明是外部穩壓模組被台電突波燒壞，老林每天都很認真保養，卻因為沒有診斷燈號而被當成偷懶扣薪。這會嚴重打擊老林的工作士氣，也讓雙方陷入低效率的次佳合約中。';
+      } else {
+        if (monCause === 'internal') {
+          title = '燈號顯示 y = 0（內部零件故障）：老林實領 34,000 元（精準問責）';
+          badge = '責任明確：維持高標準保養誘因';
+          badgeClass = 'bg-sky-100 text-sky-800';
+          desc = '診斷燈號明確指出壞掉的是老林負責保養的核心零件！因為過濾掉了外部雜訊，第 4 天就壞掉更強烈指向保養疏失，合約精準扣薪以維持老林的努力誘因。';
+        } else {
+          title = '燈號顯示 y = 1（外部穩壓器故障）：老林實領 42,000 元（洗刷冤屈、免責保障！）';
+          badge = '柏拉圖改善：老闆與老林雙贏！';
+          badgeClass = 'bg-emerald-100 text-emerald-800';
+          desc = '診斷燈號證明這次停擺完全是外部環境造成，與老林無關！合約立刻啟動免責保障，不扣老林薪水。因為老林不再需要為「外部運氣差」提心吊膽，他承擔的總風險大幅下降，老闆也能用更低的整體激勵成本換取同樣高的保養品質——這正是論文命題 3 的雙贏奇蹟！';
+        }
+      }
+
+      document.getElementById('exp4-display').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <h4 class="font-bold text-base sm:text-lg text-ink-900">${title}</h4>
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${badgeClass}">${badge}</span>
+        </div>
+        <p class="text-sm sm:text-base text-ink-700 leading-relaxed bg-white p-4 rounded-xl border border-paper-border">
+          ${desc}
+        </p>
+      `;
+    }
+
+    // ==================== 模擬器 5 資料：暴雨外送員與條件式稽核 ====================
+    let delWeather = 'sunny';
+    let delMode = 'rigid';
+
+    function setDeliveryState(weather, mode) {
+      if (weather) delWeather = weather;
+      if (mode) delMode = mode;
+
+      document.getElementById('exp5-w-sunny').className = delWeather === 'sunny'
+        ? 'p-4 rounded-2xl border-2 text-left transition-all bg-amber-50 border-amber-500 shadow-sm'
+        : 'p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm';
+
+      document.getElementById('exp5-w-storm').className = delWeather === 'storm'
+        ? 'p-4 rounded-2xl border-2 text-left transition-all bg-purple-50 border-purple-600 shadow-sm'
+        : 'p-4 rounded-2xl border-2 text-left transition-all bg-white border-paper-border hover:bg-paper-warm';
+
+      document.getElementById('exp5-m-rigid').className = delMode === 'rigid'
+        ? 'p-3.5 rounded-xl border-2 text-center transition-all bg-ink-900 text-white border-ink-900'
+        : 'p-3.5 rounded-xl border-2 text-center transition-all bg-white text-ink-800 border-paper-border hover:bg-paper-warm';
+
+      document.getElementById('exp5-m-smart').className = delMode === 'smart'
+        ? 'p-3.5 rounded-xl border-2 text-center transition-all bg-ink-900 text-white border-ink-900'
+        : 'p-3.5 rounded-xl border-2 text-center transition-all bg-white text-ink-800 border-paper-border hover:bg-paper-warm';
+
+      let headline = '';
+      let story = '';
+      let costNote = '';
+
+      if (delWeather === 'sunny' && delMode === 'rigid') {
+        headline = '☀️ 大晴天 ＋ 僵化標準：阿凱輕鬆達標，但平台無法察覺「順風偷懶」';
+        story = '大晴天路況極好，其實只要 15 分鐘就能送到，但因為合約只規定「30 分鐘內送到就不罰」，阿凱中途停下來買杯飲料、慢慢騎 28 分鐘送到也完全沒事。';
+        costNote = '平台雖然沒花監控費，但無法區分「天氣好輕鬆達標」與「認真衝刺」。';
+      } else if (delWeather === 'sunny' && delMode === 'smart') {
+        headline = '☀️ 大晴天 ＋ 同區基準與條件式稽核：免查核直接結算，省下管理費！';
+        story = '系統自動比對同區外送員平均送達時間（$y = 18$ 分鐘），阿凱在 17 分鐘內送達，表現優於同區平均！平台<strong>完全不啟動人工稽核（監控成本為 0）</strong>，直接發放達標獎金。';
+        costNote = '條件式稽核精神：表現正常時零監控成本，把資源留給真正異常的狀況。';
+      } else if (delWeather === 'storm' && delMode === 'rigid') {
+        headline = '⛈️ 暴雨日 ＋ 僵化標準：阿凱眼看一定超時，乾脆直接下線回家！';
+        story = '阿凱早上推開門看到狂風暴雨，心算就算拼命騎車也要 42 分鐘才送得到，肯定超過 30 分鐘被平台重罰扣錢。「既然認真跑還要倒貼罰款，不如關掉 App 回家睡覺！」結果暴雨天全城大缺工、消費者叫不到外送。';
+        costNote = '無視現場難度（$z$）的僵化合約，在惡劣環境下會徹底摧毀工作誘因。';
+      } else {
+        headline = '⛈️ 暴雨日 ＋ 同區基準與條件式稽核：洗刷超時冤屈，阿凱安心冒雨接單！';
+        story = '雖然阿凱花了 42 分鐘才送到，但系統比對同區所有外送員的平均時間（$y = 48$ 分鐘），立刻判斷出今天處於暴雨高難度狀態（$z = \\text{困難}$），不僅免除超時罰款，還加發暴雨津貼！唯有當某位外送員花了 85 分鐘（遠遠落後同區 48 分鐘警戒線）時，系統才啟動異常稽核確認是否繞路摸魚。';
+        costNote = '完美結合第 6 節（事前難度不對稱）與第 7 節（條件式異常稽核省成本）！';
+      }
+
+      document.getElementById('exp5-display').innerHTML = `
+        <h4 class="font-bold text-base sm:text-lg text-ink-900 mb-2">${headline}</h4>
+        <p class="text-sm sm:text-base text-ink-700 leading-relaxed bg-white p-4 rounded-xl border border-paper-border mb-3">
+          ${story}
+        </p>
+        <div class="text-xs sm:text-sm font-medium text-purple-900 bg-purple-50/80 px-4 py-2.5 rounded-xl border border-purple-100">
+          💡 <strong>制度設計亮點：</strong>${costNote}
+        </div>
+      `;
+    }
+
+    // ==================== 分頁切換與網址 Hash 雙向同步 ====================
+    function switchPage(pageNum, updateHash = false) {
+      if (pageNum < 1 || pageNum > maxPages) return;
+      activePage = pageNum;
+
+      for (let i = 1; i <= maxPages; i++) {
+        const pageEl = document.getElementById(`page-${i}`);
+        const btnEl = document.getElementById(`tab-btn-${i}`);
+        if (i === pageNum) {
+          pageEl.classList.remove('hidden');
+          btnEl.classList.remove('nav-pill-inactive');
+          btnEl.classList.add('nav-pill-active');
+          btnEl.setAttribute('aria-selected', 'true');
+        } else {
+          pageEl.classList.add('hidden');
+          btnEl.classList.remove('nav-pill-active');
+          btnEl.classList.add('nav-pill-inactive');
+          btnEl.setAttribute('aria-selected', 'false');
+        }
+      }
+
+      // 同步更新頂部「返回數理與 Desmos 互動版」按鈕的對應單元錨點
+      const topGuideLink = document.getElementById('top-guide-link');
+      if (topGuideLink && storyToUnitHash[activePage]) {
+        topGuideLink.href = `holmstrom_1979_guide.html${storyToUnitHash[activePage]}`;
+      }
+
+      // 更新網址 hash（不產生多餘瀏覽器歷史紀錄堆疊）
+      if (updateHash) {
+        history.replaceState(null, '', `#story${activePage}`);
+      }
+
+      // 更新底部頁碼與上一頁/下一頁按鈕狀態
+      document.getElementById('page-indicator').textContent = activePage;
+      document.getElementById('prev-page-btn').disabled = (activePage === 1);
+      document.getElementById('next-page-btn').disabled = (activePage === maxPages);
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function stepPage(delta) {
+      switchPage(activePage + delta, true);
+    }
+
+    function syncPageFromHash() {
+      const hash = window.location.hash.toLowerCase();
+      const match = hash.match(/^#story([1-5])$/);
+      if (match) {
+        switchPage(parseInt(match[1], 10), false);
+      } else {
+        switchPage(1, false);
+      }
+    }
+
+    // 監聽網址 hash 變化與頁面初始載入
+    window.addEventListener('hashchange', syncPageFromHash);
+    window.addEventListener('DOMContentLoaded', () => {
+      selectContractExp('A');
+      selectMachineResult(3);
+      setInsuranceState('zero', 'safe');
+      setMonitorState('blind', 'internal');
+      setDeliveryState('sunny', 'rigid');
+      syncPageFromHash();
+    });
+  </script>
+</body>
+</html>
