@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第 7 章 7.1 比較利益與貿易：PPF、邊際轉換率與空間資源配置（斯育報告）</title>
+
+    <!-- MathJax 3 數學公式渲染庫 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Desmos Graphing Calculator API -->
+    <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #0284c7;
+            --accent-color: #d97706;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+            --highlight-bg: #f0f9ff;
+            --callout-bg: #fffbe3;
+            --warning-bg: #fef2f2;
+            --warning-border: #ef4444;
+            --success-bg: #f0fdf4;
+            --success-border: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px 48px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-tag {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        /* 分頁導覽列 (Pagination Tabs) */
+        .page-nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            flex: 1 1 auto;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: var(--highlight-bg);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .book-card {
+            background-color: var(--highlight-bg);
+            border-left: 5px solid var(--secondary-color);
+            padding: 18px 24px;
+            margin: 20px 0 28px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .book-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+        }
+
+        .book-card p {
+            margin: 6px 0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.48rem;
+            margin-top: 32px;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.18rem;
+            margin-top: 26px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 22px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .card-header {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+        }
+
+        .concept-box {
+            background-color: var(--callout-bg);
+            border: 1px solid #fef08a;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .concept-title {
+            font-weight: bold;
+            color: #9a3412;
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+        }
+
+        .case-study {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 22px 24px;
+            border-radius: 8px;
+            margin: 22px 0;
+        }
+
+        .case-tag {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .math-block {
+            background-color: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.12rem;
+            margin: 18px 0;
+            overflow-x: auto;
+        }
+
+        .discussion-box {
+            background-color: var(--success-bg);
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid var(--success-border);
+            padding: 22px 26px;
+            border-radius: 8px;
+            margin: 28px 0;
+        }
+
+        .discussion-title {
+            font-weight: bold;
+            color: #14532d;
+            font-size: 1.12rem;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--highlight-bg);
+            color: var(--primary-color);
+        }
+
+        ol, ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Desmos 容器樣式 */
+        .desmos-wrapper {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0 30px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            background: #fff;
+        }
+
+        .desmos-header {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .desmos-reset-btn {
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .desmos-reset-btn:hover {
+            background: #0369a1;
+        }
+
+        .desmos-canvas {
+            width: 100%;
+            height: 450px;
+        }
+
+        /* 底部上下頁按鈕列 */
+        .page-footer-nav {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1.5px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--secondary-color);
+        }
+
+        .nav-btn:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #475569;
+        }
+    </style>
+</head>
+<body class="tex2jax_process">
+
+<div class="container">
+    <div class="header-tag">個體經濟學第 7 章：比較利益與貿易導讀（第一部分）</div>
+    <h1>7.1 比較利益與貿易：生產可能曲線、分工利得與空間配置</h1>
+
+    <div class="book-card">
+        <h3>章節架構與簡報資訊</h3>
+        <p><strong>核心主題：</strong>自願交換三大原則、生產可能曲線（PPF）、邊際轉換率（$MRT$）、比較利益（Comparative Advantage）、多地區分工與色諾芬（Xenophon）空間資源配置</p>
+        <p><strong>實務連結：</strong>美國四州（路易斯安那州、加州、密蘇里州、德州）作物配置與線性規劃（Linear Programming）儲藏空間最佳化</p>
+        <p><strong>簡報導讀人：</strong>斯育 ｜ <strong>課堂指導點評：</strong>池秉聰 教授</p>
+    </div>
+
+    <!-- 頂部分頁導覽列 -->
+    <div class="page-nav-bar" id="topNav">
+        <button class="tab-btn active" onclick="goToPage(1)">第 1 頁：7.1.1 交換原則與 PPF</button>
+        <button class="tab-btn" onclick="goToPage(2)">第 2 頁：濕地旱地整合與 Desmos</button>
+        <button class="tab-btn" onclick="goToPage(3)">第 3 頁：專業分工與練習 7.1–7.2</button>
+        <button class="tab-btn" onclick="goToPage(4)">第 4 頁：四州模型與色諾芬線性規劃</button>
+        <button class="tab-btn" onclick="goToPage(5)">第 5 頁：教授點評與生活案例解析</button>
+    </div>
+
+    <!-- ==================== 第 1 頁 ==================== -->
+    <div class="page-section active" id="page-1">
+        <h2>一、 7.1.1 自願交換與貿易利得的三個基本原則</h2>
+        <p>第 7 章的核心問題是：<strong>「人們或國家之間為什麼要進行交易？專業分工如何憑空創造出額外的社會價值？」</strong> 斯育首先整理了自願交易得以成立並創造利得的三個基礎條件：</p>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-header">1. 互利自願交換</div>
+                <p><strong>Voluntary Exchange：</strong> 在理性且資訊充分的情況下，買賣雙方進行的自願資源交換<strong>必定對雙方都有利（雙贏）</strong>。因為若有任何一方認為交換會使自己受損，就會直接拒絕交易。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">2. 現有財貨重分配</div>
+                <p><strong>Reallocation of Existing Goods：</strong> 即使社會沒有生產出任何新產品，僅僅將現有財貨透過交換重新分配給評價較高的人（例如交換彼此多餘的物品），也能提升雙方效用（符合原則一）。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">3. 資源專業化分工</div>
+                <p><strong>Specialization：</strong> 當交易的財貨是由「在該用途上更具生產力（機會成本更低）」的資源所生產時，<strong>貿易利得（Gains from Trade）將會大幅倍增</strong>。</p>
+            </div>
+        </div>
+
+        <h2>二、 生產可能曲線（PPF）與邊際轉換率（$MRT$）</h2>
+        <p>為了嚴謹分析專業化生產，經濟學引入兩個核心幾何與數學工具：</p>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">工具一：生產可能曲線（PPF）</div>
+                <p><strong>Production Possibility Frontier：</strong> 顯示在既定資源與技術下，生產一定數量橫軸財貨（稻米 $R$）時，所能生產縱軸財貨（小麥 $W$）的最大數量。</p>
+                <ul>
+                    <li><strong>曲線上（On PPF）：</strong> 資源充分且有效率利用（生產效率）。</li>
+                    <li><strong>曲線內（Inside PPF）：</strong> 存在閒置資源或無效率配置。</li>
+                    <li><strong>曲線外（Outside PPF）：</strong> 超出現有產能限制，目前不可行。</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header">工具二：邊際轉換率（$MRT_{R,W}$）</div>
+                <p><strong>Marginal Rate of Transformation：</strong> 即生產可能曲線<strong>斜率的絕對值</strong>，代表「每多生產 $1$ 單位橫軸財貨（稻米 $R$），必須放棄多少單位縱軸財貨（小麥 $W$）」的<strong>機會成本</strong>。</p>
+                <div class="math-block">
+                    $$MRT_{R,W} = \left| \frac{\Delta W}{\Delta R} \right| = -\text{PPF 斜率}$$
+                </div>
+                <p><em>符號慣例：</em> 橫軸財貨（$R$）寫在前面，代表以縱軸財貨（$W$）衡量的橫軸機會成本。</p>
+            </div>
+        </div>
+
+        <h2>三、 濕地（Wetland）與旱地（Dryland）的生產力對比</h2>
+        <p>假設一位農夫擁有兩塊土地，皆可用來種植橫軸的<strong>稻米（$R$）</strong>與縱軸的<strong>小麥（$W$）</strong>：</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>農地類型</th>
+                    <th>全種稻米最大產量 ($R$)</th>
+                    <th>全種小麥最大產量 ($W$)</th>
+                    <th>生產可能線方程式</th>
+                    <th>種植 $1$ 單位稻米的機會成本 ($MRT_{R,W}$)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>濕地（Wetland）</strong><br>（南方水田，適合種稻）</td>
+                    <td><strong>$20$ 蒲式耳</strong></td>
+                    <td><strong>$10$ 蒲式耳</strong></td>
+                    <td>$W = 10 - 0.5R$</td>
+                    <td><strong>$0.5$ 蒲式耳小麥</strong>（斜率 $= -0.5$）<br><span style="color: #0284c7; font-weight: bold;">$\implies$ 稻米機會成本較低（具有比較利益）</span></td>
+                </tr>
+                <tr>
+                    <td><strong>旱地（Dryland）</strong><br>（北方旱田，適合種麥）</td>
+                    <td><strong>$10$ 蒲式耳</strong></td>
+                    <td><strong>$20$ 蒲式耳</strong></td>
+                    <td>$W = 20 - 2R$</td>
+                    <td><strong>$2.0$ 蒲式耳小麥</strong>（斜率 $= -2.0$）<br><span style="color: #d97706; font-weight: bold;">$\implies$ 小麥機會成本較低（僅 $0.5$ 稻米）</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ==================== 第 2 頁（Desmos 互動圖形） ==================== -->
+    <div class="page-section" id="page-2">
+        <h2>一、 兩塊農地合併的生產可能曲線（分段線性 PPF）</h2>
+        <p>當農夫同時擁有「濕地」與「旱地」兩塊農地時，應如何配置土地才能達到最高效率？原則是：<strong>「永遠優先動用機會成本最低的土地！」</strong></p>
+
+        <ul>
+            <li><strong>起點（全種小麥，圖 7.3 縱軸截距）：</strong> 兩塊地全種小麥，共可生產 $10 + 20 = \mathbf{30}$ 蒲式耳小麥，$0$ 蒲式耳稻米，座標為 $(0, 30)$。</li>
+            <li><strong>第一階段（$0 \le R \le 20$，優先使用濕地種稻）：</strong> 欲增加稻米產量，應先將種稻機會成本較低的<strong>濕地（$MRT = 0.5$）</strong>改種稻米。直到濕地全數改種稻米（產出 $20$ 單位稻米），旱地仍維持全種小麥（產出 $20$ 單位小麥），到達<strong>轉折點（Kink Point）$(20, 20)$</strong>。</li>
+            <li><strong>第二階段（$20 &lt; R \le 30$，被迫動用旱地種稻）：</strong> 若需要超過 $20$ 單位稻米，只能開始把<strong>旱地（$MRT = 2.0$）</strong>改種稻米，此時每多產 $1$ 單位稻米必須犧牲 $2$ 單位小麥，曲線變得更陡峭，直到全種稻米到達橫軸截距 $(30, 0)$。</li>
+        </ul>
+
+        <div class="desmos-wrapper">
+            <div class="desmos-header">
+                <span><strong>Desmos 互動圖表（圖 7.1–7.3）：</strong>濕地、旱地與兩地合併之分段生產可能曲線（可勾選左側圖層切換）</span>
+                <button class="desmos-reset-btn" onclick="resetPpfGraph()">重設視角與圖層</button>
+            </div>
+            <div id="desmos-ppf-calc" class="desmos-canvas"></div>
+        </div>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 從分段折線到「凹向原點（Concave）」的平滑 PPF（圖 7.4）</div>
+            <p>當一座農場或一個國家擁有許多塊生產力各異的土地（或專長不同的勞工）時，依照<strong>「機會成本由小到大（斜率由平緩到陡峭）」</strong>依序投入生產，無數條短線段連接起來，就會形成經濟學教科書中最經典的<strong>平滑凹向原點（Bowed-out / Concave to the Origin）生產可能曲線</strong>——這正是「邊際機會成本遞增法則」的幾何來源！</p>
+        </div>
+    </div>
+
+    <!-- ==================== 第 3 頁 ==================== -->
+    <div class="page-section" id="page-3">
+        <h2>一、 專業分工與貿易利得：自給自足 vs. 專業化交換</h2>
+        <p>現在假設濕地與旱地分屬於兩位獨立的農夫（濕地農夫與旱地農夫），且兩人都希望消費<strong>等量的稻米與小麥（$R = W$，即 $45^\circ$ 均等消費線）</strong>：</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>生產與消費模式</th>
+                    <th>濕地農夫 ($W = 10 - 0.5R$)</th>
+                    <th>旱地農夫 ($W = 20 - 2R$)</th>
+                    <th>兩人社會總產量</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. 自給自足（Autarky）</strong><br>各自令 $R = W$</td>
+                    <td>解 $R = 10 - 0.5R \implies 1.5R = 10$<br>產出並消費：<strong>$6\frac{2}{3}$ 稻米、$6\frac{2}{3}$ 小麥</strong></td>
+                    <td>解 $R = 20 - 2R \implies 3R = 20$<br>產出並消費：<strong>$6\frac{2}{3}$ 稻米、$6\frac{2}{3}$ 小麥</strong></td>
+                    <td>總稻米：$13\frac{1}{3}$<br>總小麥：$13\frac{1}{3}$<br>（總計 $26\frac{2}{3}$ 單位）</td>
+                </tr>
+                <tr>
+                    <td><strong>2. 完全專業化分工</strong><br>各自專攻比較利益作物</td>
+                    <td>全種稻米：<strong>$20$ 稻米、$0$ 小麥</strong></td>
+                    <td>全種小麥：<strong>$0$ 稻米、$20$ 小麥</strong></td>
+                    <td>總稻米：<strong>$20$（$+6\frac{2}{3}$）</strong><br>總小麥：<strong>$20$（$+6\frac{2}{3}$）</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>3. 貿易交換後（1 : 1 交換）</strong><br>濕地用 $10$ 稻米換 $10$ 小麥</td>
+                    <td>最終消費：<strong>$10$ 稻米、$10$ 小麥</strong><br>（比自給自足各多 $+3\frac{1}{3}$ 單位！）</td>
+                    <td>最終消費：<strong>$10$ 稻米、$10$ 小麥</strong><br>（比自給自足各多 $+3\frac{1}{3}$ 單位！）</td>
+                    <td><strong>雙方皆獲得貿易利得（Gains from Trade）！</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 貿易條件（Terms of Trade）的互利區間</div>
+            <p>只要市場上的交換比率（每單位稻米可換得的小麥數量 $\frac{P_R}{P_W}$）介於雙方的機會成本之間，即 <strong>$0.5 &lt; \frac{P_R}{P_W} &lt; 2.0$</strong>，雙方透過專業化生產並進行貿易，最終消費組合都會嚴格超越各自原本的生產可能曲線！</p>
+        </div>
+
+        <h2>二、 課本練習題 7.1 與 7.2 完整解析</h2>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">練習 7.1：新增第三塊農地（中庸地）</div>
+                <p><strong>題目設定：</strong> 新增第三塊農地，全種稻米可得 $15$ 單位，全種小麥亦可得 $15$ 單位（即 $MRT_{R,W} = 1.0$）。</p>
+                <p><strong>三地合併 PPF 排序（機會成本由低到高）：</strong></p>
+                <ol>
+                    <li><strong>全種小麥起點：</strong> $(0, 10 + 15 + 20) = \mathbf{(0, 45)}$。</li>
+                    <li><strong>先用濕地（$MRT = 0.5$）：</strong> 產 $20$ 稻米，轉折點 1 為 $\mathbf{(20, 35)}$。</li>
+                    <li><strong>再用第三塊地（$MRT = 1.0$）：</strong> 再增產 $15$ 稻米，轉折點 2 為 $\mathbf{(35, 20)}$。</li>
+                    <li><strong>最後用旱地（$MRT = 2.0$）：</strong> 再增產 $10$ 稻米，橫軸終點為 $\mathbf{(45, 0)}$。</li>
+                </ol>
+            </div>
+            <div class="card">
+                <div class="card-header">練習 7.2：一般化消費比例 $W = kR$（其中 $k &gt; 0$）</div>
+                <p><strong>1. 自給自足消費量：</strong></p>
+                <ul>
+                    <li><strong>濕地農夫：</strong> 代入 $kR = 10 - 0.5R \implies R_W = \frac{10}{k + 0.5}$，$W_W = \frac{10k}{k + 0.5}$。</li>
+                    <li><strong>旱地農夫：</strong> 代入 $kR = 20 - 2R \implies R_D = \frac{20}{k + 2}$，$W_D = \frac{20k}{k + 2}$。</li>
+                </ul>
+                <p><strong>2. 合作極大化總產出（在 $W_{total} = k R_{total}$ 限制下）：</strong></p>
+                <ul>
+                    <li>若 $k \le 1$（偏愛稻米）：濕地全種稻米（$20$），旱地配合補齊比例（$20 - 2R_D = k(20 + R_D)$），總產出恆大於自給自足總和。</li>
+                    <li>若 $k &gt; 1$（偏愛小麥）：旱地全種小麥（$20$），濕地配合補齊比例（$20 + 10 - 0.5R_W = k R_W$），合作總產出同樣嚴格超越自給自足！</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 第 4 頁 ==================== -->
+    <div class="page-section" id="page-4">
+        <h2>一、 多地區模型與相對價格判定準則（美國四州案例）</h2>
+        <p>在多生產者市場中，判定一個地區對某財貨是否具有「比較利益」的黃金準則是：<strong>「只要該地區生產某財貨的機會成本低於市場相對價格，就應該專業生產該財貨！」</strong></p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>美國州別</th>
+                    <th>種稻機會成本 ($MRT_{R,W}$)</th>
+                    <th>當稻米相對價格 $\frac{P_R}{P_W} = 1.0$</th>
+                    <th>當稻米相對價格跌至 $\frac{P_R}{P_W} = 0.5$</th>
+                    <th>當稻米相對價格漲至 $\frac{P_R}{P_W} = 1.5$</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>路易斯安那州</strong></td>
+                    <td><strong>$0.3$</strong>（最低）</td>
+                    <td>種稻米（$0.3 &lt; 1.0$）</td>
+                    <td>種稻米（$0.3 &lt; 0.5$）</td>
+                    <td>種稻米（$0.3 &lt; 1.5$）</td>
+                </tr>
+                <tr>
+                    <td><strong>加州</strong></td>
+                    <td><strong>$0.7$</strong></td>
+                    <td>種稻米（$0.7 &lt; 1.0$）</td>
+                    <td><strong style="color: #dc2626;">改種小麥！</strong>（$0.7 &gt; 0.5$）</td>
+                    <td>種稻米（$0.7 &lt; 1.5$）</td>
+                </tr>
+                <tr>
+                    <td><strong>密蘇里州</strong></td>
+                    <td><strong>$1.3$</strong></td>
+                    <td>種小麥（$1.3 &gt; 1.0$）</td>
+                    <td>種小麥（$1.3 &gt; 0.5$）</td>
+                    <td><strong style="color: #0284c7;">改種稻米！</strong>（$1.3 &lt; 1.5$）</td>
+                </tr>
+                <tr>
+                    <td><strong>德州</strong></td>
+                    <td><strong>$1.7$</strong>（最高）</td>
+                    <td>種小麥（$1.7 &gt; 1.0$）</td>
+                    <td>種小麥（$1.7 &gt; 0.5$）</td>
+                    <td>種小麥（$1.7 &gt; 1.5$）</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>二、 應用 7.2：色諾芬（Xenophon）空間配置與線性規劃（LP）</h2>
+        <p>古希臘哲學家<strong>色諾芬（Xenophon）</strong>在《經濟論》（<em>Oeconomicus</em>）中曾指出：乾燥通風的房間適合儲藏穀物，陰涼的房間適合儲藏葡萄酒。經濟學家將此問題模型化為「空間資源配置的比較利益與線性規劃」：</p>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">房間儲藏容量與機會成本比較</div>
+                <ul>
+                    <li><strong>A 室（乾燥、通風、陽光充足）：</strong> 最多可存 <strong>$100$ 磅無花果乾</strong>，或 <strong>$100$ 加侖葡萄酒</strong>。<br>
+                    $\implies$ 存 $1$ 磅無花果乾的機會成本 $= \mathbf{1}$ 加侖葡萄酒。</li>
+                    <li><strong>B 室（潮濕、溫暖、陰暗，易使果乾腐壞）：</strong> 最多僅能存 <strong>$80$ 磅無花果乾</strong>，或 <strong>$60$ 加侖葡萄酒</strong>。<br>
+                    $\implies$ 存 $1$ 磅無花果乾的機會成本 $= \frac{60}{80} = \mathbf{0.75}$ 加侖葡萄酒（反之，存 $1$ 加侖葡萄酒僅犧牲 $\frac{4}{3}$ 磅果乾，B 室在葡萄酒儲藏上有比較利益！）。</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header">最佳化空間配置解（需存 $50$ 磅果乾＋最大化存酒量）</div>
+                <ol>
+                    <li><strong>優先滿足 $50$ 磅無花果乾：</strong> 放入無花果乾機會成本較低的 <strong>A 室</strong>（$50$ 磅佔用 A 室 $50\%$ 空間，避免在 B 室腐壞）。</li>
+                    <li><strong>A 室剩餘 $50\%$ 空間：</strong> 全部用來存放葡萄酒，可存 $100 \times 50\% = \mathbf{50}$ 加侖。</li>
+                    <li><strong>B 室 $100\%$ 空間：</strong> 全力發揮葡萄酒比較利益，可存 $\mathbf{60}$ 加侖（若題目給定先放 $60$ 磅果乾在 B 室佔 $75\%$，剩餘 $25\%$ 存 $15$ 加侖，合計 $50 + 15 = \mathbf{65}$ 加侖；若全按比較利益配置則最高可達 $50 + 60 = 110$ 加侖）。</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="math-block">
+            $$\text{線性規劃（LP）模型：} \quad \max \; W_A + W_B \quad \text{s.t.} \quad \begin{cases} F_A + F_B \ge 50 &amp; (\text{無花果乾最低儲量}) \\ \frac{F_A}{100} + \frac{W_A}{100} \le 1 &amp; (\text{A 室空間限制}) \\ \frac{F_B}{80} + \frac{W_B}{60} \le 1 &amp; (\text{B 室空間限制}) \end{cases}$$
+        </div>
+        <p><strong>結論：</strong> 透過比較利益的經濟直覺推導，與使用線性規劃軟體求解所得出的最佳空間配置完全一致！</p>
+    </div>
+
+    <!-- ==================== 第 5 頁 ==================== -->
+    <div class="page-section" id="page-5">
+        <h2>一、 池秉聰教授點評：如何真正「消化」並傳達經濟學直覺？</h2>
+
+        <div class="case-study">
+            <span class="case-tag">課堂教學回饋與概念釐清</span>
+            <p><strong>1. 相對價格變動為何會改變各州種植決策？</strong><br>
+            池教授針對美國四州案例提問：「當稻米相對價格 $\frac{P_R}{P_W}$ 從 $1.0$ 跌到 $0.5$ 時，代表什麼經濟意義？」<br>
+            <strong>解析：</strong> 因為橫軸是稻米（$R$）、縱軸是小麥（$W$），相對價格 $\frac{P_R}{P_W}$ 就是預算線／等收益線的斜率絕對值。當它從 $1.0$ 降為 $0.5$（斜率變平緩），代表<strong>稻米變便宜了、小麥相對變貴了</strong>！原本種稻機會成本為 $0.7$ 的加州，發現種稻賺得不如改種小麥划算（$0.7 &gt; 0.5$），於是果斷轉作小麥，創造更高的整體收益。</p>
+
+            <p><strong>2. 如何用「研究生的日常生活」理解 PPF 與邊際轉換率（$MRT$）？</strong><br>
+            池教授提醒同學：簡報不是把課本內容照本宣科唸出來，而是要用聽眾有感的生活例子來解釋：</p>
+            <ul>
+                <li><strong>個人的生產可能曲線（時間分配）：</strong> 每個研究生每天只有 24 小時（有限資源）。若你把時間分配在「寫碩士論文（$X$ 軸）」與「打工賺生活費（$Y$ 軸）」，全心寫論文最多可寫出一定進度，全力打工最多可賺一定薪水，兩者之間的取捨界線就是你個人的 PPF。</li>
+                <li><strong>團隊合作的平滑 PPF（從個人到小組）：</strong> 每個人的專長（機會成本）不同——例如斯育擅長整理文獻、建廷擅長數理推導、閩章擅長簡報視覺。當一個團隊把所有成員依照「某項任務機會成本由低到高」排序分工時，整個團隊的生產可能曲線就會從單人的直線，組合成一條<strong>凹向原點的平滑 PPF</strong>，而曲線上的斜率（$MRT$）就代表團隊在任務轉換時的機會成本變化！</li>
+            </ul>
+        </div>
+
+        <div class="discussion-box">
+            <div class="discussion-title">💬 課後思考與延伸討論題目</div>
+            <ol>
+                <li><strong>AI 工具與個人 PPF 的外移：</strong> 簡報中提到同學們善用 Gemini 協助閱讀文獻與繪製圖表。從生產可能曲線的角度來看，AI 工具的引入是讓你的 PPF 發生<strong>「平行外移」</strong>還是<strong>「偏向某一軸的非對稱外移」</strong>？這又如何改變你分配時間在「資料整理」與「深度思考」的機會成本？</li>
+                <li><strong>宿舍或租屋處的「色諾芬空間配置」：</strong> 試觀察你自己的書桌、衣櫃或冰箱空間，是否存在「把怕潮濕的物品放在潮濕處、或把常用物品塞在深處」的無效率配置？如何運用比較利益原則重新分配空間？</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 底部分頁切換控制列 -->
+    <div class="page-footer-nav">
+        <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>&larr; 上一頁</button>
+        <span class="page-indicator" id="pageIndicator">第 1 頁 / 共 5 頁</span>
+        <button class="nav-btn" id="nextBtn" onclick="changePage(1)">下一頁 &rarr;</button>
+    </div>
+</div>
+
+<script>
+    let currentPage = 1;
+    const totalPages = 5;
+    let ppfCalc = null;
+    let desmosInitialized = false;
+
+    function initDesmosGraphs() {
+        if (desmosInitialized || typeof Desmos === 'undefined') return;
+
+        const ppfElt = document.getElementById('desmos-ppf-calc');
+        ppfCalc = Desmos.GraphingCalculator(ppfElt, {
+            expressions: true,
+            settingsMenu: false,
+            zoomButtons: true,
+            expressionsCollapsed: false
+        });
+        setPpfExpressions();
+
+        desmosInitialized = true;
+    }
+
+    function setPpfExpressions() {
+        if (!ppfCalc) return;
+        ppfCalc.setBlank();
+        ppfCalc.setMathBounds({ left: -3, right: 35, bottom: -3, top: 35 });
+        ppfCalc.setExpressions([
+            // 兩地合併分段 PPF（藍色粗實線）
+            { id: 'comb1', latex: 'y = 30 - 0.5x \\left\\{0 \\le x \\le 20\\right\\}', color: '#1e3a8a', lineWidth: 4 },
+            { id: 'comb2', latex: 'y = 60 - 2x \\left\\{20 < x \\le 30\\right\\}', color: '#1e3a8a', lineWidth: 4 },
+            // 轉折點與端點
+            { id: 'kink', latex: '(20, 20)', color: '#dc2626', label: '轉折點 (20, 20)：濕地全種稻、旱地全種麥', showLabel: true },
+            { id: 'y_int', latex: '(0, 30)', color: '#1e3a8a', label: '(0, 30) 全種小麥', showLabel: true },
+            { id: 'x_int', latex: '(30, 0)', color: '#1e3a8a', label: '(30, 0) 全種稻米', showLabel: true },
+            // 單獨濕地 PPF（青色虛線）
+            { id: 'wet', latex: 'y = 10 - 0.5x \\left\\{0 \\le x \\le 20\\right\\}', color: '#0284c7', lineStyle: Desmos.Styles.DASHED, lineWidth: 2 },
+            // 單獨旱地 PPF（橘色虛線）
+            { id: 'dry', latex: 'y = 20 - 2x \\left\\{0 \\le x \\le 10\\right\\}', color: '#d97706', lineStyle: Desmos.Styles.DASHED, lineWidth: 2 }
+        ]);
+    }
+
+    function resetPpfGraph() {
+        setPpfExpressions();
+    }
+
+    function goToPage(pageNum) {
+        if (pageNum < 1 || pageNum > totalPages) return;
+        currentPage = pageNum;
+
+        document.querySelectorAll('.page-section').forEach((sec, idx) => {
+            sec.classList.toggle('active', idx + 1 === currentPage);
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', idx + 1 === currentPage);
+        });
+
+        document.getElementById('prevBtn').disabled = (currentPage === 1);
+        document.getElementById('nextBtn').disabled = (currentPage === totalPages);
+        document.getElementById('pageIndicator').textContent = `第 ${currentPage} 頁 / 共 ${totalPages} 頁`;
+
+        if (currentPage === 2) {
+            initDesmosGraphs();
+            setTimeout(() => {
+                if (ppfCalc) ppfCalc.resize();
+            }, 60);
+        }
+
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changePage(delta) {
+        goToPage(currentPage + delta);
+    }
+</script>
+
+</body>
+</html>

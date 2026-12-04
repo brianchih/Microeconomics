@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第 7 章 7.2 收入最大化與生產效率：等收益線、角點解與跨生產者 MRT（語沛報告）</title>
+
+    <!-- MathJax 3 數學公式渲染庫 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Desmos Graphing Calculator API -->
+    <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #0284c7;
+            --accent-color: #d97706;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+            --highlight-bg: #f0f9ff;
+            --callout-bg: #fffbe3;
+            --warning-bg: #fef2f2;
+            --warning-border: #ef4444;
+            --success-bg: #f0fdf4;
+            --success-border: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px 48px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-tag {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        /* 分頁導覽列 (Pagination Tabs) */
+        .page-nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            flex: 1 1 auto;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: var(--highlight-bg);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .book-card {
+            background-color: var(--highlight-bg);
+            border-left: 5px solid var(--secondary-color);
+            padding: 18px 24px;
+            margin: 20px 0 28px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .book-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+        }
+
+        .book-card p {
+            margin: 6px 0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.48rem;
+            margin-top: 32px;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.18rem;
+            margin-top: 26px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 22px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .card-header {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+        }
+
+        .concept-box {
+            background-color: var(--callout-bg);
+            border: 1px solid #fef08a;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .concept-title {
+            font-weight: bold;
+            color: #9a3412;
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+        }
+
+        .case-study {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 22px 24px;
+            border-radius: 8px;
+            margin: 22px 0;
+        }
+
+        .case-tag {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .math-block {
+            background-color: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.12rem;
+            margin: 18px 0;
+            overflow-x: auto;
+        }
+
+        .discussion-box {
+            background-color: var(--success-bg);
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid var(--success-border);
+            padding: 22px 26px;
+            border-radius: 8px;
+            margin: 28px 0;
+        }
+
+        .discussion-title {
+            font-weight: bold;
+            color: #14532d;
+            font-size: 1.12rem;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--highlight-bg);
+            color: var(--primary-color);
+        }
+
+        ol, ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Desmos 容器樣式 */
+        .desmos-wrapper {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0 30px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            background: #fff;
+        }
+
+        .desmos-header {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .desmos-reset-btn {
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .desmos-reset-btn:hover {
+            background: #0369a1;
+        }
+
+        .desmos-canvas {
+            width: 100%;
+            height: 450px;
+        }
+
+        /* 底部上下頁按鈕列 */
+        .page-footer-nav {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1.5px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--secondary-color);
+        }
+
+        .nav-btn:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #475569;
+        }
+    </style>
+</head>
+<body class="tex2jax_process">
+
+<div class="container">
+    <div class="header-tag">個體經濟學第 7 章：比較利益與貿易導讀（第二部分）</div>
+    <h1>7.2 收入最大化與生產效率：等收益線、角點解與跨生產者 $MRT$</h1>
+
+    <div class="book-card">
+        <h3>章節架構與簡報資訊</h3>
+        <p><strong>核心主題：</strong>生產可能曲線（PPF）點位解讀、等收益線（Isorevenue Line）、相切內部解（$MRT = \frac{P_R}{P_W}$）、角點解（Corner Solutions）與多生產者生產效率（$MRT_A = MRT_B$）</p>
+        <p><strong>實務與模型連結：</strong>農民稻米與小麥最佳種植組合、價格區間切換（$\frac{P_R}{P_W} &lt; 0.5$、$0.5 \sim 2$、$&gt; 2$）、跨生產者資源重分配套利</p>
+        <p><strong>簡報導讀人：</strong>語沛 ｜ <strong>課堂指導點評：</strong>池秉聰 教授（研究團隊分工與誘因問題延伸）</p>
+    </div>
+
+    <!-- 頂部分頁導覽列 -->
+    <div class="page-nav-bar" id="topNav">
+        <button class="tab-btn active" onclick="goToPage(1)">第 1 頁：PPF 範圍與等收益線</button>
+        <button class="tab-btn" onclick="goToPage(2)">第 2 頁：收入最大化與 Desmos 圖解</button>
+        <button class="tab-btn" onclick="goToPage(3)">第 3 頁：相對價格區間與角點解</button>
+        <button class="tab-btn" onclick="goToPage(4)">第 4 頁：跨生產者生產效率條件</button>
+        <button class="tab-btn" onclick="goToPage(5)">第 5 頁：心得總結與教授點評</button>
+    </div>
+
+    <!-- ==================== 第 1 頁 ==================== -->
+    <div class="page-section active" id="page-1">
+        <h2>一、 從「能生產什麼」走向「如何賺最多」</h2>
+        <p>上一節（7.1）的<strong>生產可能曲線（PPF）</strong>解決了技術層面的問題——在既定的土地、勞力與時間限制下，農民「最多能生產出哪些稻米（$Q_R$）與小麥（$Q_W$）的組合」。然而，PPF 本身並未告訴我們<strong>「哪一種組合賺的錢最多」</strong>。要決定最適生產組合，必須引入<strong>市場價格</strong>與<strong>等收益線（Isorevenue Line）</strong>。</p>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-header">1. PPF 曲線上（On PPF）</div>
+                <p>所有土地與勞動力皆充分利用，達到技術效率。此時若想多產稻米，就必須犧牲部分小麥（沿著曲線移動）。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">2. PPF 曲線內（Inside PPF）</div>
+                <p>雖然兩種作物都有生產，但仍有閒置農田或未充分發揮的勞力，存在效率浪費，總收入必定低於曲線上。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">3. PPF 曲線外（Outside PPF）</div>
+                <p>在現有的土地面積與農業技術下<strong>無法達成（Infeasible）</strong>的產量組合，除非引進新技術或擴增資源。</p>
+            </div>
+        </div>
+
+        <h2>二、 等收益線（Isorevenue Line）的定義與幾何性質</h2>
+        <p>總收益（Total Revenue, $R$）等於兩種作物的售價乘以各自產量之和。當我們固定總收益水準為常數 $\bar{R}$ 時，所有能帶來相同總收益 $\bar{R}$ 的 $(Q_R, Q_W)$ 組合連線，即稱為<strong>等收益線</strong>：</p>
+
+        <div class="math-block">
+            $$R = P_R \cdot Q_R + P_W \cdot Q_W \quad \Longrightarrow \quad Q_W = \frac{R}{P_W} - \left(\frac{P_R}{P_W}\right) Q_R$$
+        </div>
+
+        <div class="case-study">
+            <span class="case-tag">語沛的數值舉例（$P_R = 3$ 元/公斤，$P_W = 2$ 元/公斤）</span>
+            <p>假設市場上稻米每公斤 $3$ 元、小麥每公斤 $2$ 元，考慮以下兩種不同的產出組合：</p>
+            <ul>
+                <li><strong>組合 A：</strong> $10$ 公斤稻米 $+ \; 5$ 公斤小麥 $\implies R = (3 \times 10) + (2 \times 5) = 30 + 10 = \mathbf{40}$ 元。</li>
+                <li><strong>組合 B：</strong> $8$ 公斤稻米 $+ \; 8$ 公斤小麥 $\implies R = (3 \times 8) + (2 \times 8) = 24 + 16 = \mathbf{40}$ 元。</li>
+            </ul>
+            <p><strong>幾何結論：</strong> 組合 A 與組合 B 落在同一條<strong>等收益線（$3 Q_R + 2 Q_W = 40$）</strong>上！</p>
+            <ul>
+                <li><strong>負斜率（$-\frac{P_R}{P_W} = -1.5$）：</strong> 在價格不變下，若要多賣 $1$ 公斤稻米（多賺 $3$ 元）又維持總收入 $40$ 元不變，就必須少賣 $1.5$ 公斤小麥（少賺 $3$ 元）。</li>
+                <li><strong>平行外移代表收入增加：</strong> 越往右上方平行移動的等收益線（例如從 $R=40$ 推向 $R=60$），截距 $\frac{R}{P_W}$ 越大，代表農民獲得的總收入水準越高！</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ==================== 第 2 頁（Desmos 互動圖形） ==================== -->
+    <div class="page-section" id="page-2">
+        <h2>一、 收入最大化的幾何求解：等收益線與 PPF 相切</h2>
+        <p>要在可行生產範圍（PPF 及其內部）內賺取最高收入，農民的目標是：<strong>「將等收益線盡可能往右上方平行外推，直到它剛好觸及 PPF 的最外側邊界！」</strong></p>
+
+        <ul>
+            <li><strong>為何「相交點（Crossing）」不是最大收入？</strong> 若等收益線直接「穿過」PPF，代表該線上仍有部分區段位於 PPF 內部，農民只要把等收益線繼續往右上方平行推移，就能在不超出產能下獲得更高的收入。</li>
+            <li><strong>內部相切解（Interior Tangency Solution）：</strong> 當最高可達的等收益線在平滑的 PPF 中間與之<strong>相切（Tangent）</strong>時，兩條線在切點處的斜率完全相等：</li>
+        </ul>
+
+        <div class="math-block">
+            $$\text{PPF 斜率絕對值} = \text{等收益線斜率絕對值} \quad \Longleftrightarrow \quad MRT_{R,W} = \frac{P_R}{P_W}$$
+        </div>
+
+        <div class="desmos-wrapper">
+            <div class="desmos-header">
+                <span><strong>Desmos 互動圖表（收入最大化）：</strong>拖動滑桿調整相對價格 $p = \frac{P_R}{P_W}$，觀察最適切點移動</span>
+                <button class="desmos-reset-btn" onclick="resetRevGraph()">重設預設價格</button>
+            </div>
+            <div id="desmos-rev-calc" class="desmos-canvas"></div>
+        </div>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 經濟直覺白話解讀：$MRT_{R,W} = \frac{P_R}{P_W}$</div>
+            <p><strong>$MRT_{R,W}$</strong> 是農民生產端「內部轉換的機會成本」（多產 1 單位稻米必須放棄幾單位小麥）；<strong>$\frac{P_R}{P_W}$</strong> 則是市場端「外部交換的價值比率」（多賣 1 單位稻米可換回幾單位小麥的金額）。</p>
+            <ul>
+                <li>若 <strong>$MRT_{R,W} &lt; \frac{P_R}{P_W}$</strong>：增產稻米犧牲的小麥價值小於市場給的報酬 $\implies$ 應<strong>增加稻米、減少小麥</strong>。</li>
+                <li>若 <strong>$MRT_{R,W} &gt; \frac{P_R}{P_W}$</strong>：增產稻米犧牲的小麥價值大於市場給的報酬 $\implies$ 應<strong>減少稻米、增加小麥</strong>。</li>
+                <li>唯有當兩者相等時，生產端與市場端的邊際取捨達成完美平衡，總收入達到極大！</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ==================== 第 3 頁 ==================== -->
+    <div class="page-section" id="page-3">
+        <h2>一、 濕地與旱地模型的三種價格區間與「角點解（Corner Solutions）」</h2>
+        <p>收入最大化不一定都發生在同時生產兩種作物的曲線中間！當某一種作物的市場價格相對極高或極低，或是 PPF 呈現分段線性時，最適解往往會落在只生產單一作物的端點，稱為<strong>角點解（Corner Solution）</strong>（此時不等式條件為 $MRT \ge \frac{P_R}{P_W}$ 或 $MRT \le \frac{P_R}{P_W}$）。</p>
+
+        <p>延續上一節的兩塊農地案例——<strong>濕地（種稻機會成本 $MRT = 0.5$）</strong>與<strong>旱地（種稻機會成本 $MRT = 2.0$）</strong>，隨著市場相對價格 $\frac{P_R}{P_W}$ 變動，農民會做出三種截然不同的土地配置：</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>市場相對價格區間 ($\frac{P_R}{P_W}$)</th>
+                    <th>濕地配置 ($MRT = 0.5$)</th>
+                    <th>旱地配置 ($MRT = 2.0$)</th>
+                    <th>解的類型與經濟決策邏輯</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>情況一：稻米相對便宜</strong><br>$\frac{P_R}{P_W} &lt; \frac{1}{2}$</td>
+                    <td><strong>全種小麥</strong><br>（$0.5 &gt; \frac{P_R}{P_W}$）</td>
+                    <td><strong>全種小麥</strong><br>（$2.0 &gt; \frac{P_R}{P_W}$）</td>
+                    <td><strong style="color: #d97706;">角點解（全產小麥，共 $30$ 單位）</strong><br>稻米在市場上太不值錢，連最適合種稻的濕地拿去種小麥都比種稻賺更多！</td>
+                </tr>
+                <tr>
+                    <td><strong>情況二：價格居於中間</strong><br>$\frac{1}{2} &lt; \frac{P_R}{P_W} &lt; 2$</td>
+                    <td><strong>全種稻米</strong><br>（$0.5 &lt; \frac{P_R}{P_W}$）</td>
+                    <td><strong>全種小麥</strong><br>（$2.0 &gt; \frac{P_R}{P_W}$）</td>
+                    <td><strong style="color: #16a34a;">內部轉折解（混合作物，共 $20$ 稻 $+ 20$ 麥）</strong><br>依比較利益專業分工：濕地種稻、旱地種麥，同時生產兩種作物。</td>
+                </tr>
+                <tr>
+                    <td><strong>情況三：稻米相對昂貴</strong><br>$\frac{P_R}{P_W} &gt; 2$</td>
+                    <td><strong>全種稻米</strong><br>（$0.5 &lt; \frac{P_R}{P_W}$）</td>
+                    <td><strong>全種稻米</strong><br>（$2.0 &lt; \frac{P_R}{P_W}$）</td>
+                    <td><strong style="color: #0284c7;">角點解（全產稻米，共 $30$ 單位）</strong><br>稻米身價暴漲，即使原本適合種麥的旱地改種稻米也更有利可圖！</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 價格訊號的資源引導機能</div>
+            <p>這個三階段分類清楚展示了市場價格如何自動指揮資源流向：農民不需要任何政府指令，只要比較<strong>「自身土地的機會成本（$MRT$）」</strong>與<strong>「市場相對價格（$\frac{P_R}{P_W}$）」</strong>，就會自發地在極端價格下集中單一作物（角點解），在溫和價格下發揮比較利益專業分工！</p>
+        </div>
+    </div>
+
+    <!-- ==================== 第 4 頁 ==================== -->
+    <div class="page-section" id="page-4">
+        <h2>一、 跨生產者的「生產效率（Production Efficiency）」條件</h2>
+        <p>在建立單一生產者的收入最大化條件後，語沛接著探討整個社會或產業的<strong>生產效率（Production Efficiency）</strong>：當社會上有多位生產者（例如農民甲與農民乙）同時生產稻米與小麥，且兩人都具有平滑的 PPF 時，怎樣的產量分配才算「沒有效率浪費」？</p>
+
+        <div class="case-study">
+            <span class="case-tag">語沛的套利證明：當 $MRT_{\text{甲}} \ne MRT_{\text{乙}}$ 時存在效率改善空間</span>
+            <p>假設目前農民甲與農民乙都在生產兩種作物，但兩人的邊際轉換率不相等：</p>
+            <ul>
+                <li><strong>農民甲（$MRT_{\text{甲}} = 3$）：</strong> 每多產 $1$ 單位稻米，必須放棄 $3$ 單位小麥（種稻機會成本高）。</li>
+                <li><strong>農民乙（$MRT_{\text{乙}} = 2$）：</strong> 每多產 $1$ 單位稻米，只需放棄 $2$ 單位小麥（種稻機會成本低）。</li>
+            </ul>
+            <p><strong>重新分配生產任務（無需增加任何總資源！）：</strong></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>生產者調整動作</th>
+                        <th>稻米產量變動 ($\Delta Q_R$)</th>
+                        <th>小麥產量變動 ($\Delta Q_W$)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>農民甲：</strong> 減少 $1$ 單位稻米，釋出資源轉種小麥</td>
+                        <td>$-1$ 單位</td>
+                        <td>$+3$ 單位</td>
+                    </tr>
+                    <tr>
+                        <td><strong>農民乙：</strong> 增加 $1$ 單位稻米，減少小麥種植</td>
+                        <td>$+1$ 單位</td>
+                        <td>$-2$ 單位</td>
+                    </tr>
+                    <tr style="background-color: #f0fdf4; font-weight: bold;">
+                        <td>社會總產量淨變動（甲 $+$ 乙）</td>
+                        <td>$0$ 單位（稻米總量不變！）</td>
+                        <td><span style="color: #16a34a;">$+1$ 單位（憑空多出 $1$ 單位小麥！）</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>核心定理：</strong> 只要兩位生產者的邊際轉換率不同（$MRT_{\text{甲}} \ne MRT_{\text{乙}}$），社會就一定能透過重新分配生產任務，在「不減少任何一種商品總量」的前提下「增加另一種商品的總產量」。因此，<strong>所有同時生產同一組財貨的生產者，其邊際轉換率必須相等（$MRT_{\text{甲}} = MRT_{\text{乙}}$）</strong>，才是達成社會生產效率的必要條件！</p>
+        </div>
+
+        <h2>二、 「收入最大化」與「生產效率」的觀念對照</h2>
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">1. 個別廠商收入最大化（Revenue Maximization）</div>
+                <ul>
+                    <li><strong>比較對象：</strong> 單一生產者的 $MRT$ vs. <strong>市場相對價格 $\frac{P_R}{P_W}$</strong>。</li>
+                    <li><strong>均衡條件：</strong> $MRT_i = \frac{P_R}{P_W}$（內部解）。</li>
+                    <li><strong>回答問題：</strong> 面對給定的市場價格，個別廠商應如何選擇產出組合以極大化自身營收？</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header">2. 跨生產者生產效率（Production Efficiency）</div>
+                <ul>
+                    <li><strong>比較對象：</strong> 不同生產者彼此之間的邊際轉換率（<strong>$MRT_{\text{甲}}$ vs. $MRT_{\text{乙}}$</strong>）。</li>
+                    <li><strong>均衡條件：</strong> $MRT_{\text{甲}} = MRT_{\text{乙}}$（所有活躍生產者斜率一致）。</li>
+                    <li><strong>回答問題：</strong> 整個社會如何分配不同生產者的任務，使總生產可能曲線推到最外側？</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 市場價格機制的「看不見的手」連結</div>
+            <p>當市場存在統一的公開價格 $\frac{P_R}{P_W}$ 時，農民甲為了極大化收入會調整至 $MRT_{\text{甲}} = \frac{P_R}{P_W}$，農民乙也會獨立調整至 $MRT_{\text{乙}} = \frac{P_R}{P_W}$。結果兩人自動達成 <strong>$MRT_{\text{甲}} = MRT_{\text{乙}}$</strong>！這說明了競爭市場的價格訊號如何自動引導分散的生產者達成整體社會的生產效率。</p>
+        </div>
+    </div>
+
+    <!-- ==================== 第 5 頁 ==================== -->
+    <div class="page-section" id="page-5">
+        <h2>一、 語沛的學習心得與重點統整</h2>
+        <div class="card">
+            <div class="card-header">從單純追求「產量極大」到追求「經濟價值與效率極大」</div>
+            <ul>
+                <li><strong>資源限制與價值衡量：</strong> 收入最大化不能只看哪一種作物種得多，而是必須同時考量<strong>土地條件與資源限制（PPF）</strong>以及<strong>市場相對價格（等收益線）</strong>。</li>
+                <li><strong>內外部取捨平衡：</strong> 當等收益線平行外推與平滑 PPF 相切時（$MRT = \frac{P_R}{P_W}$），內部生產機會成本與外部市場交換比率相等，達成收入極大；若市場價格極端有利於單一產品，則會出現全部集中生產的<strong>角點解</strong>。</li>
+                <li><strong>團隊與社會分工效率：</strong> 即使多位生產者都具備生產能力，只要彼此的機會成本（$MRT$）不同，透過專長重新分配，就能在不增加資源下擴大總產出；唯有所有生產者的邊際轉換率相等，才算達到真正的生產效率。</li>
+            </ul>
+        </div>
+
+        <h2>二、 池秉聰教授點評：從團隊分工（$MRT$）到組織誘因難題</h2>
+        <div class="case-study">
+            <span class="case-tag">課堂互動對話與深度延伸</span>
+            <p><strong>1. 研究生分組報告中的 $MRT$ 應用：</strong><br>
+            池教授引導語沛觀察身邊同學的報告分工：「不同同學之間是否存在類似的邊際轉換率差異？」<br>
+            <strong>語沛觀察：</strong> 確實如此！在小組報告中，有些同學擅長蒐集與整理大量文獻資料，有些同學擅長邏輯架構與簡報排版，有些同學則擅長口頭表達。若讓擅長找資料的人去負責整理、擅長表達的人負責上台，就是依據各自的機會成本差異（$MRT$）拆分任務，讓整組報告產出最大化。</p>
+
+            <p><strong>2. 教授拋出的關鍵管理難題：「有人不想做（偷懶／搭便車）怎麼辦？」</strong><br>
+            語沛提到「在職場上，老闆會把任務交給效率較高、會做的人來做」。池教授隨即點出了一個更深層的經濟學問題：<br>
+            <em>「如果一個團隊裡，能力強的人因為效率高而被分配最多工作，或者有人故意擺爛不想做，導致效率出現落差，在經濟學與組織管理上該怎麼解決？」</em></p>
+        </div>
+
+        <div class="discussion-box">
+            <div class="discussion-title">💬 課後思考與延伸問題（從生產效率走向誘因設計）</div>
+            <ol>
+                <li><strong>「能者過勞」與逆向選擇誘因：</strong> 在分組報告或企業團隊中，如果大家發現「誰的 $MRT$ 表現越好（做得越快越好），誰就要承擔越重的工作量」，理性的組員可能會產生什麼策略性行為（例如故意隱藏實力或拖延）？</li>
+                <li><strong>如何設計制度讓「比較利益分工」真正落地？</strong> 結合第 7 章的「自願交換與貿易利得」概念，團隊或企業應如何透過<strong>績效獎酬、互評機制或任務交換補償</strong>，讓能力強、效率高的人願意發揮比較利益，同時防止搭便車（Free-riding）現象？</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 底部分頁切換控制列 -->
+    <div class="page-footer-nav">
+        <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>&larr; 上一頁</button>
+        <span class="page-indicator" id="pageIndicator">第 1 頁 / 共 5 頁</span>
+        <button class="nav-btn" id="nextBtn" onclick="changePage(1)">下一頁 &rarr;</button>
+    </div>
+</div>
+
+<script>
+    let currentPage = 1;
+    const totalPages = 5;
+    let revCalc = null;
+    let desmosInitialized = false;
+
+    function initDesmosGraphs() {
+        if (desmosInitialized || typeof Desmos === 'undefined') return;
+
+        const revElt = document.getElementById('desmos-rev-calc');
+        revCalc = Desmos.GraphingCalculator(revElt, {
+            expressions: true,
+            settingsMenu: false,
+            zoomButtons: true,
+            expressionsCollapsed: false
+        });
+        setRevExpressions();
+
+        desmosInitialized = true;
+    }
+
+    function setRevExpressions() {
+        if (!revCalc) return;
+        revCalc.setBlank();
+        revCalc.setMathBounds({ left: -2, right: 32, bottom: -2, top: 32 });
+        revCalc.setExpressions([
+            // 平滑凹向原點 PPF: x^2 + y^2 = 25^2 (第一象限)
+            { id: 'ppf_smooth', latex: 'x^2 + y^2 = 625 \\left\\{x \\ge 0\\right\\} \\left\\{y \\ge 0\\right\\}', color: '#1e3a8a', lineWidth: 4 },
+            // 相對價格滑桿 p = P_R / P_W (預設 1.5，對應語沛舉例 3/2 = 1.5)
+            { id: 'p_slider', latex: 'p = 1.5', sliderBounds: { min: 0.2, max: 4.0, step: 0.1 } },
+            // 最大收入水準 R_max / P_W = 25 * sqrt(1 + p^2)
+            { id: 'intercept_y', latex: 'I = 25 \\sqrt{1 + p^2}' },
+            // 最高可達等收益線 (橘色實線)
+            { id: 'iso_max', latex: 'y = I - p x \\left\\{x \\ge 0\\right\\} \\left\\{y \\ge 0\\right\\}', color: '#d97706', lineWidth: 3 },
+            // 內部未達極大化之等收益線 (淺灰虛線，對比用)
+            { id: 'iso_sub', latex: 'y = 0.72 I - p x \\left\\{x \\ge 0\\right\\} \\left\\{y \\ge 0\\right\\}', color: '#94a3b8', lineStyle: Desmos.Styles.DASHED, lineWidth: 2 },
+            // 最適切點 (MRT = p)
+            { id: 'opt_x', latex: 'x_0 = \\frac{25 p}{\\sqrt{1 + p^2}}' },
+            { id: 'opt_y', latex: 'y_0 = \\frac{25}{\\sqrt{1 + p^2}}' },
+            { id: 'opt_pt', latex: '(x_0, y_0)', color: '#dc2626', label: '最適切點 (MRT = P_R / P_W)', showLabel: true }
+        ]);
+    }
+
+    function resetRevGraph() {
+        setRevExpressions();
+    }
+
+    function goToPage(pageNum) {
+        if (pageNum < 1 || pageNum > totalPages) return;
+        currentPage = pageNum;
+
+        document.querySelectorAll('.page-section').forEach((sec, idx) => {
+            sec.classList.toggle('active', idx + 1 === currentPage);
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', idx + 1 === currentPage);
+        });
+
+        document.getElementById('prevBtn').disabled = (currentPage === 1);
+        document.getElementById('nextBtn').disabled = (currentPage === totalPages);
+        document.getElementById('pageIndicator').textContent = `第 ${currentPage} 頁 / 共 ${totalPages} 頁`;
+
+        if (currentPage === 2) {
+            initDesmosGraphs();
+            setTimeout(() => {
+                if (revCalc) revCalc.resize();
+            }, 60);
+        }
+
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changePage(delta) {
+        goToPage(currentPage + delta);
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第 6 章習題 6.6：Cobb-Douglas 生產函數、要素配置與利潤最大化（建廷報告）</title>
+
+    <!-- MathJax 3 數學公式渲染庫 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Desmos Graphing Calculator API -->
+    <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #0284c7;
+            --accent-color: #d97706;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+            --highlight-bg: #f0f9ff;
+            --callout-bg: #fffbe3;
+            --warning-bg: #fef2f2;
+            --warning-border: #ef4444;
+            --success-bg: #f0fdf4;
+            --success-border: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px 48px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-tag {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        /* 分頁導覽列 (Pagination Tabs) */
+        .page-nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            flex: 1 1 auto;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: var(--highlight-bg);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .book-card {
+            background-color: var(--highlight-bg);
+            border-left: 5px solid var(--secondary-color);
+            padding: 18px 24px;
+            margin: 20px 0 28px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .book-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+        }
+
+        .book-card p {
+            margin: 6px 0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.48rem;
+            margin-top: 32px;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.18rem;
+            margin-top: 26px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 22px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .card-header {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+        }
+
+        .concept-box {
+            background-color: var(--callout-bg);
+            border: 1px solid #fef08a;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .concept-title {
+            font-weight: bold;
+            color: #9a3412;
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+        }
+
+        .case-study {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 22px 24px;
+            border-radius: 8px;
+            margin: 22px 0;
+        }
+
+        .case-tag {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .math-block {
+            background-color: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.12rem;
+            margin: 18px 0;
+            overflow-x: auto;
+        }
+
+        .discussion-box {
+            background-color: var(--success-bg);
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid var(--success-border);
+            padding: 22px 26px;
+            border-radius: 8px;
+            margin: 28px 0;
+        }
+
+        .discussion-title {
+            font-weight: bold;
+            color: #14532d;
+            font-size: 1.12rem;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--highlight-bg);
+            color: var(--primary-color);
+        }
+
+        ol, ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Desmos 容器樣式 */
+        .desmos-wrapper {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0 30px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            background: #fff;
+        }
+
+        .desmos-header {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .desmos-reset-btn {
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .desmos-reset-btn:hover {
+            background: #0369a1;
+        }
+
+        .desmos-canvas {
+            width: 100%;
+            height: 440px;
+        }
+
+        /* 底部上下頁按鈕列 */
+        .page-footer-nav {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1.5px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--secondary-color);
+        }
+
+        .nav-btn:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #475569;
+        }
+    </style>
+</head>
+<body class="tex2jax_process">
+
+<div class="container">
+    <div class="header-tag">個體經濟理論與生產函數實作習題解析</div>
+    <h1>第 6 章習題 6.6：Cobb-Douglas 生產函數、要素配置與利潤最大化</h1>
+
+    <div class="book-card">
+        <h3>習題背景與簡報資訊</h3>
+        <p><strong>指定生產函數：</strong> $Q = 144 \, K^{\frac{1}{3}} \, L^{\frac{1}{2}}$（其中 $Q$ 為總產量，$K$ 為資本投入量，$L$ 為勞動投入量）</p>
+        <p><strong>涵蓋子題：</strong> (1) 規模報酬判斷、(2) 邊際產量 $MP_K$ 與 $MP_L$、(3) $MP_K$ 曲線繪製、(4) $MP_L$ 曲線繪製、(5) 邊際技術替代率 $MRTS$、(6) 成本最小化要素比例、(7) 完全競爭利潤最大化</p>
+        <p><strong>簡報解題人：</strong>建廷 ｜ <strong>課堂延伸點評：</strong>池秉聰 教授（手搖飲店人力與設備配置、特斯拉第一性原理製造革新）</p>
+    </div>
+
+    <!-- 頂部分頁導覽列 -->
+    <div class="page-nav-bar" id="topNav">
+        <button class="tab-btn active" onclick="goToPage(1)">第 1 頁：題目總覽與規模報酬</button>
+        <button class="tab-btn" onclick="goToPage(2)">第 2 頁：邊際產量與 Desmos 圖形</button>
+        <button class="tab-btn" onclick="goToPage(3)">第 3 頁：MRTS 與成本最小化</button>
+        <button class="tab-btn" onclick="goToPage(4)">第 4 頁：利潤最大化聯立求解</button>
+        <button class="tab-btn" onclick="goToPage(5)">第 5 頁：生活實務與教授點評</button>
+    </div>
+
+    <!-- ==================== 第 1 頁 ==================== -->
+    <div class="page-section active" id="page-1">
+        <h2>一、 生產函數設定與 7 大子題架構</h2>
+        <p>本題給定一個典型的 <strong>Cobb-Douglas 生產函數</strong>，用來描述廠商如何結合資本設備（$K$）與勞動人力（$L$）進行生產：</p>
+
+        <div class="math-block">
+            $$Q(K, L) = 144 \, K^{\frac{1}{3}} \, L^{\frac{1}{2}}$$
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">前半部：技術性質與邊際生產力（第 1～5 題）</div>
+                <ul>
+                    <li><strong>第 1 題：</strong> 判斷規模報酬（Returns to Scale）類型。</li>
+                    <li><strong>第 2 題：</strong> 計算資本邊際產量 $MP_K$ 與勞動邊際產量 $MP_L$。</li>
+                    <li><strong>第 3 題：</strong> 固定 $L=9$，繪製 $MP_K$ 曲線並驗證邊際報酬遞減。</li>
+                    <li><strong>第 4 題：</strong> 固定 $K=1$，繪製 $MP_L$ 曲線並驗證邊際報酬遞減。</li>
+                    <li><strong>第 5 題：</strong> 推導邊際技術替代率 $MRTS$。</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header">後半部：廠商最適化決策（第 6～7 題）</div>
+                <ul>
+                    <li><strong>第 6 題（成本最小化）：</strong> 給定資本租金 $r = 0.2$、工資 $w = 10$，求最適要素投入比例 $\frac{L}{K}$。</li>
+                    <li><strong>第 7 題（利潤最大化）：</strong> 給定產品售價 $P = 0.1$、$r = 0.2$、$w = 10$，聯立求解最適投入量 $(K^*, L^*)$、最適產量 $Q^*$ 與最大利潤 $\pi^*$。</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2>二、 第 1 題：規模報酬判斷（Returns to Scale）</h2>
+        <p><strong>題目要求：</strong> 判斷生產函數 $Q = 144 \, K^{\frac{1}{3}} \, L^{\frac{1}{2}}$ 呈現規模報酬遞增、固定還是遞減？</p>
+
+        <div class="case-study">
+            <span class="case-tag">解題步驟與數學推導</span>
+            <p><strong>方法一（指數加總法）：</strong> 對於 Cobb-Douglas 生產函數 $Q = A K^{\alpha} L^{\beta}$，其齊次次數（Degree of Homogeneity）等於兩要素指數之和 $\alpha + \beta$：</p>
+            <div class="math-block">
+                $$\alpha + \beta = \frac{1}{3} + \frac{1}{2} = \frac{2}{6} + \frac{3}{6} = \frac{5}{6} &lt; 1$$
+            </div>
+            <p><strong>方法二（等比例縮放驗證）：</strong> 若將所有投入同時擴大為原來的 $t$ 倍（$t &gt; 1$）：</p>
+            <div class="math-block">
+                $$Q(tK, tL) = 144 (tK)^{\frac{1}{3}} (tL)^{\frac{1}{2}} = t^{\frac{1}{3} + \frac{1}{2}} \left(144 K^{\frac{1}{3}} L^{\frac{1}{2}}\right) = t^{\frac{5}{6}} \, Q(K, L) &lt; t \, Q(K, L)$$
+            </div>
+            <p><strong>結論：</strong> 因為指數總和 $\frac{5}{6} &lt; 1$（投入增加一倍，產出增加不到一倍），故此生產函數為<strong>規模報酬遞減（Decreasing Returns to Scale, DRS）</strong>。</p>
+        </div>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 為何第 7 題能解出唯一有限的最大利潤？</div>
+            <p>在完全競爭市場中，若廠商為規模報酬固定（$\alpha+\beta=1$）或遞增（$\alpha+\beta&gt;1$），只要價格高於平均成本，廠商就會無限擴張規模而不存在有限的利潤最大化規模；正是因為本題滿足<strong>規模報酬遞減（$\alpha+\beta = \frac{5}{6} &lt; 1$）</strong>，邊際成本隨產量上升，才能在第 7 題求得確定且有限的最適投入 $(K^*, L^*)$。</p>
+        </div>
+    </div>
+
+    <!-- ==================== 第 2 頁 ==================== -->
+    <div class="page-section" id="page-2">
+        <h2>一、 第 2 題：計算邊際產量（$MP_K$ 與 $MP_L$）</h2>
+        <p>邊際產量（Marginal Product）衡量在其他投入維持不變下，每增加一單位特定生產要素所帶來的額外產量，數學上即為生產函數對該要素取<strong>一階偏微分</strong>：</p>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">1. 資本邊際產量 ($MP_K$)</div>
+                <p>固定勞動 $L$ 不變，對資本 $K$ 進行偏微分（指數 $\frac{1}{3}$ 下放，次方減 $1$）：</p>
+                <div class="math-block">
+                    $$MP_K = \frac{\partial Q}{\partial K} = 144 \times \frac{1}{3} K^{\frac{1}{3}-1} L^{\frac{1}{2}}$$
+                    $$MP_K = 48 \, K^{-\frac{2}{3}} \, L^{\frac{1}{2}}$$
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">2. 勞動邊際產量 ($MP_L$)</div>
+                <p>固定資本 $K$ 不變，對勞動 $L$ 進行偏微分（指數 $\frac{1}{2}$ 下放，次方減 $1$）：</p>
+                <div class="math-block">
+                    $$MP_L = \frac{\partial Q}{\partial L} = 144 \times \frac{1}{2} K^{\frac{1}{3}} L^{\frac{1}{2}-1}$$
+                    $$MP_L = 72 \, K^{\frac{1}{3}} \, L^{-\frac{1}{2}}$$
+                </div>
+            </div>
+        </div>
+
+        <h2>二、 第 3 題：資本邊際產量曲線 $MP_K$（固定 $L = 9$）</h2>
+        <p>當固定勞動投入量 $L = 9$（此時 $L^{\frac{1}{2}} = \sqrt{9} = 3$），代入 $MP_K$ 公式可得資本邊際產量函數：</p>
+        <div class="math-block">
+            $$MP_K(K) = 48 \, K^{-\frac{2}{3}} \times 3 = 144 \, K^{-\frac{2}{3}} = \frac{144}{K^{\frac{2}{3}}}$$
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>資本投入量 ($K$)</th>
+                    <th>計算過程 ($144 \div K^{2/3}$)</th>
+                    <th>資本邊際產量 ($MP_K$)</th>
+                    <th>經濟意義</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>$K = 1$</td>
+                    <td>$144 \div 1^{2/3} = 144 \div 1$</td>
+                    <td><strong>$144$</strong></td>
+                    <td>第 1 單位資本邊際貢獻最高</td>
+                </tr>
+                <tr>
+                    <td>$K = 8$</td>
+                    <td>$144 \div 8^{2/3} = 144 \div 4$</td>
+                    <td><strong>$36$</strong></td>
+                    <td>資本增至 8 單位，邊際產量降至 36</td>
+                </tr>
+                <tr>
+                    <td>$K = 27$</td>
+                    <td>$144 \div 27^{2/3} = 144 \div 9$</td>
+                    <td><strong>$16$</strong></td>
+                    <td>資本增至 27 單位，邊際產量進一步降至 16</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="desmos-wrapper">
+            <div class="desmos-header">
+                <span><strong>Desmos 互動圖表 1（第 3 題）：</strong>固定 $L=9$ 時之 $MP_K = 144\,x^{-2/3}$ 與指定三點 $(1, 144), (8, 36), (27, 16)$</span>
+                <button class="desmos-reset-btn" onclick="resetMpkGraph()">重設視角</button>
+            </div>
+            <div id="desmos-mpk-calc" class="desmos-canvas"></div>
+        </div>
+
+        <h2>三、 第 4 題：勞動邊際產量曲線 $MP_L$（固定 $K = 1$）</h2>
+        <p>當固定資本投入量 $K = 1$（此時 $K^{\frac{1}{3}} = 1^{\frac{1}{3}} = 1$），代入 $MP_L$ 公式可得勞動邊際產量函數：</p>
+        <div class="math-block">
+            $$MP_L(L) = 72 \times 1 \times L^{-\frac{1}{2}} = \frac{72}{\sqrt{L}}$$
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>勞動投入量 ($L$)</th>
+                    <th>計算過程 ($72 \div \sqrt{L}$)</th>
+                    <th>勞動邊際產量 ($MP_L$)</th>
+                    <th>經濟意義</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>$L = 1$</td>
+                    <td>$72 \div \sqrt{1} = 72 \div 1$</td>
+                    <td><strong>$72$</strong></td>
+                    <td>第 1 單位勞動邊際產量為 72</td>
+                </tr>
+                <tr>
+                    <td>$L = 4$</td>
+                    <td>$72 \div \sqrt{4} = 72 \div 2$</td>
+                    <td><strong>$36$</strong></td>
+                    <td>增雇至 4 人，每人邊際貢獻降至 36</td>
+                </tr>
+                <tr>
+                    <td>$L = 9$</td>
+                    <td>$72 \div \sqrt{9} = 72 \div 3$</td>
+                    <td><strong>$24$</strong></td>
+                    <td>增雇至 9 人，每人邊際貢獻降至 24</td>
+                </tr>
+                <tr>
+                    <td>$L = 16$</td>
+                    <td>$72 \div \sqrt{16} = 72 \div 4$</td>
+                    <td><strong>$18$</strong></td>
+                    <td>增雇至 16 人，每人邊際貢獻降至 18</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="desmos-wrapper">
+            <div class="desmos-header">
+                <span><strong>Desmos 互動圖表 2（第 4 題）：</strong>固定 $K=1$ 時之 $MP_L = 72\,x^{-1/2}$ 與指定四點 $(1, 72), (4, 36), (9, 24), (16, 18)$</span>
+                <button class="desmos-reset-btn" onclick="resetMplGraph()">重設視角</button>
+            </div>
+            <div id="desmos-mpl-calc" class="desmos-canvas"></div>
+        </div>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 幾何觀察與經濟結論</div>
+            <p>從上述兩張 Desmos 曲線皆可清楚看到：當另一項要素固定時，無論是 $MP_K$ 或 $MP_L$ 皆呈現<strong>嚴格負斜率（向右下方傾斜）</strong>，直接驗證了經濟學中的<strong>邊際報酬遞減法則（Law of Diminishing Marginal Returns）</strong>。</p>
+        </div>
+    </div>
+
+    <!-- ==================== 第 3 頁 ==================== -->
+    <div class="page-section" id="page-3">
+        <h2>一、 第 5 題：計算邊際技術替代率（$MRTS$）</h2>
+        <p><strong>定義說明：</strong> 邊際技術替代率（Marginal Rate of Technical Substitution, $MRTS$）衡量在維持總產量 $Q$ 不變（沿著同一條等產量線 Isoquant）的前提下，要素之間互相替代的比率。依本題定義，寫為資本邊際產量與勞動邊際產量之比（即增加一單位資本可替代多少單位勞動）：</p>
+
+        <div class="case-study">
+            <span class="case-tag">第 5 題完整化簡過程</span>
+            <p>將第 2 題求得的 $MP_K$ 與 $MP_L$ 代入比值定義：</p>
+            <div class="math-block">
+                $$MRTS = \frac{MP_K}{MP_L} = \frac{48 \, K^{-\frac{2}{3}} \, L^{\frac{1}{2}}}{72 \, K^{\frac{1}{3}} \, L^{-\frac{1}{2}}}$$
+            </div>
+            <p>分別將常數項、$K$ 的次方項與 $L$ 的次方項整理合併：</p>
+            <div class="math-block">
+                $$MRTS = \left(\frac{48}{72}\right) \cdot K^{\left(-\frac{2}{3} - \frac{1}{3}\right)} \cdot L^{\left(\frac{1}{2} - \left(-\frac{1}{2}\right)\right)} = \frac{2}{3} \, K^{-1} \, L^{1} = \frac{2}{3} \left(\frac{L}{K}\right)$$
+            </div>
+            <p><strong>經濟直覺：</strong> 當廠商目前使用的勞動相對較多（$\frac{L}{K}$ 較大）時，資本相對稀缺，因此增加 1 單位資本能替代掉較多單位的勞動（$MRTS$ 較高），等產量線呈現凸向原點（Convex to the Origin）的平滑曲線。</p>
+        </div>
+
+        <h2>二、 第 6 題：成本最小化之最適要素比例</h2>
+        <p><strong>題目條件：</strong> 已知資本租用成本（租金率）$r = 0.2$，勞動工資率 $w = 10$，求在<strong>成本最小化（Cost Minimization）</strong>原則下的最適要素投入比例 $\frac{L}{K}$。</p>
+
+        <div class="case-study">
+            <span class="case-tag">成本最小化一階條件（Tangency Condition）</span>
+            <p>廠商在給定產量下達成成本最小化時，等產量線斜率（$MRTS$）必須等於等成本線斜率（要素價格比 $\frac{r}{w}$），亦即「每花 1 元在資本與勞動上所獲得的邊際產量相等」：</p>
+            <div class="math-block">
+                $$MRTS = \frac{MP_K}{MP_L} = \frac{r}{w} \quad \Longleftrightarrow \quad \frac{MP_K}{r} = \frac{MP_L}{w}$$
+            </div>
+            <p>代入第 5 題結果 $MRTS = \frac{2}{3}\left(\frac{L}{K}\right)$ 與題目價格 $r = 0.2, \; w = 10$：</p>
+            <div class="math-block">
+                $$\frac{2}{3} \left(\frac{L}{K}\right) = \frac{0.2}{10} = 0.02$$
+            </div>
+            <p>兩邊同乘 $\frac{3}{2}$ 解出最適要素比例：</p>
+            <div class="math-block">
+                $$\frac{L}{K} = 0.02 \times \frac{3}{2} = 0.03 \quad \left(\text{亦即 } K = \frac{100}{3} L \approx 33.33 \, L\right)$$
+            </div>
+            <p><strong>經濟含義：</strong> 在當前要素價格（資本相對便宜 $r=0.2$、人力相對昂貴 $w=10$）下，廠商為了極小化成本，<strong>每配置 $1$ 單位勞動（$L$），必須搭配 $\frac{100}{3} \approx 33.33$ 單位的資本（$K$）</strong>（或者說每 $1$ 單位資本搭配 $0.03$ 單位勞動）。</p>
+        </div>
+    </div>
+
+    <!-- ==================== 第 4 頁 ==================== -->
+    <div class="page-section" id="page-4">
+        <h2>一、 第 7 題：利潤最大化問題設定與一階條件</h2>
+        <p><strong>題目條件：</strong> 產品市場售價 $P = 0.1$，資本租金率 $r = 0.2$，勞動工資率 $w = 10$。請計算廠商在<strong>利潤最大化（Profit Maximization）</strong>下的最適資本投入 $K^*$、最適勞動投入 $L^*$、總產量 $Q^*$ 以及最大利潤 $\pi^*$。</p>
+
+        <p>建立廠商的利潤目標函數（總收益 $TR$ 減去總成本 $TC$）：</p>
+        <div class="math-block">
+            $$\max_{K, L} \; \pi(K, L) = TR - TC = P \cdot Q(K, L) - rK - wL = 0.1 \left(144 \, K^{\frac{1}{3}} \, L^{\frac{1}{2}}\right) - 0.2K - 10L$$
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">一階條件 (1)：資本邊際產值等於租金 ($VMP_K = r$)</div>
+                <div class="math-block">
+                    $$P \cdot MP_K = r$$
+                    $$0.1 \times \left(48 \, K^{-\frac{2}{3}} \, L^{\frac{1}{2}}\right) = 0.2$$
+                    $$4.8 \, K^{-\frac{2}{3}} \, L^{\frac{1}{2}} = 0.2$$
+                </div>
+                <p>整理得第 (1) 條方程式：</p>
+                <div class="math-block">
+                    $$L^{\frac{1}{2}} = \frac{0.2}{4.8} \, K^{\frac{2}{3}} = \frac{1}{24} \, K^{\frac{2}{3}} \quad \text{--- (1)}$$
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">一階條件 (2)：勞動邊際產值等於工資 ($VMP_L = w$)</div>
+                <div class="math-block">
+                    $$P \cdot MP_L = w$$
+                    $$0.1 \times \left(72 \, K^{\frac{1}{3}} \, L^{-\frac{1}{2}}\right) = 10$$
+                    $$7.2 \, K^{\frac{1}{3}} \, L^{-\frac{1}{2}} = 10$$
+                </div>
+                <p>整理得第 (2) 條方程式：</p>
+                <div class="math-block">
+                    $$L^{\frac{1}{2}} = \frac{7.2}{10} \, K^{\frac{1}{3}} = 0.72 \, K^{\frac{1}{3}} \quad \text{--- (2)}$$
+                </div>
+            </div>
+        </div>
+
+        <h2>二、 聯立方程式求解最適投入 $(K^*, L^*)$</h2>
+        <div class="case-study">
+            <span class="case-tag">聯立求解步驟</span>
+            <p><strong>步驟 1 — 消去 $L^{\frac{1}{2}}$ 解出 $K^*$：</strong> 令方程式 (1) 與 (2) 的右式相等（此步驟隱含了第 6 題的 $L = 0.03 K$ 擴張路徑）：</p>
+            <div class="math-block">
+                $$\frac{1}{24} \, K^{\frac{2}{3}} = 0.72 \, K^{\frac{1}{3}}$$
+            </div>
+            <p>兩邊同除以 $K^{\frac{1}{3}}$（因 $K &gt; 0$）並同乘 $24$：</p>
+            <div class="math-block">
+                $$K^{\frac{1}{3}} = 0.72 \times 24 = 17.28$$
+            </div>
+            <p>兩邊同時取三次方，求得最適資本投入量 $K^*$：</p>
+            <div class="math-block">
+                $$K^* = (17.28)^3 = 5159.780352 \approx \mathbf{5159.78}$$
+            </div>
+
+            <p><strong>步驟 2 — 代回方程式 (2) 解出 $L^*$：</strong> 將 $K^{\frac{1}{3}} = 17.28$ 代入 $L^{\frac{1}{2}} = 0.72 \, K^{\frac{1}{3}}$：</p>
+            <div class="math-block">
+                $$L^{\frac{1}{2}} = 0.72 \times 17.28 = 12.4416$$
+            </div>
+            <p>兩邊同時平方，求得最適勞動投入量 $L^*$（也可直接用 $L^* = 0.03 \times K^*$ 驗算）：</p>
+            <div class="math-block">
+                $$L^* = (12.4416)^2 = 154.79341 \approx \mathbf{154.79}$$
+            </div>
+        </div>
+
+        <h2>三、 計算最適總產量 $Q^*$ 與最大利潤 $\pi^*$</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>財務與生產指標</th>
+                    <th>計算公式與代入數值</th>
+                    <th>計算結果</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>最適總產量 ($Q^*$)</strong></td>
+                    <td>$144 \times (K^*)^{\frac{1}{3}} \times (L^*)^{\frac{1}{2}} = 144 \times 17.28 \times 12.4416$</td>
+                    <td><strong>$30,958.68$ 單位</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>最大總收益 ($TR^*$)</strong></td>
+                    <td>$P \times Q^* = 0.1 \times 30,958.6828$</td>
+                    <td><strong>$3,095.87$ 元</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>資本總成本 ($rK^*$)</strong></td>
+                    <td>$0.2 \times 5,159.7804$</td>
+                    <td>$1,031.96$ 元</td>
+                </tr>
+                <tr>
+                    <td><strong>勞動總成本 ($wL^*$)</strong></td>
+                    <td>$10 \times 154.7934$</td>
+                    <td>$1,547.93$ 元</td>
+                </tr>
+                <tr>
+                    <td><strong>最適總成本 ($TC^*$)</strong></td>
+                    <td>$rK^* + wL^* = 1,031.956 + 1,547.934$</td>
+                    <td><strong>$2,579.89$ 元</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>最大經濟利潤 ($\pi^*$)</strong></td>
+                    <td>$TR^* - TC^* = 3,095.868 - 2,579.890$</td>
+                    <td><strong style="color: #dc2626; font-size: 1.1rem;">$515.98$ 元</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 歐拉定理（Euler's Theorem）快速驗算技巧</div>
+            <p>對於齊次次數為 $\alpha + \beta = \frac{1}{3} + \frac{1}{2} = \frac{5}{6}$ 的 Cobb-Douglas 函數，在完全競爭要素市場下，要素總報酬恰好佔總收益的 $\frac{5}{6}$（其中資本佔 $\frac{1}{3}$、勞動佔 $\frac{1}{2}$），剩餘的 $1 - \frac{5}{6} = \frac{1}{6}$ 即為廠商最大利潤：</p>
+            <div class="math-block">
+                $$\pi^* = \frac{1}{6} \, TR^* = \frac{1}{6} \times 3095.868 = \mathbf{515.98}$$
+            </div>
+            <p>這個性質能用來瞬間驗證數值計算是否完全精確！</p>
+        </div>
+    </div>
+
+    <!-- ==================== 第 5 頁 ==================== -->
+    <div class="page-section" id="page-5">
+        <h2>一、 建廷的實務聯想：手搖飲店的自動化與人力配置</h2>
+        <div class="card">
+            <div class="card-header">從習題 $MRTS$ 到台灣手搖飲門市營運決策</div>
+            <p>建廷在報告結尾分享了對生產函數的實務體會：在日常生活中最常見的<strong>手搖飲料店</strong>裡，封口機、自動果糖機、萃茶機與製冰設備就是<strong>資本（$K$）</strong>，而搖茶與點餐的門市人員就是<strong>勞動（$L$）</strong>。</p>
+            <p>當台灣基本工資（$w$）逐年調漲、人力招募困難時，店家透過引進自動化設備（增加 $K$）來減少對純手工人力的依賴（減少 $L$），正是第 5 題「邊際技術替代率 $MRTS$」與第 6 題「沿著等產量線調整要素比例以達成成本最小化」的真實寫照；但同時也必須注意設備增加後的邊際報酬遞減限制，尋找利潤最大化的黃金平衡點。</p>
+        </div>
+
+        <h2>二、 池秉聰教授點評：特斯拉（Tesla）與馬斯克的「第一性原理」生產革新</h2>
+        <p>針對生產函數與製程效率，池秉聰教授進一步以<strong>伊隆·馬斯克（Elon Musk）造車哲學</strong>為例，引導同學思考：教科書中的生產函數 $Q = f(K, L)$ 假設「生產技術」是給定的，但真正頂尖的企業家會回頭質疑既有製程本身是否合理：</p>
+
+        <div class="grid-3">
+            <div class="card">
+                <div class="card-header">1. 一體化壓鑄（Giga Casting）</div>
+                <p><strong>傳統做法：</strong> 採購鋼材 $\to$ 沖壓數十個小零件 $\to$ 龐大產線焊接組裝。<br>
+                <strong>馬斯克思維：</strong> 既然外殼的核心功能是結構保護，為何不直接用巨型壓鑄機一次壓出一整塊車身？大幅省去中間焊接工序與人力，但代價是若發生嚴重碰撞，維修時需整塊更換。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">2. 原料直接著色（免去傳統烤漆）</div>
+                <p><strong>傳統做法：</strong> 車身組裝完成後，進入耗時、高耗能且高污染的噴漆與烤漆產線。<br>
+                <strong>馬斯克思維：</strong> 如同塑膠射出成型直接調色，若在金屬／複合材料原料階段就直接注入色彩，模具成型即自帶顏色，直接省掉整條烤漆工序與設備成本。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">3. 車用電壓從 12V 升級為 48V</div>
+                <p><strong>歷史慣性：</strong> 早期汽車沿用 12 伏特低壓系統，但在現代電動車高功率需求下，低電壓會導致電流過大，迫使車內必須鋪設極粗且昂貴的銅線。<br>
+                <strong>馬斯克思維：</strong> 將低壓系統全面升級為 <strong>48 伏特</strong>（Cybertruck 率先採用），在相同功率下電流降至四分之一，線束大幅變細，同時節省大量銅材成本與車身重量。</p>
+            </div>
+        </div>
+
+        <div class="discussion-box">
+            <div class="discussion-title">💬 課後思考與延伸問題（從習題走向現場觀察）</div>
+            <ol>
+                <li><strong>技術進步對生產函數的改變：</strong> 如果手搖飲店導入「全自動智能調飲機」，或特斯拉採用一體化壓鑄與 48V 架構，這在經濟學上會如何改變生產函數 $Q = A K^{\alpha} L^{\beta}$ 的參數（全要素生產力 $A$，或資本與勞動的產出彈性 $\alpha, \beta$）？</li>
+                <li><strong>職場第一性原理觀察：</strong> 池教授鼓勵在飲料店或各行業打工的同學，在日常工作現場多問一句：「這件事一定要照傳統流程這樣做嗎？」試舉出一個你曾觀察到的服務業或製造業流程瓶頸，並提出簡化工序、節省人力與材料的改善構想。</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 底部分頁切換控制列 -->
+    <div class="page-footer-nav">
+        <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>&larr; 上一頁</button>
+        <span class="page-indicator" id="pageIndicator">第 1 頁 / 共 5 頁</span>
+        <button class="nav-btn" id="nextBtn" onclick="changePage(1)">下一頁 &rarr;</button>
+    </div>
+</div>
+
+<script>
+    let currentPage = 1;
+    const totalPages = 5;
+    let mpkCalc = null;
+    let mplCalc = null;
+    let desmosInitialized = false;
+
+    function initDesmosGraphs() {
+        if (desmosInitialized || typeof Desmos === 'undefined') return;
+
+        // 1. 第3題 MP_K 曲線 (固定 L=9 => MP_K = 144 * x^(-2/3))
+        const mpkElt = document.getElementById('desmos-mpk-calc');
+        mpkCalc = Desmos.GraphingCalculator(mpkElt, {
+            expressions: true,
+            settingsMenu: false,
+            zoomButtons: true,
+            expressionsCollapsed: false
+        });
+        setMpkExpressions();
+
+        // 2. 第4題 MP_L 曲線 (固定 K=1 => MP_L = 72 * x^(-1/2))
+        const mplElt = document.getElementById('desmos-mpl-calc');
+        mplCalc = Desmos.GraphingCalculator(mplElt, {
+            expressions: true,
+            settingsMenu: false,
+            zoomButtons: true,
+            expressionsCollapsed: false
+        });
+        setMplExpressions();
+
+        desmosInitialized = true;
+    }
+
+    function setMpkExpressions() {
+        if (!mpkCalc) return;
+        mpkCalc.setBlank();
+        mpkCalc.setMathBounds({ left: -2, right: 32, bottom: -15, top: 165 });
+        mpkCalc.setExpressions([
+            { id: 'mpk_curve', latex: 'y = 144 x^{-2/3} \\left\\{x > 0\\right\\}', color: '#0284c7', lineWidth: 3.5 },
+            { id: 'pt1', latex: '(1, 144)', color: '#dc2626', label: 'K=1, MP_K=144', showLabel: true },
+            { id: 'pt2', latex: '(8, 36)', color: '#dc2626', label: 'K=8, MP_K=36', showLabel: true },
+            { id: 'pt3', latex: '(27, 16)', color: '#dc2626', label: 'K=27, MP_K=16', showLabel: true }
+        ]);
+    }
+
+    function resetMpkGraph() {
+        setMpkExpressions();
+    }
+
+    function setMplExpressions() {
+        if (!mplCalc) return;
+        mplCalc.setBlank();
+        mplCalc.setMathBounds({ left: -1.5, right: 20, bottom: -10, top: 85 });
+        mplCalc.setExpressions([
+            { id: 'mpl_curve', latex: 'y = 72 x^{-1/2} \\left\\{x > 0\\right\\}', color: '#1e3a8a', lineWidth: 3.5 },
+            { id: 'lpt1', latex: '(1, 72)', color: '#d97706', label: 'L=1, MP_L=72', showLabel: true },
+            { id: 'lpt2', latex: '(4, 36)', color: '#d97706', label: 'L=4, MP_L=36', showLabel: true },
+            { id: 'lpt3', latex: '(9, 24)', color: '#d97706', label: 'L=9, MP_L=24', showLabel: true },
+            { id: 'lpt4', latex: '(16, 18)', color: '#d97706', label: 'L=16, MP_L=18', showLabel: true }
+        ]);
+    }
+
+    function resetMplGraph() {
+        setMplExpressions();
+    }
+
+    function goToPage(pageNum) {
+        if (pageNum < 1 || pageNum > totalPages) return;
+        currentPage = pageNum;
+
+        // 切換頁面顯示
+        document.querySelectorAll('.page-section').forEach((sec, idx) => {
+            sec.classList.toggle('active', idx + 1 === currentPage);
+        });
+
+        // 更新頂部頁籤狀態
+        document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', idx + 1 === currentPage);
+        });
+
+        // 更新底部按鈕與頁碼指示器
+        document.getElementById('prevBtn').disabled = (currentPage === 1);
+        document.getElementById('nextBtn').disabled = (currentPage === totalPages);
+        document.getElementById('pageIndicator').textContent = `第 ${currentPage} 頁 / 共 ${totalPages} 頁`;
+
+        // 若進入第 2 頁（Desmos 頁面），初始化並觸發 resize 確保畫布完整展開
+        if (currentPage === 2) {
+            initDesmosGraphs();
+            setTimeout(() => {
+                if (mpkCalc) mpkCalc.resize();
+                if (mplCalc) mplCalc.resize();
+            }, 60);
+        }
+
+        // 切換分頁後重新觸發 MathJax 排版
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise();
+        }
+
+        // 平滑捲動回頂部
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changePage(delta) {
+        goToPage(currentPage + delta);
+    }
+</script>
+
+</body>
+</html>
