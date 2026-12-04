@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個體經濟理論 - 課堂報告記錄：Moral Hazard and Observability</title>
+    <!-- MathJax 數學公式渲染器 -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #319795;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 12px;
+            margin-top: 0;
+            font-size: 1.8em;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 35px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-top: 25px;
+        }
+
+        .paper-meta {
+            background-color: #ebf8ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .paper-meta ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .box {
+            background-color: #f7fafc;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin: 15px 0;
+        }
+
+        .highlight-box {
+            background-color: #fffaf0;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .formula-box {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 6px; }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #718096;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>個體經濟理論 課堂報告記錄：Moral Hazard and Observability</h1>
+
+    <div class="paper-meta">
+        <strong>📄 報告論文資訊：</strong>
+        <ul>
+            <li><strong>報告同學：</strong> 韋辰</li>
+            <li><strong>論文題目：</strong> <em>Moral Hazard and Observability</em> (1979, Bell Journal of Economics)</li>
+            <li><strong>作者：</strong> Bengt Holmström (2016 年諾貝爾經濟學獎得主)</li>
+            <li><strong>核心問題：</strong> 當雇主（委託人）無法直接觀察員工（代理人）的努力程度時，該如何設計薪酬契約？如果除了最終產出之外，還能觀察到額外的訊號（如機器故障原因或市場大盤表現），這項資訊何時具有契約改善價值？</li>
+        </ul>
+    </div>
+
+    <h2>一、 研究背景與動機：機器維修員的兩難</h2>
+    <p>若雇主能直接查證並將員工的努力寫入合約，就能達成<strong>最適解（First-best）</strong>。但在大型團隊或實際職場中，直接監督成本過高，只能退而求其次尋找<strong>次佳解（Second-best）</strong>。</p>
+
+    <div class="box">
+        <strong>🔧 課堂核心比喻：兩位維修員與兩台機器</strong>
+        <p>假設有甲、乙兩位維修員分別負責一台機器，結果兩台機器都只運轉了 <strong>2 小時</strong>就停機：</p>
+        <ul>
+            <li><strong>甲機器：</strong> 故障原因是「甲維修員負責保養的零件」損壞。</li>
+            <li><strong>乙機器：</strong> 故障原因是「維修員無法控制的外部零件」突發異常。</li>
+        </ul>
+        <p><strong>問題探討：</strong> 若老闆只依照「機器運轉時間（$x = 2$ 小時）」給薪，甲、乙會領到相同的薪水，這對乙並不公平，也讓維修員暴露在運氣風險中。若老闆能查明「故障原因（$y$）」，該如何調整薪資契約？</p>
+    </div>
+
+    <h2>二、 委託人-代理人模型設計</h2>
+
+    <h3>1. 模型變數定義</h3>
+    <ul>
+        <li>$a$：維修員（代理人）的<strong>努力程度</strong>（不可直接觀察）。</li>
+        <li>$x$：可觀察的<strong>主要結果</strong>（例如：機器運轉時間）。</li>
+        <li>$y$：可觀察的<strong>額外訊號</strong>（例如：機器故障原因、同業大盤指數）。</li>
+        <li>$s(x)$ 或 $s(x, y)$：老闆支付給維修員的<strong>薪酬契約</strong>；老闆淨收益為 $x - s$。</li>
+    </ul>
+
+    <h3>2. 賽局互動順序</h3>
+    <ol>
+        <li><strong>老闆制定規則：</strong> 老闆先提出薪資契約 $s(x)$ 或 $s(x, y)$。</li>
+        <li><strong>員工決定是否接受（參與限制 IR）：</strong> 員工評估「預期薪資效用扣除努力的辛苦程度 ($V(a)$)」是否大於或等於去別處工作的保留效用 ($\bar{U}$)。</li>
+        <li><strong>員工選擇努力程度（誘因相容限制 IC）：</strong> 員工在接下工作後，選擇能最大化自身預期效用的努力水準 $a^*$。</li>
+        <li><strong>結果實現與給薪：</strong> 機器運轉時間 $x$ 與訊號 $y$ 實現（同時受努力 $a$ 與隨機運氣影響），老闆依約給薪。</li>
+    </ol>
+
+    <h3>3. 最適契約的數學條件（次佳解）</h3>
+    <p>在次佳解下，老闆需同時滿足參與限制與誘因相容限制，求解出的最適薪資契約滿足以下條件：</p>
+
+    <div class="formula-box">
+        $$\frac{G'(x - s(x))}{U'(s(x))} = \lambda + \mu \frac{f_a(x, a)}{f(x, a)}$$
+    </div>
+
+    <ul>
+        <li><strong>條件解釋：</strong> 左式代表老闆與員工邊際效用的風險分擔比例；$\lambda$ 為參與限制的拉格朗日乘數，$\mu$ 為誘因相容限制的乘數。</li>
+        <li><strong>概似比 $\frac{f_a(x, a)}{f(x, a)}$：</strong> 衡量「員工多努力一點時，觀察到結果 $x$ 的機率相對增加多少」。若某個結果在員工努力時更容易出現，契約就應該給予較高獎金。</li>
+        <li><strong>效率比較（文中數值範例）：</strong> 在完全可觀察的最適解（First-best）下，員工努力 $a=1$、領取固定薪水 $s = \frac{1}{4}$，總福利指標為 $\frac{3}{10}$；在次佳解（Second-best）下，薪資隨表現呈曲線遞增 $s(x) = \frac{(x + 0.5)^2}{10}$，努力降為 $a = 0.5$，福利指標降至 $\frac{9}{16}$ 對應之次佳水準（存在代理成本）。</li>
+    </ul>
+
+    <h2>三、 額外資訊的價值：命題三（充分統計量原則）</h2>
+    <p>什麼時候應該把額外訊號 $y$ 寫進薪資合約中？Holmström 提出了著名的<strong>充分統計量條件（Sufficient Statistic Theorem）</strong>：</p>
+
+    <div class="formula-box">
+        $$\text{無額外價值條件：} f(x, y \mid a) = g(x, y) \cdot h(x \mid a)$$
+    </div>
+
+    <ul>
+        <li><strong>命題三核心結論：</strong> 只要訊號 $y$ 能夠提供關於「員工努力程度 $a$」的<strong>額外資訊</strong>（即 $x$ 不是 $(x, y)$ 關於 $a$ 的充分統計量），將 $y$ 納入契約 $s(x, y)$ 就一定能嚴格改善雙方的福利（帕累托改善）。</li>
+        <li><strong>反例驗證（車險自負額）：</strong> 若駕駛小心開車會降低出車禍機率，但「一旦出事後，修車費金額的分布與駕駛是否小心無關」，那麼修車費高低就沒有額外資訊價值，保險公司只需設定「固定自負額」即可。</li>
+        <li><strong>維修員圖形對照：</strong> 固定機器運轉 $2$ 小時，若查出是「不可控零件」先壞，薪資會高於「可控零件」先壞的情況，藉此過濾掉運氣雜訊，保護認真工作的員工。</li>
+    </ul>
+
+    <h2>四、 實務延伸應用與研究限制</h2>
+
+    <h3>1. 金融與企業薪酬實務：相對績效評估 (RPE)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>實務案例</th>
+                <th>核心機制與運用方式</th>
+                <th>與 Holmström 理論之連結</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>CEO 薪酬與市場大盤<br>(1,668 位 CEO 實證)</strong></td>
+                <td>比較自家公司報酬與同業/大盤表現。若公司跌 5% 但同業平均跌 10%，代表公司跑贏大盤，CEO 表現仍屬優良。</td>
+                <td>同業表現即為額外訊號 $y$，用來過濾整體產業景氣波動（不可控風險），精準衡量管理層努力。</td>
+            </tr>
+            <tr>
+                <td><strong>Apple 高階主管獎酬<br>(2025 股票獎勵計畫)</strong></td>
+                <td>高管績效股票獎勵取決於 Apple 總股東報酬率在 S&amp;P 500 成分股中的相對排名。</td>
+                <td>直接體現命題三：利用市場相對排名作為充分統計量基準，區分管理決策與大盤共同波動。</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>2. 實務與理論限制</h3>
+    <ul>
+        <li><strong>查驗成本考量：</strong> 理論假設取得訊號 $y$ 免費，但現實中查明機器故障原因或審計資料需要花費高額稽核成本，若查驗成本大於契約改善效益，則不應納入。</li>
+        <li><strong>技術條件限制：</strong> 命題三的改善成立於原本契約能誘使員工選擇唯一內點努力水準，且可在局部範圍內微調薪資函數的條件下。</li>
+    </ul>
+
+    <h2>五、 課堂討論與教師總結</h2>
+    <div class="highlight-box">
+        <strong>💬 課堂互動：底薪 vs. 績效獎金的選擇</strong>
+        <ul>
+            <li><strong>報告同學觀點：</strong> 若底薪太高（如直接給 6 萬元固定薪），員工缺乏拼勁；若底薪太低（如 2 萬元），但獎金受外在景氣波動影響過大（例如疫情期間腳踏車產業暴起暴落），員工又會覺得收入風險太高而不開心。</li>
+            <li><strong>教師總結（風險與誘因的權衡）：</strong> 這正是委託人-代理人模型最核心的「風險分擔（Risk Sharing）」與「激勵誘因（Incentive）」的兩難。當外在環境不確定性高、員工又害怕風險時，契約就需要提高固定底薪比例，並透過「相對績效指標」剔除大環境因素，才能讓員工安心努力。</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p>個體經濟理論 課堂報告紀錄 | 報告人：韋辰同學</p>
+    </div>
+</div>
+
+</body>
+</html>
