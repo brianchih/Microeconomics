@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>健身房合約模擬器｜Paying Not to Go to the Gym</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js for clean editorial data visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F7F6F2; /* Warm editorial paper tone */
+      color: #1C1917;
+    }
+    .editorial-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E7E5E4;
+      box-shadow: 0 4px 20px -2px rgba(28, 25, 23, 0.05);
+      border-radius: 1rem;
+    }
+    .editorial-badge {
+      font-variant-numeric: tabular-nums;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom range slider */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 24px;
+      width: 24px;
+      border-radius: 50%;
+      background: #0F766E;
+      cursor: pointer;
+      margin-top: -8px;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.4);
+      border: 2px solid #FFFFFF;
+      transition: transform 0.15s ease;
+    }
+    input[type=range]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      width: 100%;
+      height: 8px;
+      cursor: pointer;
+      background: #D6D3D1;
+      border-radius: 999px;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-teal-100 selection:text-teal-900">
+
+  <!-- Top Editorial Header -->
+  <header class="bg-white border-b border-stone-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-teal-700">
+          <span>行為經濟學實驗室</span>
+          <span>•</span>
+          <span>AER 2006 經典論文互動版</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight text-stone-900 mt-0.5">
+          健身房合約模擬器 <span class="text-stone-400 font-medium text-base hidden md:inline">| Paying Not to Go to the Gym</span>
+        </h1>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex bg-stone-100 p-1 rounded-xl self-start sm:self-auto" role="tablist">
+        <button id="tab-sim" onclick="switchMainTab('sim')" class="px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-stone-900 shadow-sm">
+          互動模擬實驗
+        </button>
+        <button id="tab-paper" onclick="switchMainTab('paper')" class="px-4 py-2 rounded-lg text-sm font-bold transition-all text-stone-600 hover:text-stone-900">
+          論文核心數據對照
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+    <!-- ========================================== -->
+    <!-- VIEW 1: INTERACTIVE SIMULATOR              -->
+    <!-- ========================================== -->
+    <div id="view-sim" class="space-y-8">
+
+      <!-- Stepper Indicator -->
+      <div class="editorial-card p-4 sm:px-6 flex items-center justify-between overflow-x-auto gap-4">
+        <div id="step-ind-1" class="flex items-center gap-3 shrink-0">
+          <span class="w-8 h-8 rounded-full bg-teal-700 text-white font-bold text-sm flex items-center justify-center">1</span>
+          <div>
+            <div class="text-xs text-stone-500 font-medium">STAGE 01</div>
+            <div class="text-sm font-bold text-stone-900">簽約與自我預期</div>
+          </div>
+        </div>
+        <div class="h-px bg-stone-200 flex-1 min-w-[24px]"></div>
+        <div id="step-ind-2" class="flex items-center gap-3 shrink-0 opacity-45">
+          <span class="w-8 h-8 rounded-full bg-stone-300 text-stone-700 font-bold text-sm flex items-center justify-center">2</span>
+          <div>
+            <div class="text-xs text-stone-500 font-medium">STAGE 02</div>
+            <div class="text-sm font-bold text-stone-900">14 個月現實考驗</div>
+          </div>
+        </div>
+        <div class="h-px bg-stone-200 flex-1 min-w-[24px]"></div>
+        <div id="step-ind-3" class="flex items-center gap-3 shrink-0 opacity-45">
+          <span class="w-8 h-8 rounded-full bg-stone-300 text-stone-700 font-bold text-sm flex items-center justify-center">3</span>
+          <div>
+            <div class="text-xs text-stone-500 font-medium">STAGE 03</div>
+            <div class="text-sm font-bold text-stone-900">行為經濟學診斷</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- STAGE 1: ENROLLMENT & NAIVETÉ              -->
+      <!-- ========================================== -->
+      <section id="stage-1" class="space-y-6 animate-fade-up">
+        <div class="editorial-card p-6 sm:p-8">
+          <div class="max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold mb-3">
+              實驗情境：新英格蘭地區健康俱樂部櫃檯
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
+              今天是你下定決心改變身材的第一天。
+            </h2>
+            <p class="text-stone-600 mt-2 leading-relaxed">
+              根據經濟學家 Stefano DellaVigna 與 Ulrike Malmendier 追蹤 7,752 名會員長達三年的真實研究，健身房通常提供三種定價機制。請先誠實評估你未來的運動頻率，再挑選最適合你的合約方案。
+            </p>
+          </div>
+
+          <!-- Step 1A: Expected Attendance Slider -->
+          <div class="mt-8 p-6 rounded-2xl bg-stone-50 border border-stone-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+              <div>
+                <label for="expected-visits-slider" class="text-base font-bold text-stone-900 block">
+                  Step 1. 你預期自己「每個月」會去幾次健身房？
+                </label>
+                <p class="text-xs text-stone-500 mt-1">
+                  論文街頭調查預設值：受訪者平均自信滿滿地預測自己每月會去 <strong class="text-teal-700">9.5 次</strong>（約每週 2.2 次）。
+                </p>
+              </div>
+              <div class="flex items-baseline gap-2 bg-white px-4 py-2 rounded-xl border border-stone-200 shadow-sm shrink-0">
+                <span id="expected-visits-display" class="text-3xl font-black text-teal-700 tabular-nums">9.5</span>
+                <span class="text-sm font-bold text-stone-600">次 / 月</span>
+              </div>
+            </div>
+
+            <input id="expected-visits-slider" type="range" min="1" max="20" step="0.5" value="9.5" class="w-full my-2" oninput="updateStage1Calculations()" />
+            <div class="flex justify-between text-xs text-stone-400 font-medium mt-1">
+              <span>1 次 (偶爾路過)</span>
+              <span>4.3 次 (論文真實平均)</span>
+              <span>9.5 次 (論文受訪預期)</span>
+              <span>20 次 (健身狂人)</span>
+            </div>
+          </div>
+
+          <!-- Step 1B: Contract Selection Cards -->
+          <div class="mt-8">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <h3 class="text-base font-bold text-stone-900">Step 2. 請選擇你的合約方案（點擊卡片選擇）</h3>
+              <div id="rational-hint-banner" class="text-xs font-bold px-3 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200">
+                依你的預期，理論上最划算：月繳或年繳制
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Option 1: Monthly -->
+              <div id="card-monthly" onclick="selectContract('monthly')" class="cursor-pointer rounded-2xl border-2 border-teal-700 bg-teal-50/30 p-5 transition-all relative flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800 text-xs font-bold">89% 會員的選擇</span>
+                    <span id="check-monthly" class="w-6 h-6 rounded-full bg-teal-700 text-white flex items-center justify-center text-xs font-bold">✓</span>
+                  </div>
+                  <h4 class="text-lg font-black text-stone-900">月繳自動續約制</h4>
+                  <div class="mt-2 flex items-baseline gap-1">
+                    <span class="text-3xl font-black text-stone-900 tabular-nums">$75</span>
+                    <span class="text-sm text-stone-500 font-medium">/ 月（無限次入場）</span>
+                  </div>
+                  <ul class="mt-4 space-y-2 text-xs text-stone-600 leading-relaxed">
+                    <li>• <strong>自動續約：</strong>每月自動從信用卡扣款，直到你主動取消為止。</li>
+                    <li>• <strong>取消規則：</strong>須親自到店或寄書面信函辦理；每月 10 號前取消當月生效，10 號後須多付下個月。</li>
+                  </ul>
+                </div>
+                <div class="mt-5 pt-3 border-t border-stone-200/80 flex items-center justify-between">
+                  <span class="text-xs text-stone-500">你預期的單次成本</span>
+                  <span id="est-cost-monthly" class="text-base font-black text-teal-700 tabular-nums">$7.89 / 次</span>
+                </div>
+              </div>
+
+              <!-- Option 2: Annual -->
+              <div id="card-annual" onclick="selectContract('annual')" class="cursor-pointer rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 p-5 transition-all relative flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-stone-100 text-stone-700 text-xs font-bold">買 10 個月送 2 個月</span>
+                    <span id="check-annual" class="w-6 h-6 rounded-full border border-stone-300 text-transparent flex items-center justify-center text-xs font-bold">✓</span>
+                  </div>
+                  <h4 class="text-lg font-black text-stone-900">年繳一次付清制</h4>
+                  <div class="mt-2 flex items-baseline gap-1">
+                    <span class="text-3xl font-black text-stone-900 tabular-nums">$750</span>
+                    <span class="text-sm text-stone-500 font-medium">/ 年（平均 $62.5/月）</span>
+                  </div>
+                  <ul class="mt-4 space-y-2 text-xs text-stone-600 leading-relaxed">
+                    <li>• <strong>一次綁約 12 個月：</strong>中途無法退費（除非醫療或搬家證明）。</li>
+                    <li>• <strong>到期自動終止：</strong>滿 12 個月自動失效，無需任何解約手續，想繼續再主動續約。</li>
+                  </ul>
+                </div>
+                <div class="mt-5 pt-3 border-t border-stone-200/80 flex items-center justify-between">
+                  <span class="text-xs text-stone-500">你預期的單次成本</span>
+                  <span id="est-cost-annual" class="text-base font-black text-stone-800 tabular-nums">$6.58 / 次</span>
+                </div>
+              </div>
+
+              <!-- Option 3: 10-Visit Pass -->
+              <div id="card-pass" onclick="selectContract('pass')" class="cursor-pointer rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 p-5 transition-all relative flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold">無綁約彈性方案</span>
+                    <span id="check-pass" class="w-6 h-6 rounded-full border border-stone-300 text-transparent flex items-center justify-center text-xs font-bold">✓</span>
+                  </div>
+                  <h4 class="text-lg font-black text-stone-900">10 次計次券</h4>
+                  <div class="mt-2 flex items-baseline gap-1">
+                    <span class="text-3xl font-black text-stone-900 tabular-nums">$100</span>
+                    <span class="text-sm text-stone-500 font-medium">/ 張（單次固定 $10）</span>
+                  </div>
+                  <ul class="mt-4 space-y-2 text-xs text-stone-600 leading-relaxed">
+                    <li>• <strong>有去才花錢：</strong>每次入場刷卡扣 1 次，10 次用完再花 $100 買新卡。</li>
+                    <li>• <strong>零取消成本：</strong>永遠不會發生「沒去運動卻還在扣月費」的狀況。</li>
+                  </ul>
+                </div>
+                <div class="mt-5 pt-3 border-t border-stone-200/80 flex items-center justify-between">
+                  <span class="text-xs text-stone-500">固定單次成本</span>
+                  <span id="est-cost-pass" class="text-base font-black text-stone-800 tabular-nums">$10.00 / 次</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Start Simulation CTA -->
+          <div class="mt-8 pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-stone-600">
+              已選擇：<strong id="selected-contract-label" class="text-stone-900">月繳自動續約制 ($75/月)</strong>，預期每月運動 <strong id="selected-visits-label" class="text-teal-700">9.5 次</strong>
+            </div>
+            <button onclick="startSimulation()" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-base shadow-lg shadow-teal-700/20 transition-all cursor-pointer">
+              簽下合約，開始 14 個月現實考驗 →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- STAGE 2: 14-MONTH REALITY SIMULATION       -->
+      <!-- ========================================== -->
+      <section id="stage-2" class="hidden space-y-6 animate-fade-up">
+
+        <!-- Top Live KPI Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="editorial-card p-4 sm:p-5">
+            <div class="text-xs font-bold text-stone-400 uppercase">目前時間軸</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span id="kpi-month" class="text-2xl sm:text-3xl font-black text-stone-900 tabular-nums">第 1 個月</span>
+              <span class="text-xs font-bold text-stone-400">/ 14 個月</span>
+            </div>
+            <div id="kpi-status-badge" class="mt-2 inline-block px-2 py-0.5 rounded text-xs font-bold bg-teal-100 text-teal-800">
+              合約有效中
+            </div>
+          </div>
+
+          <div class="editorial-card p-4 sm:p-5">
+            <div class="text-xs font-bold text-stone-400 uppercase">累積總花費</div>
+            <div id="kpi-spent" class="mt-1 text-2xl sm:text-3xl font-black text-stone-900 tabular-nums">$75</div>
+            <div id="kpi-contract-name" class="mt-2 text-xs text-stone-500 font-medium">月繳自動續約制</div>
+          </div>
+
+          <div class="editorial-card p-4 sm:p-5">
+            <div class="text-xs font-bold text-stone-400 uppercase">累積運動次數</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span id="kpi-visits" class="text-2xl sm:text-3xl font-black text-stone-900 tabular-nums">0</span>
+              <span class="text-xs text-stone-500">次 (預期 <span id="kpi-expected-total" class="tabular-nums">0</span>)</span>
+            </div>
+            <div id="kpi-avg-visits" class="mt-2 text-xs text-stone-500 font-medium">實際月均：0.0 次</div>
+          </div>
+
+          <div class="editorial-card p-4 sm:p-5">
+            <div class="text-xs font-bold text-stone-400 uppercase">實際單次平均成本</div>
+            <div id="kpi-cost-per-visit" class="mt-1 text-2xl sm:text-3xl font-black text-rose-600 tabular-nums">$0.00</div>
+            <div id="kpi-benchmark-diff" class="mt-2 text-xs font-bold text-stone-500">基準線：計次券 $10.00 / 次</div>
+          </div>
+        </div>
+
+        <!-- Main Interactive Arena: Left Decision Card & Right Live Chart -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+          <!-- Left Column: Life Event & Decision Box (5 cols) -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="editorial-card p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span id="event-month-tag" class="px-2.5 py-1 rounded-md bg-stone-900 text-white text-xs font-bold">
+                    MONTH 01 實況
+                  </span>
+                  <span id="event-friction-tag" class="text-xs font-bold text-stone-500">
+                    本週惰性指數：低
+                  </span>
+                </div>
+
+                <!-- Event Story Box -->
+                <div id="event-box" class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 mb-5">
+                  <div class="flex items-start gap-3">
+                    <div id="event-icon" class="text-2xl shrink-0">🔥</div>
+                    <div>
+                      <h3 id="event-title" class="font-bold text-stone-900 text-base">準備迎接第 1 個月！</h3>
+                      <p id="event-desc" class="text-sm text-stone-600 mt-1 leading-relaxed">
+                        點擊下方按鈕推進時間，看看真實生活中的加班、天氣與惰性如何影響你的健身房出席率。
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Inner Monologue / Friction Dilemma Modal Box (Hidden until triggered) -->
+                <div id="dilemma-box" class="hidden p-4 rounded-xl bg-rose-50 border-2 border-rose-300 space-y-3 animate-fade-up">
+                  <div class="flex items-center gap-2 text-rose-800 font-black text-sm">
+                    <span>🧠 內心小劇場：取消合約的掙扎</span>
+                  </div>
+                  <p id="dilemma-text" class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                    你這個月只去了 2 次，單次成本高達 $37.5！但要取消月費制，你必須親自跑一趟櫃檯或寫信寄出（預估麻煩時間成本 k = $18）。你要怎麼做？
+                  </p>
+                  <div class="grid grid-cols-1 gap-2.5 pt-1">
+                    <button onclick="resolveMonthlyDilemma('procrastinate')" class="w-full text-left p-3 rounded-xl bg-white hover:bg-stone-50 border border-rose-200 transition-all cursor-pointer">
+                      <div class="text-xs font-black text-rose-700">😅 拖延症發作：「下個月我一定會多去幾次！」</div>
+                      <div class="text-[11px] text-stone-500 mt-0.5">保留會籍繼續自動扣款 $75（局部天真偏誤：高估未來的自制力）</div>
+                    </button>
+                    <button onclick="resolveMonthlyDilemma('cancel')" class="w-full text-left p-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white transition-all cursor-pointer">
+                      <div class="text-xs font-black text-amber-300">✂️ 認賠殺出：現在就去櫃檯辦理退費！</div>
+                      <div id="dilemma-cancel-note" class="text-[11px] text-stone-300 mt-0.5">付出一次性的時間麻煩成本，終止未來繼續失血</div>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Annual Renewal Dilemma Box (Month 12) -->
+                <div id="annual-renewal-box" class="hidden p-4 rounded-xl bg-teal-50 border-2 border-teal-400 space-y-3 animate-fade-up">
+                  <div class="text-teal-900 font-black text-sm">
+                    📅 第 12 個月期滿：年繳合約自動到期！
+                  </div>
+                  <p id="annual-renewal-text" class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                    你的 12 個月年費合約已經自動失效，不需要辦理任何解約手續。回顧過去一年，你是否要主動掏出 $750 再續約一年？
+                  </p>
+                  <div class="grid grid-cols-1 gap-2.5 pt-1">
+                    <button onclick="resolveAnnualRenewal(false)" class="w-full text-left p-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white transition-all cursor-pointer">
+                      <div class="text-xs font-black text-emerald-300">🛑 不續約了（預設自動終止，零手續費）</div>
+                      <div class="text-[11px] text-stone-300 mt-0.5">第 13～14 個月改用計次券或休息，不再綁約</div>
+                    </button>
+                    <button onclick="resolveAnnualRenewal(true)" class="w-full text-left p-3 rounded-xl bg-white hover:bg-stone-50 border border-teal-300 transition-all cursor-pointer">
+                      <div class="text-xs font-black text-teal-800">💪 再戰一年！主動續約年繳制 ($750)</div>
+                      <div class="text-[11px] text-stone-500 mt-0.5">繼續維持平攤 $62.5/月 的會員資格</div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Controls -->
+              <div id="sim-controls" class="mt-6 pt-4 border-t border-stone-200 space-y-2.5">
+                <button id="btn-next-month" onclick="advanceMonth(1)" class="w-full py-3.5 px-4 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm sm:text-base shadow-md transition-all cursor-pointer">
+                  推進 1 個月（體驗生活現實）
+                </button>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button id="btn-fast-forward" onclick="advanceMonth(3)" class="py-2.5 px-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                    快轉 3 個月 ⏩
+                  </button>
+                  <button id="btn-manual-cancel" onclick="triggerManualCancel()" class="py-2.5 px-3 rounded-xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                    主動辦理取消合約
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Live Charts & Monthly Log (7 cols) -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="editorial-card p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="font-bold text-stone-900 text-base">預期 vs. 實際運動次數追蹤</h3>
+                  <p class="text-xs text-stone-500">觀察隨著時間推移，「熱血期消退」與「出席率下滑」的真實軌跡</p>
+                </div>
+                <div class="flex items-center gap-3 text-xs font-bold">
+                  <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-stone-300 inline-block"></span> 預期次數</span>
+                  <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-teal-600 inline-block"></span> 實際次數</span>
+                </div>
+              </div>
+              <div class="h-60 w-full">
+                <canvas id="attendanceChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Monthly Ledger Table -->
+            <div class="editorial-card p-6">
+              <h3 class="font-bold text-stone-900 text-base mb-3">逐月帳單與出席紀錄</h3>
+              <div class="overflow-x-auto max-h-52 overflow-y-auto border border-stone-200 rounded-xl">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead class="bg-stone-100 text-stone-600 font-bold sticky top-0">
+                    <tr>
+                      <th class="py-2.5 px-3">月份</th>
+                      <th class="py-2.5 px-3">生活事件</th>
+                      <th class="py-2.5 px-3 text-right">實際運動</th>
+                      <th class="py-2.5 px-3 text-right">當月扣款</th>
+                      <th class="py-2.5 px-3 text-right">累積單次成本</th>
+                    </tr>
+                  </thead>
+                  <tbody id="ledger-body" class="divide-y divide-stone-100 tabular-nums">
+                    <tr>
+                      <td colspan="5" class="py-6 text-center text-stone-400">尚未開始推進月份，點擊左側按鈕開始模擬</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ========================================== -->
+      <!-- STAGE 3: DIAGNOSIS & PAPER INSIGHTS        -->
+      <!-- ========================================== -->
+      <section id="stage-3" class="hidden space-y-6 animate-fade-up">
+        <div class="editorial-card p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stone-200">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-teal-100 text-teal-900 text-xs font-bold mb-2">
+                SIMULATION COMPLETE • 行為經濟學診斷書
+              </span>
+              <h2 id="diag-persona-title" class="text-2xl sm:text-3xl font-black text-stone-900">
+                你的行為類型：天真型樂觀者 (Naive Agent)
+              </h2>
+              <p id="diag-persona-subtitle" class="text-stone-600 mt-1 text-sm sm:text-base">
+                你高估了未來的自制力（$\hat{\beta} > \beta$），並且低估了取消自動續約的拖延阻力。
+              </p>
+            </div>
+            <button onclick="resetSimulator()" class="px-6 py-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm shrink-0 cursor-pointer">
+              ↻ 換個合約方案再測一次
+            </button>
+          </div>
+
+          <!-- Personal Scorecard Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 my-6">
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+              <div class="text-xs font-bold text-stone-500">你的總花費 vs 計次券基準</div>
+              <div id="diag-total-spent" class="text-2xl font-black text-stone-900 mt-1 tabular-nums">$1,050</div>
+              <div id="diag-money-diff" class="text-xs font-bold text-rose-600 mt-1">比買 10 次計次券多花了 $480</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+              <div class="text-xs font-bold text-stone-500">實際單次運動成本</div>
+              <div id="diag-unit-cost" class="text-2xl font-black text-rose-600 mt-1 tabular-nums">$18.42 / 次</div>
+              <div class="text-xs text-stone-500 mt-1">論文月費制真實平均：$17.27 / 次</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+              <div class="text-xs font-bold text-stone-500">預期 vs 實際月均次數</div>
+              <div id="diag-visits-comp" class="text-2xl font-black text-stone-900 mt-1 tabular-nums">4.1 次 / 月</div>
+              <div id="diag-visits-sub" class="text-xs text-stone-500 mt-1">你當初預期每月去 9.5 次</div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200">
+              <div class="text-xs font-bold text-stone-500">低出席後的解約拖延</div>
+              <div id="diag-lag-months" class="text-2xl font-black text-amber-700 mt-1 tabular-nums">3 個月</div>
+              <div class="text-xs text-stone-500 mt-1">論文平均拖延 2.31 個月（多付 $187）</div>
+            </div>
+          </div>
+
+          <!-- Deep Behavioral Explanation -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+            <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200">
+              <h3 class="font-black text-stone-900 text-base mb-2">💡 為什麼我們會「花錢不去健身房」？</h3>
+              <p id="diag-analysis-text" class="text-sm text-stone-700 leading-relaxed">
+                在傳統經濟學中，理性人會精準預測未來的運動頻率；但 DellaVigna 與 Malmendier 指出，人類具有<strong>「現時偏誤（Present Bias）」</strong>與<strong>「局部天真（Partial Naiveté）」</strong>。簽約時，我們用未來的理想自我做決定（運動的好處在未來，當下不用流汗）；但到了真正要去運動或要去櫃檯取消合約的那天，我們卻把「當下的疲憊與麻煩成本 $k$」無限放大，導致一再拖延。
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-teal-50/60 border border-teal-200">
+              <h3 class="font-black text-stone-900 text-base mb-2">🏢 健身房業者的定價心理學</h3>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                論文揭示了企業如何利用消費者的過度自信設計合約：<strong>「月費制預設自動續約 + 繁瑣的取消程序」</strong>。數據顯示，雖然月繳制會員多付錢買了「隨時可取消的彈性」，但到了第 14 個月，月繳制會員的留存率反而比年繳制<strong>高出 17%</strong>！因為年繳制到期「自動失效」，而月繳制需要克服拖延症才能「主動終止」。
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VIEW 2: ACADEMIC PAPER DATA BENCHMARKS     -->
+    <!-- ========================================== -->
+    <div id="view-paper" class="hidden space-y-6 animate-fade-up">
+      <div class="editorial-card p-6 sm:p-8">
+        <span class="inline-block px-3 py-1 rounded-full bg-stone-200 text-stone-800 text-xs font-bold mb-2">
+          AMERICAN ECONOMIC REVIEW (JUNE 2006)
+        </span>
+        <h2 class="text-2xl sm:text-3xl font-black text-stone-900">
+          論文核心實證發現一覽（7,752 名會員 • 3 年追蹤）
+        </h2>
+        <p class="text-stone-600 mt-2 text-sm sm:text-base max-w-3xl">
+          作者群收集了美國新英格蘭地區三家健康俱樂部的刷卡進場紀錄與帳單明細，揭露了消費者在面對合約菜單時的系統性非理性行為。
+        </p>
+
+        <!-- 4 Key Paper Findings Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
+          <div class="p-5 rounded-2xl border border-stone-200 bg-stone-50/50">
+            <div class="text-xs font-black text-teal-700 uppercase tracking-wider">FINDING 01 • 單次成本高出 70%</div>
+            <div class="mt-2 flex items-baseline gap-3">
+              <span class="text-3xl font-black text-stone-900 tabular-nums">$17.27</span>
+              <span class="text-sm font-bold text-rose-600">vs. 計次券 $10.00 / 次</span>
+            </div>
+            <p class="text-sm text-stone-600 mt-3 leading-relaxed">
+              選擇無補助月費制（>$70/月）的會員，前半年平均每月僅去 <strong>4.36 次</strong>，換算每次運動高達 $17.27。高達 <strong>80%</strong> 的月費會員如果改買計次券其實更省錢，整個會籍期間平均白白多花了 <strong>$614</strong>（佔總支出的 43%）。
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-stone-200 bg-stone-50/50">
+            <div class="text-xs font-black text-teal-700 uppercase tracking-wider">FINDING 02 • 過度樂觀的出席預測</div>
+            <div class="mt-2 flex items-baseline gap-3">
+              <span class="text-3xl font-black text-stone-900 tabular-nums">9.50 次</span>
+              <span class="text-sm font-bold text-rose-600">vs. 實際僅去 4.17 次</span>
+            </div>
+            <p class="text-sm text-stone-600 mt-3 leading-relaxed">
+              在隨機街頭訪談中，健身房會員平均預測自己下個月會去 <strong>9.50 次</strong>（超過實際平均 4.17 次的兩倍）。但當研究人員告知「假設你每月只去 5 次」時，超過 62% 的受訪者立刻改選計次券。
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-stone-200 bg-stone-50/50">
+            <div class="text-xs font-black text-teal-700 uppercase tracking-wider">FINDING 03 • 昂貴的解約拖延症</div>
+            <div class="mt-2 flex items-baseline gap-3">
+              <span class="text-3xl font-black text-stone-900 tabular-nums">2.31 個月</span>
+              <span class="text-sm font-bold text-rose-600">白白多付 $187 會費</span>
+            </div>
+            <p class="text-sm text-stone-600 mt-3 leading-relaxed">
+              月費會員在「最後一次踏進健身房」之後，平均還要拖延 <strong>2.31 個完整月份</strong>才正式完成解約（20% 的人甚至拖了 4 個月以上），儘管寫信或到櫃檯取消的時間成本不到 $15。
+            </p>
+          </div>
+
+          <div class="p-5 rounded-2xl border border-stone-200 bg-stone-50/50">
+            <div class="text-xs font-black text-teal-700 uppercase tracking-wider">FINDING 04 • 預設選項的驚人威力</div>
+            <div class="mt-2 flex items-baseline gap-3">
+              <span class="text-3xl font-black text-stone-900 tabular-nums">+17%</span>
+              <span class="text-sm font-bold text-rose-600">月繳制第 14 個月留存率更高</span>
+            </div>
+            <p class="text-sm text-stone-600 mt-3 leading-relaxed">
+              雖然初期運動頻率較高的人傾向選年繳制，但到了第 14 個月，<strong>月繳制會員的留存率反而比年繳制高出 17%</strong>。原因在於年繳制滿期「自動終止」，而月繳制必須克服惰性才能「主動取消」。
+            </p>
+          </div>
+        </div>
+
+        <!-- Paper Chart Visualization -->
+        <div class="mt-8 p-6 rounded-2xl border border-stone-200 bg-white">
+          <h3 class="font-bold text-stone-900 text-base mb-1">論文實證數據圖表：月繳制會員前 6 個月的實際出席與單次成本演變</h3>
+          <p class="text-xs text-stone-500 mb-4">資料來源：DellaVigna & Malmendier (2006), Table 3（無企業補助之月費制樣本，N = 866）</p>
+          <div class="h-64 w-full">
+            <canvas id="paperBenchmarkChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-stone-200 py-6 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <div>改編自 Stefano DellaVigna & Ulrike Malmendier (2006), <em>"Paying Not to Go to the Gym"</em>, American Economic Review, 96(3): 694-719.</div>
+      <div>行為經濟學互動教學模擬器</div>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // STATE MANAGEMENT & SIMULATION PARAMETERS
+    // ==========================================
+    const STATE = {
+      contract: 'monthly', // 'monthly' | 'annual' | 'pass'
+      expectedVisitsPerMonth: 9.5,
+      currentMonth: 0,
+      maxMonths: 14,
+      isActive: true,
+      hasCancelled: false,
+      cancelMonth: null,
+      totalSpent: 0,
+      totalVisits: 0,
+      passRemainingVisits: 0,
+      procrastinationCount: 0,
+      lowAttendanceStreak: 0,
+      lastActiveVisitMonth: 0,
+      history: [] // { month, eventTitle, visits, cost, cumulativeCostPerVisit }
+    };
+
+    // Realistic life events pool calibrated to produce ~4.1 - 4.5 avg monthly visits
+    const LIFE_EVENTS = [
+      { icon: '🔥', title: '新會籍蜜月期！', desc: '剛辦好會員卡充滿幹勁，下班後準時去健身房報到。', mult: 0.72, friction: '低 ($10)' },
+      { icon: '💼', title: '部門專案趕工加班', desc: '連續兩週加班到晚上八點，想到要去健身房就覺得心好累。', mult: 0.35, friction: '高 ($22)' },
+      { icon: '🌧️', title: '連日陰雨濕冷天氣', desc: '下班後外面下著冷雨，窩在沙發追劇的吸引力遠大於跑步機。', mult: 0.38, friction: '高 ($20)' },
+      { icon: '🍻', title: '朋友聚餐與社交邀約', desc: '這個月聚會特別多，運動計畫一再順延到「下週一再開始」。', mult: 0.42, friction: '中 ($16)' },
+      { icon: '🤧', title: '輕微感冒與身體疲勞', desc: '身體微恙休息了兩週，恢復後又覺得體力下滑懶得動。', mult: 0.30, friction: '高 ($25)' },
+      { icon: '✨', title: '看到體重計數字驚醒', desc: '決定重新振作！這個月認真排了幾次有氧與重訓課程。', mult: 0.62, friction: '低 ($12)' },
+      { icon: '✈️', title: '出差與週末小旅行', desc: '有兩個週末不在城市裡，健身房會員卡靜靜躺在皮夾中。', mult: 0.36, friction: '中 ($18)' },
+      { icon: '😴', title: '進入日常慣性倦怠期', desc: '沒有特別的理由，只是每天下班都想著「明天再去吧」。', mult: 0.40, friction: '高 ($21)' }
+    ];
+
+    let attendanceChartInstance = null;
+    let paperChartInstance = null;
+
+    // ==========================================
+    // TAB SWITCHING
+    // ==========================================
+    function switchMainTab(tab) {
+      const viewSim = document.getElementById('view-sim');
+      const viewPaper = document.getElementById('view-paper');
+      const tabSim = document.getElementById('tab-sim');
+      const tabPaper = document.getElementById('tab-paper');
+
+      if (tab === 'sim') {
+        viewSim.classList.remove('hidden');
+        viewPaper.classList.add('hidden');
+        tabSim.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-stone-900 shadow-sm';
+        tabPaper.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-all text-stone-600 hover:text-stone-900';
+      } else {
+        viewSim.classList.add('hidden');
+        viewPaper.classList.remove('hidden');
+        tabPaper.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-all bg-white text-stone-900 shadow-sm';
+        tabSim.className = 'px-4 py-2 rounded-lg text-sm font-bold transition-all text-stone-600 hover:text-stone-900';
+        renderPaperBenchmarkChart();
+      }
+    }
+
+    // ==========================================
+    // STAGE 1: ENROLLMENT & CALCULATIONS
+    // ==========================================
+    function updateStage1Calculations() {
+      const slider = document.getElementById('expected-visits-slider');
+      const visits = parseFloat(slider.value);
+      STATE.expectedVisitsPerMonth = visits;
+
+      document.getElementById('expected-visits-display').textContent = visits.toFixed(1);
+      document.getElementById('selected-visits-label').textContent = `${visits.toFixed(1)} 次`;
+
+      const monthlyUnit = (75 / visits).toFixed(2);
+      const annualUnit = (62.5 / visits).toFixed(2);
+
+      document.getElementById('est-cost-monthly').textContent = `$${monthlyUnit} / 次`;
+      document.getElementById('est-cost-annual').textContent = `$${annualUnit} / 次`;
+
+      const hintBanner = document.getElementById('rational-hint-banner');
+      if (visits < 6.5) {
+        hintBanner.textContent = `依你的預期 (${visits}次/月)，計次券 ($10/次) 比月費制 ($${monthlyUnit}/次) 更划算！`;
+        hintBanner.className = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200';
+      } else if (visits < 7.5) {
+        hintBanner.textContent = `依你的預期 (${visits}次/月)，年繳制 ($${annualUnit}/次) 最划算，但月費制仍貴於計次券！`;
+        hintBanner.className = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200';
+      } else {
+        hintBanner.textContent = `依你的樂觀預期 (${visits}次/月)，月繳 ($${monthlyUnit}) 與年繳 ($${annualUnit}) 看起來都超划算！`;
+        hintBanner.className = 'text-xs font-bold px-3 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200';
+      }
+    }
+
+    function selectContract(type) {
+      STATE.contract = type;
+      const types = ['monthly', 'annual', 'pass'];
+      const labels = {
+        monthly: '月繳自動續約制 ($75/月)',
+        annual: '年繳一次付清制 ($750/年)',
+        pass: '10 次計次券 ($100/10次)'
+      };
+
+      types.forEach(t => {
+        const card = document.getElementById(`card-${t}`);
+        const check = document.getElementById(`check-${t}`);
+        if (t === type) {
+          card.className = 'cursor-pointer rounded-2xl border-2 border-teal-700 bg-teal-50/30 p-5 transition-all relative flex flex-col justify-between shadow-sm';
+          check.className = 'w-6 h-6 rounded-full bg-teal-700 text-white flex items-center justify-center text-xs font-bold';
+        } else {
+          card.className = 'cursor-pointer rounded-2xl border-2 border-stone-200 bg-white hover:border-stone-300 p-5 transition-all relative flex flex-col justify-between';
+          check.className = 'w-6 h-6 rounded-full border border-stone-300 text-transparent flex items-center justify-center text-xs font-bold';
+        }
+      });
+
+      document.getElementById('selected-contract-label').textContent = labels[type];
+    }
+
+    function setStepperStage(stageNum) {
+      [1, 2, 3].forEach(num => {
+        const el = document.getElementById(`step-ind-${num}`);
+        const badge = el.querySelector('span');
+        if (num === stageNum) {
+          el.classList.remove('opacity-45');
+          badge.className = 'w-8 h-8 rounded-full bg-teal-700 text-white font-bold text-sm flex items-center justify-center';
+        } else if (num < stageNum) {
+          el.classList.remove('opacity-45');
+          badge.className = 'w-8 h-8 rounded-full bg-stone-800 text-white font-bold text-sm flex items-center justify-center';
+        } else {
+          el.classList.add('opacity-45');
+          badge.className = 'w-8 h-8 rounded-full bg-stone-300 text-stone-700 font-bold text-sm flex items-center justify-center';
+        }
+      });
+    }
+
+    // ==========================================
+    // STAGE 2: SIMULATION ENGINE
+    // ==========================================
+    function startSimulation() {
+      // Reset simulation state
+      STATE.currentMonth = 0;
+      STATE.isActive = true;
+      STATE.hasCancelled = false;
+      STATE.cancelMonth = null;
+      STATE.totalSpent = 0;
+      STATE.totalVisits = 0;
+      STATE.passRemainingVisits = 0;
+      STATE.procrastinationCount = 0;
+      STATE.lowAttendanceStreak = 0;
+      STATE.lastActiveVisitMonth = 0;
+      STATE.history = [];
+
+      // Initial upfront charges if annual
+      const contractNames = {
+        monthly: '月繳自動續約制 ($75/月)',
+        annual: '年繳一次付清制 ($750/年)',
+        pass: '10 次計次券 ($100/張)'
+      };
+      document.getElementById('kpi-contract-name').textContent = contractNames[STATE.contract];
+
+      // Show/hide manual cancel button depending on contract type
+      const manualCancelBtn = document.getElementById('btn-manual-cancel');
+      if (STATE.contract === 'monthly') {
+        manualCancelBtn.classList.remove('hidden');
+      } else {
+        manualCancelBtn.classList.add('hidden');
+      }
+
+      document.getElementById('stage-1').classList.add('hidden');
+      document.getElementById('stage-3').classList.add('hidden');
+      document.getElementById('stage-2').classList.remove('hidden');
+      setStepperStage(2);
+
+      // Clear ledger & init chart
+      document.getElementById('ledger-body').innerHTML = '';
+      initAttendanceChart();
+
+      // Automatically simulate Month 1 so the user sees immediate feedback
+      advanceMonth(1);
+    }
+
+    function computeActualVisits(month) {
+      // Decay curve over time + life event multiplier + slight noise
+      // Calibrated so expected 9.5 yields ~5.5 in month 1-2 and drops to ~3.5-4.3 later (matching paper's 4.17-4.36)
+      const event = month === 1
+        ? LIFE_EVENTS[0]
+        : LIFE_EVENTS[1 + Math.floor(Math.random() * (LIFE_EVENTS.length - 1))];
+
+      const tenureDecay = Math.max(0.68, 1 - (month - 1) * 0.025);
+      const rawExpected = STATE.expectedVisitsPerMonth;
+      const noise = (Math.random() - 0.5) * 1.4;
+      let actual = Math.round(rawExpected * event.mult * tenureDecay + noise);
+      actual = Math.max(0, Math.min(22, actual));
+
+      return { actual, event };
+    }
+
+    function advanceMonth(steps) {
+      // Prevent advancing if a dilemma modal requires user decision
+      if (!document.getElementById('dilemma-box').classList.contains('hidden') ||
+          !document.getElementById('annual-renewal-box').classList.contains('hidden')) {
+        return;
+      }
+
+      for (let i = 0; i < steps; i++) {
+        if (STATE.currentMonth >= STATE.maxMonths) {
+          finishSimulation();
+          return;
+        }
+
+        STATE.currentMonth += 1;
+        const m = STATE.currentMonth;
+        const { actual, event } = computeActualVisits(m);
+
+        let monthCost = 0;
+
+        if (STATE.contract === 'monthly') {
+          if (STATE.isActive) {
+            monthCost = 75;
+          } else {
+            monthCost = 0;
+          }
+        } else if (STATE.contract === 'annual') {
+          if (m === 1) {
+            monthCost = 750; // Upfront 12-month payment
+          } else if (m <= 12) {
+            monthCost = 0;
+          } else if (STATE.isActive) {
+            // Renewed in month 13
+            monthCost = (m === 13) ? 750 : 0;
+          } else {
+            // After annual expired and user chose not to renew, pay-as-you-go $10/visit if they go
+            monthCost = actual * 10;
+          }
+        } else if (STATE.contract === 'pass') {
+          // Buy 10-visit passes ($100) as needed
+          let needed = actual;
+          while (STATE.passRemainingVisits < needed) {
+            monthCost += 100;
+            STATE.passRemainingVisits += 10;
+          }
+          STATE.passRemainingVisits -= needed;
+        }
+
+        // If user cancelled monthly membership, they stop paying monthly fee; if they ever visit, $10 drop-in
+        const effectiveVisits = (STATE.contract === 'monthly' && !STATE.isActive) ? Math.min(actual, 2) : actual;
+        if (STATE.contract === 'monthly' && !STATE.isActive) {
+          monthCost = effectiveVisits * 10;
+        }
+
+        STATE.totalSpent += monthCost;
+        STATE.totalVisits += effectiveVisits;
+
+        if (effectiveVisits >= 4) {
+          STATE.lastActiveVisitMonth = m;
+          STATE.lowAttendanceStreak = 0;
+        } else {
+          STATE.lowAttendanceStreak += 1;
+        }
+
+        const cumUnitCost = STATE.totalVisits > 0 ? (STATE.totalSpent / STATE.totalVisits) : STATE.totalSpent;
+
+        STATE.history.push({
+          month: m,
+          eventTitle: event.title,
+          visits: effectiveVisits,
+          cost: monthCost,
+          cumUnitCost: cumUnitCost
+        });
+
+        updateStage2UI(m, event, effectiveVisits, monthCost, cumUnitCost);
+
+        // Check for interactive behavioral dilemmas!
+        // 1. Annual Contract Expiration at Month 12
+        if (STATE.contract === 'annual' && m === 12) {
+          showAnnualRenewalDilemma();
+          break;
+        }
+
+        // 2. Monthly Contract Procrastination Dilemma when attendance is low (<= 3 visits) and still active
+        if (STATE.contract === 'monthly' && STATE.isActive && effectiveVisits <= 3 && m >= 2 && m < STATE.maxMonths) {
+          showMonthlyDilemma(m, effectiveVisits, event);
+          break;
+        }
+
+        if (m >= STATE.maxMonths) {
+          finishSimulation();
+          return;
+        }
+      }
+    }
+
+    function updateStage2UI(month, event, visits, monthCost, cumUnitCost) {
+      document.getElementById('kpi-month').textContent = `第 ${month} 個月`;
+      document.getElementById('kpi-spent').textContent = `$${STATE.totalSpent.toLocaleString()}`;
+      document.getElementById('kpi-visits').textContent = STATE.totalVisits;
+      document.getElementById('kpi-expected-total').textContent = Math.round(STATE.expectedVisitsPerMonth * month);
+
+      const avgVisits = (STATE.totalVisits / month).toFixed(1);
+      document.getElementById('kpi-avg-visits').textContent = `實際月均：${avgVisits} 次`;
+
+      const costEl = document.getElementById('kpi-cost-per-visit');
+      costEl.textContent = `$${cumUnitCost.toFixed(2)}`;
+      if (cumUnitCost > 10) {
+        costEl.className = 'mt-1 text-2xl sm:text-3xl font-black text-rose-600 tabular-nums';
+        const overpay = Math.round(STATE.totalSpent - STATE.totalVisits * 10);
+        document.getElementById('kpi-benchmark-diff').textContent = `比計次券貴了 $${overpay}（高於 $10 基準）`;
+        document.getElementById('kpi-benchmark-diff').className = 'mt-2 text-xs font-bold text-rose-600';
+      } else {
+        costEl.className = 'mt-1 text-2xl sm:text-3xl font-black text-emerald-600 tabular-nums';
+        const saved = Math.round(STATE.totalVisits * 10 - STATE.totalSpent);
+        document.getElementById('kpi-benchmark-diff').textContent = `比計次券省下 $${Math.max(0, saved)}（低於 $10 基準）`;
+        document.getElementById('kpi-benchmark-diff').className = 'mt-2 text-xs font-bold text-emerald-600';
+      }
+
+      // Status Badge
+      const statusBadge = document.getElementById('kpi-status-badge');
+      if (STATE.contract === 'monthly' && !STATE.isActive) {
+        statusBadge.textContent = `已於第 ${STATE.cancelMonth} 個月解約`;
+        statusBadge.className = 'mt-2 inline-block px-2 py-0.5 rounded text-xs font-bold bg-stone-200 text-stone-700';
+      } else if (STATE.contract === 'annual' && !STATE.isActive) {
+        statusBadge.textContent = '年約已到期自動終止';
+        statusBadge.className = 'mt-2 inline-block px-2 py-0.5 rounded text-xs font-bold bg-stone-200 text-stone-700';
+      } else {
+        statusBadge.textContent = '合約扣款有效中';
+        statusBadge.className = 'mt-2 inline-block px-2 py-0.5 rounded text-xs font-bold bg-teal-100 text-teal-800';
+      }
+
+      // Event Card
+      document.getElementById('event-month-tag').textContent = `MONTH ${String(month).padStart(2, '0')} 實況`;
+      document.getElementById('event-friction-tag').textContent = `取消麻煩成本 k：${event.friction}`;
+      document.getElementById('event-icon').textContent = event.icon;
+      document.getElementById('event-title').textContent = `${event.title}（本月運動 ${visits} 次）`;
+      document.getElementById('event-desc').textContent = event.desc;
+
+      // Append Ledger Row
+      const tbody = document.getElementById('ledger-body');
+      const tr = document.createElement('tr');
+      tr.className = 'hover:bg-stone-50';
+      tr.innerHTML = `
+        <td class="py-2.5 px-3 font-bold text-stone-900">第 ${month} 月</td>
+        <td class="py-2.5 px-3 text-stone-600">${event.icon} ${event.title}</td>
+        <td class="py-2.5 px-3 text-right font-bold ${visits <= 3 ? 'text-rose-600' : 'text-teal-700'}">${visits} 次</td>
+        <td class="py-2.5 px-3 text-right text-stone-700">$${monthCost}</td>
+        <td class="py-2.5 px-3 text-right font-bold ${cumUnitCost > 10 ? 'text-rose-600' : 'text-emerald-600'}">$${cumUnitCost.toFixed(2)}</td>
+      `;
+      tbody.prepend(tr);
+
+      // Update Chart
+      updateAttendanceChart();
+    }
+
+    // ==========================================
+    // DILEMMA HANDLERS (NAIVETÉ & PROCRASTINATION)
+    // ==========================================
+    function showMonthlyDilemma(month, visits, event) {
+      const box = document.getElementById('dilemma-box');
+      const unitThisMonth = visits > 0 ? `$${(75 / visits).toFixed(1)}` : '$75（0次！）';
+      document.getElementById('dilemma-text').textContent =
+        `第 ${month} 個月你只去了 ${visits} 次（當月單次成本高達 ${unitThisMonth}）！但要終止月繳制，你必須親自跑一趟櫃檯或寄出書面信函（當下麻煩成本 k = ${event.friction}）。你要怎麼決定？`;
+
+      box.classList.remove('hidden');
+      toggleSimControls(false);
+    }
+
+    function resolveMonthlyDilemma(choice) {
+      document.getElementById('dilemma-box').classList.add('hidden');
+      toggleSimControls(true);
+
+      if (choice === 'procrastinate') {
+        STATE.procrastinationCount += 1;
+        document.getElementById('event-title').textContent = '你選擇了「下個月一定會多去！」';
+        document.getElementById('event-desc').textContent =
+          `你安慰自己下個月工作會比較閒，繼續保留 $75 自動續約（已累計拖延 ${STATE.procrastinationCount} 次）。`;
+      } else {
+        executeMonthlyCancellation();
+      }
+    }
+
+    function triggerManualCancel() {
+      if (STATE.contract !== 'monthly' || !STATE.isActive) return;
+      document.getElementById('dilemma-box').classList.add('hidden');
+      executeMonthlyCancellation();
+    }
+
+    function executeMonthlyCancellation() {
+      STATE.isActive = false;
+      STATE.hasCancelled = true;
+      STATE.cancelMonth = STATE.currentMonth;
+      document.getElementById('btn-manual-cancel').classList.add('hidden');
+
+      const statusBadge = document.getElementById('kpi-status-badge');
+      statusBadge.textContent = `已於第 ${STATE.cancelMonth} 個月解約`;
+      statusBadge.className = 'mt-2 inline-block px-2 py-0.5 rounded text-xs font-bold bg-stone-200 text-stone-700';
+
+      document.getElementById('event-icon').textContent = '✂️';
+      document.getElementById('event-title').textContent = `成功於第 ${STATE.currentMonth} 個月辦理退費！`;
+      document.getElementById('event-desc').textContent =
+        '你克服了拖延症，親自完成了書面解約手續，成功止血！接下來的月份將不再自動扣款 $75。';
+    }
+
+    function showAnnualRenewalDilemma() {
+      const box = document.getElementById('annual-renewal-box');
+      const avg12 = (STATE.totalVisits / 12).toFixed(1);
+      document.getElementById('annual-renewal-text').textContent =
+        `過去 12 個月你平均每月運動 ${avg12} 次（單次平均 $${(750 / Math.max(1, STATE.totalVisits)).toFixed(2)}）。年繳合約現已「自動到期失效」，無需任何解約手續。請問第 13 個月起你要主動續約嗎？`;
+      box.classList.remove('hidden');
+      toggleSimControls(false);
+    }
+
+    function resolveAnnualRenewal(renew) {
+      document.getElementById('annual-renewal-box').classList.add('hidden');
+      toggleSimControls(true);
+
+      if (!renew) {
+        STATE.isActive = false;
+        STATE.hasCancelled = true;
+        STATE.cancelMonth = 12;
+        const statusBadge = document.getElementById('kpi-status-badge');
+        statusBadge.textContent = '滿 12 個月自動到期終止';
+        statusBadge.className = 'mt-2 inline-block px-2 py-0.5 rounded text-xs font-bold bg-stone-200 text-stone-700';
+      }
+      advanceMonth(2); // Finish months 13 & 14
+    }
+
+    function toggleSimControls(enabled) {
+      const btns = ['btn-next-month', 'btn-fast-forward', 'btn-manual-cancel'];
+      btns.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.disabled = !enabled;
+          el.classList.toggle('opacity-40', !enabled);
+          el.classList.toggle('pointer-events-none', !enabled);
+        }
+      });
+    }
+
+    // ==========================================
+    // STAGE 3: FINAL DIAGNOSIS REPORT
+    // ==========================================
+    function finishSimulation() {
+      setStepperStage(3);
+      document.getElementById('stage-2').classList.add('hidden');
+      document.getElementById('stage-3').classList.remove('hidden');
+
+      const totalMonths = STATE.currentMonth;
+      const actualAvgVisits = STATE.totalVisits / totalMonths;
+      const unitCost = STATE.totalVisits > 0 ? (STATE.totalSpent / STATE.totalVisits) : STATE.totalSpent;
+      const benchmarkCost = STATE.totalVisits * 10;
+      const moneyDiff = Math.round(STATE.totalSpent - benchmarkCost);
+
+      // Calculate cancellation lag (months between last active >=4 visit month and termination/end)
+      let lagMonths = 0;
+      if (STATE.contract === 'monthly') {
+        const endPoint = STATE.cancelMonth || totalMonths;
+        lagMonths = Math.max(0, endPoint - STATE.lastActiveVisitMonth);
+      }
+
+      // Populate Scorecard
+      document.getElementById('diag-total-spent').textContent = `$${STATE.totalSpent.toLocaleString()}`;
+      const diffEl = document.getElementById('diag-money-diff');
+      if (moneyDiff > 0) {
+        diffEl.textContent = `比買 10 次計次券多花了 $${moneyDiff}`;
+        diffEl.className = 'text-xs font-bold text-rose-600 mt-1';
+      } else if (moneyDiff < 0) {
+        diffEl.textContent = `比買 10 次計次券省下了 $${Math.abs(moneyDiff)}`;
+        diffEl.className = 'text-xs font-bold text-emerald-600 mt-1';
+      } else {
+        diffEl.textContent = '與計次券花費完全打平（零浪費）';
+        diffEl.className = 'text-xs font-bold text-teal-700 mt-1';
+      }
+
+      const unitEl = document.getElementById('diag-unit-cost');
+      unitEl.textContent = `$${unitCost.toFixed(2)} / 次`;
+      unitEl.className = unitCost > 10
+        ? 'text-2xl font-black text-rose-600 mt-1 tabular-nums'
+        : 'text-2xl font-black text-emerald-600 mt-1 tabular-nums';
+
+      document.getElementById('diag-visits-comp').textContent = `${actualAvgVisits.toFixed(1)} 次 / 月`;
+      document.getElementById('diag-visits-sub').textContent = `你當初預期每月去 ${STATE.expectedVisitsPerMonth.toFixed(1)} 次`;
+
+      document.getElementById('diag-lag-months').textContent =
+        STATE.contract === 'monthly' ? `${lagMonths} 個月` : '0 個月 (無自動續約)';
+
+      // Determine Behavioral Persona
+      const titleEl = document.getElementById('diag-persona-title');
+      const subEl = document.getElementById('diag-persona-subtitle');
+
+      if (STATE.contract === 'pass') {
+        titleEl.textContent = '你的行為類型：理性精算師 (Rational Agent)';
+        subEl.textContent = '你抗拒了「無限次暢遊」的誘惑，選擇用多少付多少，完美避開了自動續約的行為陷阱。';
+      } else if (STATE.contract === 'monthly' && (STATE.procrastinationCount >= 2 || (!STATE.hasCancelled && unitCost > 12))) {
+        titleEl.textContent = '你的行為類型：局部天真樂觀者 (Partially Naive Agent)';
+        subEl.textContent = '你完美重現了論文中的核心發現：簽約時高估未來運動頻率，低出席時又一再拖延解約，把會費白白送給了健身房！';
+      } else if (STATE.contract === 'monthly' && STATE.hasCancelled) {
+        titleEl.textContent = '你的行為類型：覺醒的務實者 (Sophisticated Learner)';
+        subEl.textContent = `雖然初期高估了運動頻率，但你在第 ${STATE.cancelMonth} 個月果斷克服麻煩成本辦理退費，成功阻止了長期失血。`;
+      } else if (STATE.contract === 'annual' && !STATE.isActive) {
+        titleEl.textContent = '你的行為類型：善用預設規則的防禦者';
+        subEl.textContent = '幸好你當初選的是滿 12 個月「自動失效」的年繳制，避免了像月繳制會員一樣在第 13～14 個月繼續被動扣款！';
+      } else {
+        titleEl.textContent = '你的行為類型：高自律健身狂人 (Committed Athlete)';
+        subEl.textContent = '你真的做到了高頻率出席！你是那少數 20% 真正從包月／包年制中賺回本的自律少數派。';
+      }
+    }
+
+    function resetSimulator() {
+      document.getElementById('stage-3').classList.add('hidden');
+      document.getElementById('stage-2').classList.add('hidden');
+      document.getElementById('stage-1').classList.remove('hidden');
+      setStepperStage(1);
+    }
+
+    // ==========================================
+    // CHARTS (CHART.JS)
+    // ==========================================
+    function initAttendanceChart() {
+      const ctx = document.getElementById('attendanceChart').getContext('2d');
+      if (attendanceChartInstance) {
+        attendanceChartInstance.destroy();
+      }
+      attendanceChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: [],
+          datasets: [
+            {
+              label: '當初預期次數',
+              data: [],
+              type: 'line',
+              borderColor: '#A8A29E',
+              borderDash: [5, 5],
+              borderWidth: 2,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              label: '實際運動次數',
+              data: [],
+              backgroundColor: '#0F766E',
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              suggestedMax: 14,
+              grid: { color: '#F5F5F4' }
+            },
+            x: {
+              grid: { display: false }
+            }
+          }
+        }
+      });
+    }
+
+    function updateAttendanceChart() {
+      if (!attendanceChartInstance) return;
+      attendanceChartInstance.data.labels = STATE.history.map(h => `第${h.month}月`);
+      attendanceChartInstance.data.datasets[0].data = STATE.history.map(() => STATE.expectedVisitsPerMonth);
+      attendanceChartInstance.data.datasets[1].data = STATE.history.map(h => h.visits);
+      attendanceChartInstance.update();
+    }
+
+    function renderPaperBenchmarkChart() {
+      if (paperChartInstance) return;
+      const ctx = document.getElementById('paperBenchmarkChart').getContext('2d');
+      // Exact data from DellaVigna & Malmendier (2006) Table 3 (Months 1-6, No subsidy monthly contract)
+      paperChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['第 1 個月', '第 2 個月', '第 3 個月', '第 4 個月', '第 5 個月', '第 6 個月'],
+          datasets: [
+            {
+              label: '實際平均出席次數 (次/月)',
+              data: [3.45, 5.46, 4.89, 4.57, 4.42, 4.32],
+              backgroundColor: '#0F766E',
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              label: '平均單次運動成本 ($/次)',
+              data: [16.01, 14.76, 14.34, 17.89, 18.53, 18.95],
+              type: 'line',
+              borderColor: '#E11D48',
+              backgroundColor: '#E11D48',
+              borderWidth: 3,
+              tension: 0.25,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              type: 'linear',
+              position: 'left',
+              beginAtZero: true,
+              max: 10,
+              title: { display: true, text: '平均每月運動次數' }
+            },
+            y1: {
+              type: 'linear',
+              position: 'right',
+              beginAtZero: true,
+              max: 25,
+              grid: { drawOnChartArea: false },
+              title: { display: true, text: '單次運動成本 (美元)' }
+            }
+          }
+        }
+      });
+    }
+
+    // Initialize default state calculations on load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateStage1Calculations();
+    });
+  </script>
+</body>
+</html>
