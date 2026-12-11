@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第 7 章 7.4 總結與生活應用：從個人時間分配到臺灣半導體國際貿易（奕如報告）</title>
+
+    <!-- MathJax 3 數學公式渲染庫 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Desmos Graphing Calculator API -->
+    <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #0284c7;
+            --accent-color: #d97706;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+            --highlight-bg: #f0f9ff;
+            --callout-bg: #fffbe3;
+            --warning-bg: #fef2f2;
+            --warning-border: #ef4444;
+            --success-bg: #f0fdf4;
+            --success-border: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px 48px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-tag {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        /* 分頁導覽列 (Pagination Tabs) */
+        .page-nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            flex: 1 1 auto;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: var(--highlight-bg);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .book-card {
+            background-color: var(--highlight-bg);
+            border-left: 5px solid var(--secondary-color);
+            padding: 18px 24px;
+            margin: 20px 0 28px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .book-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+        }
+
+        .book-card p {
+            margin: 6px 0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.48rem;
+            margin-top: 32px;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.18rem;
+            margin-top: 26px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 22px 0;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .card-header {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+        }
+
+        .concept-box {
+            background-color: var(--callout-bg);
+            border: 1px solid #fef08a;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .concept-title {
+            font-weight: bold;
+            color: #9a3412;
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+        }
+
+        .case-study {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 22px 24px;
+            border-radius: 8px;
+            margin: 22px 0;
+        }
+
+        .case-tag {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .math-block {
+            background-color: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.12rem;
+            margin: 18px 0;
+            overflow-x: auto;
+        }
+
+        .discussion-box {
+            background-color: var(--success-bg);
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid var(--success-border);
+            padding: 22px 26px;
+            border-radius: 8px;
+            margin: 28px 0;
+        }
+
+        .discussion-title {
+            font-weight: bold;
+            color: #14532d;
+            font-size: 1.12rem;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--highlight-bg);
+            color: var(--primary-color);
+        }
+
+        ol, ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Desmos 容器樣式 */
+        .desmos-wrapper {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0 30px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            background: #fff;
+        }
+
+        .desmos-header {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .desmos-reset-btn {
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .desmos-reset-btn:hover {
+            background: #0369a1;
+        }
+
+        .desmos-canvas {
+            width: 100%;
+            height: 450px;
+        }
+
+        /* 底部上下頁按鈕列 */
+        .page-footer-nav {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1.5px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--secondary-color);
+        }
+
+        .nav-btn:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #475569;
+        }
+    </style>
+</head>
+<body class="tex2jax_process">
+
+<div class="container">
+    <div class="header-tag">個體經濟學第 7 章：比較利益與貿易導讀（第四部分・全章總結）</div>
+    <h1>7.4 總結與生活應用：從個人時間分配到臺灣半導體國際貿易</h1>
+
+    <div class="book-card">
+        <h3>章節架構與簡報資訊</h3>
+        <p><strong>核心主題：</strong>四大核心重點複習（PPF 與邊際轉換率、比較利益與專業化分工、市場價格與生產效率、國際貿易與自然／後天稟賦）</p>
+        <p><strong>生活與產業案例：</strong>大學生 4 小時讀個經與寫報告時間分配、小組報告查資料與簡報美編分工、手搖飲料街（珍奶 vs. 水果茶）出杯效率、臺灣半導體與能源糧食國際貿易</p>
+        <p><strong>簡報導讀人：</strong>奕如 ｜ <strong>課堂指導點評：</strong>池秉聰 教授（高度肯定整理脈絡清晰詳盡）</p>
+    </div>
+
+    <!-- 頂部分頁導覽列 -->
+    <div class="page-nav-bar" id="topNav">
+        <button class="tab-btn active" onclick="goToPage(1)">第 1 頁：PPF 定義與 4 小時時間分配</button>
+        <button class="tab-btn" onclick="goToPage(2)">第 2 頁：比較利益與分組報告分工</button>
+        <button class="tab-btn" onclick="goToPage(3)">第 3 頁：手搖飲料街的生產效率</button>
+        <button class="tab-btn" onclick="goToPage(4)">第 4 頁：臺灣半導體與國際貿易稟賦</button>
+        <button class="tab-btn" onclick="goToPage(5)">第 5 頁：全章核心架構串聯與結語</button>
+    </div>
+
+    <!-- ==================== 第 1 頁（PPF 與時間分配 + Desmos） ==================== -->
+    <div class="page-section active" id="page-1">
+        <h2>一、 重點一：生產可能局限（PPF）與邊際轉換率（$MRT$）</h2>
+        <p><strong>生產可能曲線（Production Possibilities Frontier, PPF）</strong>顯示的是在生產資源與技術固定的情況下，當我們決定生產特定數量的某一種商品時，另一種商品所能達到的最大可能產量。</p>
+
+        <div class="math-block">
+            $$\text{PPF 切線斜率絕對值} = MRT_{X,Y} = \left|\frac{\Delta Y}{\Delta X}\right| = \text{橫軸商品（}X\text{）的機會成本}$$
+        </div>
+
+        <div class="case-study">
+            <span class="case-tag">奕如的生活案例一：晚上 4 小時的讀書與報告時間分配</span>
+            <p>假設今天扣掉睡眠與日常瑣事後，你只剩下 <strong>$4$ 小時</strong>的固定時間（有限資源），必須分配在兩項任務上：</p>
+            <ul>
+                <li><strong>橫軸（$X$）：</strong> 念「個體經濟學」的時數（$H_E$，最多 $4$ 小時）。</li>
+                <li><strong>縱軸（$Y$）：</strong> 寫「專題報告」的完成頁數（$P_R$，假設每小時可寫 $3$ 頁，全寫報告最多可完成 $12$ 頁）。</li>
+            </ul>
+            <p><strong>核心邏輯與坐標軸解讀：</strong></p>
+            <ul>
+                <li>因為時間總量固定為 $4$ 小時，想<strong>多念 $1$ 小時的個經</strong>，就必須犧牲 <strong>$3$ 頁的報告進度</strong>——這犧牲的 $3$ 頁報告，就是「念個經的機會成本」，也就是圖形上斜率絕對值所代表的<strong>邊際轉換率（$MRT = 3$）</strong>！</li>
+                <li><strong>坐標軸互換提示：</strong> 橫軸與縱軸可以自由交換；無論你把哪一項活動放在<strong>橫軸</strong>，該曲線的斜率絕對值就代表<strong>「橫軸活動的機會成本」</strong>。</li>
+            </ul>
+        </div>
+
+        <div class="desmos-wrapper">
+            <div class="desmos-header">
+                <span><strong>Desmos 互動圖表（4 小時時間分配 PPF）：</strong>拖動滑桿調整個經讀書時數 $h$，觀察報告頁數的機會成本取捨</span>
+                <button class="desmos-reset-btn" onclick="resetTimeGraph()">重設預設時數</button>
+            </div>
+            <div id="desmos-time-calc" class="desmos-canvas"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 第 2 頁 ==================== -->
+    <div class="page-section" id="page-2">
+        <h2>一、 重點二：比較利益、專業化分工與貿易利得</h2>
+        <p>當每位生產者選擇<strong>專業化（Specialization）</strong>，集中精力生產自己具有<strong>比較利益</strong>（機會成本低於對手）的商品，再透過彼此交換時，雙方都能獲得顯著的<strong>貿易利得（Gains from Trade）</strong>。</p>
+
+        <div class="case-study">
+            <span class="case-tag">奕如的生活案例二：兩人小組報告的「絕對利益 vs. 比較利益」</span>
+            <p>假設一個兩人報告小組中有 <strong>A 同學</strong>與 <strong>B 同學</strong>，整份報告包含「蒐集整理資料」與「簡報排版美編」兩大任務：</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>組員</th>
+                        <th>絕對能力表現（與對方相比）</th>
+                        <th>自我內部機會成本比較</th>
+                        <th>最適專業化分工決策</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>A 同學</strong></td>
+                        <td>查資料更快、簡報排版也更快<br><span style="color: #0284c7; font-weight: bold;">$\implies$ 兩項皆具「絕對利益」</span></td>
+                        <td>相較於排版，A 在「查資料」上的效率優勢最為突出（查資料機會成本更低）。</td>
+                        <td><strong style="color: #0284c7;">專心負責「查資料」</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>B 同學</strong></td>
+                        <td>查資料較慢、簡報排版也較慢<br><span style="color: #64748b;">（兩項皆無絕對利益）</span></td>
+                        <td>跟自己比的時候，B 查資料非常吃力，相對之下「做簡報排版」的機會成本較低！</td>
+                        <td><strong style="color: #d97706;">專心負責「簡報美編排版」</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+            <p><strong>合作成果總結：</strong> 透過依比較利益分工合作，最後兩人合起來的報告品質與完成速度，都會比兩人各自從頭做到尾（單打獨鬥）高出許多！</p>
+        </div>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 團隊合作的核心啟示：不要跟別人的絕對速度比，要跟「自己的機會成本」比！</div>
+            <p>這個生活例子完美驗證了李嘉圖定理：即使 B 同學樣樣不如 A 同學，只要兩人在不同任務上的相對擅長程度不同，B 同學就一定在某項任務上擁有較低的機會成本（比較利益），分工合作對雙方都有利。</p>
+        </div>
+    </div>
+
+    <!-- ==================== 第 3 頁 ==================== -->
+    <div class="page-section" id="page-3">
+        <h2>一、 重點三：市場價格、收入極大化與生產效率</h2>
+        <p>把市場價格引入生產決策後，單一生產者為了在 PPF 的限制下追求<strong>總收益最大</strong>，會選擇讓<strong>等收益線（Isorevenue Line）與 PPF 相切而不相交</strong>的產量組合（$MRT = \frac{P_X}{P_Y}$）。當市場上所有生產者都面對相同的相對價格時，最終每一家的邊際轉換率都會調整到彼此相等：</p>
+
+        <div class="math-block">
+            $$MRT_{\text{店家 } 1} = MRT_{\text{店家 } 2} = \cdots = MRT_{\text{店家 } n} = \frac{P_{\text{珍奶}}}{P_{\text{水果茶}}} \quad \Longrightarrow \quad \text{整體經濟達到生產效率！}$$
+        </div>
+
+        <div class="case-study">
+            <span class="case-tag">奕如的生活案例三：手搖飲料一條街的「珍珠奶茶 vs. 水果茶」出杯決策</span>
+            <p>想像一條熱鬧的手搖飲料街上有好幾家飲料店，每家店都能製作<strong>珍珠奶茶</strong>與<strong>水果茶</strong>：</p>
+            <ul>
+                <li><strong>各店生產條件不同（PPF 不同）：</strong> 有些是設備自動化的大型連鎖店，有些是員工手搖速度較慢的精緻小店，因此每家店的 PPF 形狀與大小各不相同。</li>
+                <li><strong>整條街面對相同的市場相對價格：</strong> 同一條街上，一杯珍奶與一杯水果茶的市場售價比率（$\frac{P_{\text{珍奶}}}{P_{\text{水果茶}}}$）是一致的。</li>
+                <li><strong>老闆賺最多錢的動態調整法則：</strong>
+                    <ul>
+                        <li>只要老闆發現「多做一杯珍奶所少賺的水果茶金額（內部機會成本 $MRT$）」<strong>小於</strong>「賣出一杯珍奶賺到的售價（市場相對價格）」時，就會繼續增加珍奶比例、減少水果茶。</li>
+                        <li>直到「多做一杯珍奶少賺的水果茶價值」<strong>剛好等於</strong>「一杯珍奶的售價」時，才會停下來達到利潤／收益極大！</li>
+                    </ul>
+                </li>
+            </ul>
+            <p><strong>市場均衡結果：</strong> 無論是大店還是小店，每一家的邊際轉換率（$MRT$）最終都會自動調整到與市場相對價格相等——此時整條飲料街就達到了<strong>社會整體的最高生產效率</strong>！</p>
+        </div>
+    </div>
+
+    <!-- ==================== 第 4 頁 ==================== -->
+    <div class="page-section" id="page-4">
+        <h2>一、 重點四：將貿易擴展至國家層級——臺灣的國際貿易與稟賦分析</h2>
+        <p>國際貿易與國內貿易一樣都能帶來福利利得。在自由貿易下，一個國家「出口什麼、進口什麼」反映的是該國的比較利益，而塑造比較利益的兩大基礎則是<strong>自然稟賦（Natural Endowments）</strong>與<strong>後天稟賦（Acquired Endowments）</strong>。</p>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">1. 自然稟賦受限 $\implies$ 進口能源與糧食</div>
+                <ul>
+                    <li><strong>先天地理條件：</strong> 臺灣地狹人稠，天然礦產資源與可耕作農地面積相當有限，自然稟賦相對受限。</li>
+                    <li><strong>進口項目：</strong> 因此臺灣需要從國外大量進口<strong>原油天然氣（能源）</strong>以及<strong>小麥、黃豆、玉米（大宗農糧）</strong>。</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header">2. 後天稟賦雄厚 $\implies$ 出口半導體與高階電子</div>
+                <ul>
+                    <li><strong>長期投資累積：</strong> 臺灣在過去數十年持續於<strong>高等教育理工人才培養、頂尖工程師經驗累積</strong>以及<strong>晶圓廠精密製程設備</strong>投入龐大資本。</li>
+                    <li><strong>出口項目：</strong> 打造出極強的後天稟賦，使臺灣在<strong>半導體晶圓代工與高階電子零組件</strong>擁有全球領先的比較利益，成為最核心的出口支柱！</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 臺灣參與國際貿易的福利躍升</div>
+            <p>透過<strong>「出口高階半導體晶片，換取國外能源與農糧物資」</strong>的國際專業化分工，臺灣與貿易夥伴國的整體消費水準與經濟福利，都遠遠高於閉關自給自足（Autarky）的狀態！</p>
+        </div>
+    </div>
+
+    <!-- ==================== 第 5 頁 ==================== -->
+    <div class="page-section" id="page-5">
+        <h2>一、 全章核心脈絡總串聯（個人 $\rightarrow$ 企業 $\rightarrow$ 國家）</h2>
+        <p>奕如在結尾將第 7 章（7.1 至 7.4）的核心邏輯串聯成一條貫穿微觀個人到宏觀國家的統一經濟學主軸：</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>分析層級</th>
+                    <th>面對的有限資源（PPF）</th>
+                    <th>內部機會成本衡量（$MRT$）</th>
+                    <th>分工與交換機制</th>
+                    <th>最終達成的經濟效果</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>個人層級</strong></td>
+                    <td>每天扣除睡眠後的 <strong>$4$ 小時</strong></td>
+                    <td>念 $1$ 小時個經放棄的報告頁數</td>
+                    <td>依個人優勢與時間價值分配</td>
+                    <td>學業成績與報告進度最佳化</td>
+                </tr>
+                <tr>
+                    <td><strong>團隊／企業層級</strong></td>
+                    <td>組員時間、飲料店設備與人力</td>
+                    <td>A/B 組員技能轉換率；珍奶與水果茶出杯轉換率</td>
+                    <td>組員依比較利益分工；各店依市場相對價格調整產出</td>
+                    <td>團隊報告品質極大；整條街達成<strong>生產效率（$MRT_i = \frac{P_X}{P_Y}$）</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>國家層級（臺灣）</strong></td>
+                    <td>土地、人力、實體資本與科技研發</td>
+                    <td>生產晶圓與生產農糧能源的相對機會成本</td>
+                    <td>發揮後天人力與資本稟賦，出口半導體換取能源糧食</td>
+                    <td>突破國內自然資源限制，推升<strong>全體國民消費福利</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="discussion-box">
+            <div class="discussion-title">💬 池秉聰教授點評與全章總結寄語</div>
+            <p><strong>池教授點評：</strong> 奕如將第 7 章的四個核心重點整理得非常詳盡且脈絡清晰，成功把抽象的「生產可能曲線（PPF）」、「邊際轉換率（$MRT$）」、「等收益線相切」與「自然／後天稟賦」，轉化為貼近學生日常（4 小時讀書分配、分組報告、手搖飲料店）與臺灣產業現實（半導體出口換取能源糧食）的生動案例。</p>
+            <p><strong>全章一句話總結：</strong> 無論是一個人、一家店還是一個國家，只要在有限資源下看清自己的<strong>機會成本（$MRT$）</strong>，並依循<strong>比較利益</strong>與<strong>市場價格訊號</strong>進行專業化分工與交換，就能把整體的產出與福利推向最高境界！</p>
+        </div>
+    </div>
+
+    <!-- 底部分頁切換控制列 -->
+    <div class="page-footer-nav">
+        <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>&larr; 上一頁</button>
+        <span class="page-indicator" id="pageIndicator">第 1 頁 / 共 5 頁</span>
+        <button class="nav-btn" id="nextBtn" onclick="changePage(1)">下一頁 &rarr;</button>
+    </div>
+</div>
+
+<script>
+    let currentPage = 1;
+    const totalPages = 5;
+    let timeCalc = null;
+    let desmosInitialized = false;
+
+    function initDesmosGraphs() {
+        if (desmosInitialized || typeof Desmos === 'undefined') return;
+
+        const timeElt = document.getElementById('desmos-time-calc');
+        timeCalc = Desmos.GraphingCalculator(timeElt, {
+            expressions: true,
+            settingsMenu: false,
+            zoomButtons: true,
+            expressionsCollapsed: false
+        });
+        setTimeExpressions();
+
+        desmosInitialized = true;
+    }
+
+    function setTimeExpressions() {
+        if (!timeCalc) return;
+        timeCalc.setBlank();
+        timeCalc.setMathBounds({ left: -0.6, right: 5.2, bottom: -1.5, top: 14.5 });
+        timeCalc.setExpressions([
+            // 4 小時時間限制 PPF: 念個經 X 小時 (0~4), 寫報告 Y = 12 - 3X 頁 (每小時3頁, MRT=3)
+            { id: 'time_ppf', latex: 'y = 12 - 3x \\left\\{0 \\le x \\le 4\\right\\}', color: '#1e3a8a', lineWidth: 4 },
+            // 滑桿：念個經時數 h (預設 2 小時)
+            { id: 'h_slider', latex: 'h = 2', sliderBounds: { min: 0, max: 4, step: 0.5 } },
+            // 對應報告頁數 p_r = 12 - 3h
+            { id: 'pr_val', latex: 'p_r = 12 - 3h' },
+            // 目前時間分配點
+            { id: 'curr_pt', latex: '(h, p_r)', color: '#dc2626', label: '目前分配：(個經 h 小時, 報告 12-3h 頁)', showLabel: true },
+            // 端點標示
+            { id: 'pt_top', latex: '(0, 12)', color: '#0284c7', label: '全寫報告 (0hr, 12頁)', showLabel: true },
+            { id: 'pt_bot', latex: '(4, 0)', color: '#d97706', label: '全念個經 (4hr, 0頁)', showLabel: true }
+        ]);
+    }
+
+    function resetTimeGraph() {
+        setTimeExpressions();
+    }
+
+    function goToPage(pageNum) {
+        if (pageNum < 1 || pageNum > totalPages) return;
+        currentPage = pageNum;
+
+        document.querySelectorAll('.page-section').forEach((sec, idx) => {
+            sec.classList.toggle('active', idx + 1 === currentPage);
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', idx + 1 === currentPage);
+        });
+
+        document.getElementById('prevBtn').disabled = (currentPage === 1);
+        document.getElementById('nextBtn').disabled = (currentPage === totalPages);
+        document.getElementById('pageIndicator').textContent = `第 ${currentPage} 頁 / 共 ${totalPages} 頁`;
+
+        if (currentPage === 1) {
+            initDesmosGraphs();
+            setTimeout(() => {
+                if (timeCalc) timeCalc.resize();
+            }, 60);
+        }
+
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changePage(delta) {
+        goToPage(currentPage + delta);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        initDesmosGraphs();
+    });
+</script>
+
+</body>
+</html>
