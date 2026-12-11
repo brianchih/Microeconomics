@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個體經濟理論 - 課堂互動講義：勞動市場歧視田野實驗（Bertrand & Mullainathan, 2004）</title>
+    <!-- MathJax 數學公式渲染器 -->
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Desmos API 互動圖表 -->
+    <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+    
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #319795;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+            --tab-bg: #edf2f7;
+            --highlight-bg: #fffaf0;
+            --life-bg: #f0fff4;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.75;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 12px;
+            margin-top: 0;
+            font-size: 1.85em;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 10px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-top: 25px;
+        }
+
+        .paper-meta {
+            background-color: #ebf8ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .paper-meta ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        /* 分頁導覽列樣式 */
+        .tab-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .tab-btn {
+            background-color: var(--tab-bg);
+            color: var(--text-color);
+            border: 1px solid #cbd5e0;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(26, 54, 93, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .box {
+            background-color: #f7fafc;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 18px 0;
+        }
+
+        .life-example {
+            background-color: var(--life-bg);
+            border-left: 4px solid #38a169;
+            padding: 16px 20px;
+            margin: 18px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box {
+            background-color: var(--highlight-bg);
+            border-left: 4px solid var(--accent-color);
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .discussion-box {
+            background-color: #faf5ff;
+            border-left: 4px solid #805ad5;
+            padding: 16px 20px;
+            margin: 18px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .formula-box {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            margin: 18px 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            padding: 11px 14px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: white;
+        }
+        .badge-gap { background-color: #e53e3e; }
+        .badge-neutral { background-color: #3182ce; }
+        .badge-local { background-color: #805ad5; }
+
+        /* Desmos 容器樣式 */
+        .desmos-wrapper {
+            margin: 24px 0;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            padding: 16px;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .desmos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .desmos-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.05em;
+        }
+
+        .desmos-controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            background: #edf2f7;
+            border: 1px solid #cbd5e0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.88em;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .preset-btn.active-preset {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        #desmos-calculator-1, #desmos-calculator-2 {
+            width: 100%;
+            height: 430px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+
+        .page-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed #cbd5e0;
+        }
+
+        .nav-arrow {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.92em;
+            font-weight: 600;
+        }
+
+        .nav-arrow:disabled {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        ul, ol { padding-left: 22px; }
+        li { margin-bottom: 8px; }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #718096;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>個體經濟理論 文獻導讀：Are Emily and Greg More Employable Than Lakisha and Jamal?</h1>
+
+    <div class="paper-meta">
+        <strong>📄 論文與課堂簡報整合資訊：</strong>
+        <ul>
+            <li><strong>論文題目：</strong> <em>Are Emily and Greg More Employable Than Lakisha and Jamal? A Field Experiment on Labor Market Discrimination</em></li>
+            <li><strong>作者與出處：</strong> Marianne Bertrand &amp; Sendhil Mullainathan, <em>American Economic Review</em> (September 2004, pp. 991–1013)</li>
+            <li><strong>課堂報告架構（建廷導讀整理）：</strong> 結合三大研究主線（姓名種族暗示、履歷品質報酬、產業與雇主異質性）、台灣在地打工求職經驗對照，以及 <strong>Desmos 互動經濟模型</strong>。</li>
+        </ul>
+    </div>
+
+    <!-- 分頁導覽按鈕 -->
+    <div class="tab-nav">
+        <button class="tab-btn active" onclick="openTab(event, 'tab1')">第 1 頁：研究主線與田野實驗設計</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab2')">第 2 頁：三大實證主線與 Desmos 經驗換算</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab3')">第 3 頁：履歷報酬、地址與雇主異質性</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab4')">第 4 頁：歧視理論與 Desmos 訊號篩選模擬</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab5')">第 5 頁：生活經歷對照（台灣求職與打工現場）</button>
+    </div>
+
+    <!-- ==================== 分頁 1 ==================== -->
+    <div id="tab1" class="tab-content active">
+        <h2>一、 研究動機、三大主線與「紙本履歷」的實驗巧思</h2>
+        <p>在美國勞動市場中，非裔美國人的失業率是白人的兩倍，就業後的平均薪資也低了約 25%。然而，傳統經濟學研究若只直接比較普查薪資，會面臨嚴重的<strong>「不可觀察變數（Unobservables）」難題</strong>：研究者雖然能控制學歷與年資，卻看不到雇主在面試時觀察到的談吐、儀態或個人特質，因此難以區分薪資差距究竟來自「雇主偏見」，還是「未觀察到的生產力差異」。</p>
+
+        <div class="box">
+            <strong>🎯 本篇論文的三大研究主線（建廷報告核心架構）：</strong>
+            <ol>
+                <li><strong>主線一（姓名暗示與面試機會）：</strong> 當雇主看到履歷最上方的名字時，會不會產生下意識的種族印象，進而影響面試回電率（Callback Rate）？</li>
+                <li><strong>主線二（履歷品質的報酬差異）：</strong> 努力充實履歷（增加經歷、證照、榮譽），能不能替非裔與白人求職者帶來同等的面試回報？</li>
+                <li><strong>主線三（產業與雇主異質性）：</strong> 不同的職業、產業、企業規模，或標榜「平等機會雇主（Equal Opportunity Employer）」的公司，是否能縮小這種差距？</li>
+            </ol>
+            <p style="margin-bottom:0; color:#4a5568; font-size:0.94em;"><em>※ 研究範疇界定：本實驗的所有測量都停留在第一關「投遞履歷後是否收到面試通知（Callback）」，並未追蹤後續實際面試錄取率或最終起薪。</em></p>
+        </div>
+
+        <h3>為什麼不用「交響樂團盲選」或「真人演員稽核」，而選擇「虛構書面履歷」？</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>研究方法</th>
+                    <th>代表案例與優點</th>
+                    <th>研究限制與缺點</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>制度變動準實驗<br>(盲選 Audition)</strong></td>
+                    <td>Goldin &amp; Rouse (2000) 研究交響樂團拉起布幕進行盲選，證實能顯著提升女性樂手入選率，具有真實制度變動的高說服力。</td>
+                    <td>在一般企業招募現場極難重現「拉布幕盲選」的制度條件，外部適用性受限。</td>
+                </tr>
+                <tr>
+                    <td><strong>真人演員稽核研究<br>(Audit Studies)</strong></td>
+                    <td>訓練條件相近的白人與少數族裔演員去真實面試，能觀察到完整面試與錄取過程。</td>
+                    <td>
+                        <ul>
+                            <li><strong>非雙盲與需求效應：</strong> 演員知道實驗目的，主觀心理可能無意識影響面試表現。</li>
+                            <li><strong>配對困難與高成本：</strong> 無法讓兩位真人完全一模一樣，且訓練成本高導致樣本數有限。</li>
+                        </ul>
+                    </td>
+                </tr>
+                <tr>
+                    <td><strong>書面履歷通信測試<br>(本篇論文採用)</strong></td>
+                    <td>
+                        <ul>
+                            <li><strong>完美控制變數：</strong> 同一份履歷模板隨機貼上白人或非裔名字，100% 隔離真人差異。</li>
+                            <li><strong>絕緣需求效應：</strong> 紙本傳真流程客觀標準化，無主觀偏誤。</li>
+                            <li><strong>低邊際成本與大樣本：</strong> 寄出近 5,000 份履歷，可做多維度統計檢定。</li>
+                        </ul>
+                    </td>
+                    <td>僅能觀察第一階段「面試邀約率」，且僅涵蓋報紙徵才管道（未包含人脈內推）。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>嚴謹的實驗設計四步驟</h3>
+        <ul>
+            <li><strong>Step 1 跨城履歷庫移植：</strong> 從 CareerBuilder 與 America's Job Bank 蒐集已張貼超過 6 個月的真實求職履歷，清除個資後，將<strong>波士頓的履歷修改學校與公司名稱後投往芝加哥</strong>，芝加哥的履歷移植投往波士頓，確保真實性又避免撞名本人。</li>
+            <li><strong>Step 2 區分高低品質履歷（刻意避免「資歷過高」）：</strong> 依據工作年資、無待業空窗期、在學打工、志工、電腦與外語證照、榮譽獎項及是否擁有 Email（2001 年當時擁有 Email 代表較佳的數位能力與履歷品質）分為高低兩組。<strong>作者刻意不把所有優點全塞在同一份履歷上</strong>，避免求職者顯得「大材小用（Overqualified）」而遭雇主淘汰。</li>
+            <li><strong>Step 3 出生證明大數據挑名字：</strong> 依據 1974–1979 年麻州新生兒出生證明，挑出種族辨識度最高的名字（如白人 Emily, Greg；非裔 Lakisha, Jamal），並在芝加哥街頭進行路人盲測驗證辨識度。</li>
+            <li><strong>Step 4 每則職缺「2 高 + 2 低」精準配對：</strong> 針對波士頓與芝加哥週日報紙超過 <strong>1,300 則徵才廣告</strong>（銷售、行政、文書、客服），共寄出 <strong>4,870 份履歷</strong>（多數透過傳真），每則廣告通常搭配 4 份履歷（白人高/低品質各 1 份、非裔高/低品質各 1 份），並透過專屬虛擬語音信箱與 Email 追蹤回電。</li>
+        </ul>
+
+        <div class="page-controls">
+            <button class="nav-arrow" disabled>← 上一頁</button>
+            <button class="nav-arrow" onclick="switchTabByIndex(1)">下一頁：三大實證主線與 Desmos 經驗換算 →</button>
+        </div>
+    </div>
+
+    <!-- ==================== 分頁 2 ==================== -->
+    <div id="tab2" class="tab-content">
+        <h2>二、 主線一實證結果與「8 年工作經驗」的 Desmos 互動模擬</h2>
+        <p>實驗結果顯示，僅僅因為履歷最上方的名字不同，求職者獲得面試通知的機率就出現了顯著且巨大的落差：</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>比較維度</th>
+                    <th>白人名字回電率</th>
+                    <th>非裔名字回電率</th>
+                    <th>倍數比（白人 / 非裔）</th>
+                    <th>經濟意義解讀</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>全體樣本 ($N=4,870$)</strong></td>
+                    <td><strong>9.65%</strong> (約 10.06% 基準)</td>
+                    <td><strong>6.45%</strong> (約 6.70% 基準)</td>
+                    <td><strong>1.50 倍 (+50%)</strong></td>
+                    <td><span class="badge badge-gap">差距 3.20 個百分點 ($p=0.0000$)</span><br>白人平均投 10 份得 1 次面試；非裔需投 15 份。</td>
+                </tr>
+                <tr>
+                    <td><strong>芝加哥 vs. 波士頓</strong></td>
+                    <td>芝加哥 8.06% / 波士頓 11.63%</td>
+                    <td>芝加哥 5.40% / 波士頓 7.76%</td>
+                    <td>1.49 倍 / 1.50 倍</td>
+                    <td>兩座城市種族組成不同，但歧視比例驚人一致（皆約 50%）。</td>
+                </tr>
+                <tr>
+                    <td><strong>女性 vs. 男性</strong></td>
+                    <td>女性 9.89% / 男性 8.87%</td>
+                    <td>女性 6.63% / 男性 5.83%</td>
+                    <td>1.49 倍 / 1.52 倍</td>
+                    <td>男女求職者皆面臨約 50% 的種族回電落差。</td>
+                </tr>
+                <tr>
+                    <td><strong>徵才廣告層級統計</strong></td>
+                    <td>偏袒白人廣告：<strong>8.39%</strong></td>
+                    <td>偏袒非裔廣告：<strong>3.48%</strong></td>
+                    <td>2.41 倍</td>
+                    <td>88.13% 廣告同等對待（多數為皆未回電）；有差別對待時偏袒白人占絕對多數。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>📐 Desmos 互動圖解：為什麼「一個白人名字 ＝ 8 年工作經驗」？</h3>
+        <p>根據論文 Table 5 的 Probit 邊際效果估計，在樣本平均年資（約 8 年）附近，<strong>每增加 1 年工作經驗，平均僅能提升 $0.4\%$（$0.004$）的面試回電機率</strong>；而白人名字帶來的固定優勢高達 <strong>$3.2\%$（$0.032$）</strong>。請操作下方 Desmos 互動圖表，觀察非裔求職者需要多累積多少年資，才能追平白人求職者的起跑線：</p>
+
+        <div class="desmos-wrapper">
+            <div class="desmos-header">
+                <span class="desmos-title">📊 Desmos 互動模型 1：工作年資 ($x$) 與面試回電率 ($y\%$) 的種族落差</span>
+                <div class="desmos-controls">
+                    <button class="preset-btn active-preset" onclick="setDesmos1Preset('average')">情境 A：全體平均報酬 ($0.4\%$/年)</button>
+                    <button class="preset-btn" onclick="setDesmos1Preset('differential')">情境 B：真實分組報酬 (白人 $0.7\%$/年 vs 非裔 $0.1\%$/年)</button>
+                </div>
+            </div>
+            <div id="desmos-calculator-1"></div>
+            <p style="font-size: 0.9em; color: #4a5568; margin-top: 10px; margin-bottom: 0;">
+                <strong>操作提示：</strong> 藍線為白人名字回電率，紅線為非裔名字回電率。在「情境 A」中，拖動滑桿 $x_0$（非裔額外年資）至 <strong>$x_0 = 8$</strong>，兩條線的高度才會相等！切換至「情境 B」則可看到論文 Table 5 揭示的殘酷現實：白人每多一年經驗回電率上升 $0.7\%$，但非裔幾乎呈水平線（僅約 $0.1\%$ 且統計不顯著）。
+            </p>
+        </div>
+
+        <div class="page-controls">
+            <button class="nav-arrow" onclick="switchTabByIndex(0)">← 上一頁</button>
+            <button class="nav-arrow" onclick="switchTabByIndex(2)">下一頁：履歷報酬、地址與雇主異質性 →</button>
+        </div>
+    </div>
+
+    <!-- ==================== 分頁 3 ==================== -->
+    <div id="tab3" class="tab-content">
+        <h2>三、 主線二與主線三：履歷品質、居住地與雇主特徵檢驗</h2>
+
+        <h3>主線二：改善履歷品質，能縮小種族差距嗎？（Table 4 &amp; Table 5）</h3>
+        <p>直覺上，如果雇主擔心少數族裔能力不足，那麼當非裔求職者交出「高品質履歷」時，應該會獲得大幅加分才對。但實驗數據卻完全相反：</p>
+        <ul>
+            <li><strong>主觀品質分類（Panel A）：</strong> 白人高品質履歷回電率從 <strong>8.50%</strong> 躍升至 <strong>10.79%</strong>（增加 2.29 個百分點，增幅 <strong>+27%</strong>，$p=0.0557$）；反觀非裔高品質履歷僅從 <strong>6.19%</strong> 微幅上升至 <strong>6.70%</strong>（僅增加 0.51 個百分點，增幅 <strong>+8%</strong>，統計上完全不顯著 $p=0.6084$）。</li>
+            <li><strong>Probit 預測品質分類（Panel B）：</strong> 作者利用三分之一樣本估計 Probit 模型後，對其餘三分之二樣本依預測回電率高低切半。白人高低品質回電率差距達 <strong>6.42 個百分點</strong>（7.18% 升至 13.60%），非裔僅有 <strong>3.23 個百分點</strong>（5.37% 升至 8.60%）。</li>
+            <li><strong>單項履歷特徵邊際效果（Table 5）：</strong> 擁有 Email（+0.03 vs 0.00）、榮譽獎項（+0.06 vs +0.03）、特殊技能（+0.06 vs +0.04）對白人皆有顯著且強勁的加分；但對非裔而言，<strong>除了特殊技能外，其餘所有資歷加分在統計上全都不顯著</strong>！白人預測回電率的標準差（0.062）遠大於非裔（0.037），代表雇主會仔細審視白人履歷的細節，卻對非裔履歷的亮點視而不見。</li>
+        </ul>
+
+        <h3>主線三：居住社區、職缺門檻與企業特徵能解釋差距嗎？（Table 6 &amp; Table 7）</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>檢驗構面</th>
+                    <th>實證發現與統計數據</th>
+                    <th>對傳統假說的意涵</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>居住地郵遞區號<br>(Table 6)</strong></td>
+                    <td>住在大學學歷人口比例高 10 個百分點的社區，整體回電率提高約 0.54 個百分點；但加入與非裔名字的交互作用項後，係數趨近於 0 且不顯著。</td>
+                    <td>住在高級白人社區並不會替非裔求職者帶來額外的「去污名化」紅利。</td>
+                </tr>
+                <tr>
+                    <td><strong>職缺技能門檻<br>(Table 7 上半)</strong></td>
+                    <td>約 80% 廣告設有門檻（44% 要求經驗、44% 電腦技能、12% 溝通能力、11% 學歷），但所有門檻與非裔名字的交互作用項皆不顯著。</td>
+                    <td>即使明確要求「高度溝通能力」的職缺，歧視程度也沒有比較高（不支持顧客偏見假說）。</td>
+                </tr>
+                <tr>
+                    <td><strong>職業與產業別<br>(卡方檢定)</strong></td>
+                    <td>從基層文書到高階業務主管、從金融保險到製造業，種族回電差距高度一致（卡方檢定 $p=0.97$，無法拒絕各職業差距相同的虛無假設），且與人口普查薪資差距無關。</td>
+                    <td>偏見是全面性、系統性的，並非集中在特定低薪或高薪產業。</td>
+                </tr>
+                <tr>
+                    <td><strong>平等機會雇主與<br>聯邦承包商</strong></td>
+                    <td>29% 廣告自稱「Equal Opportunity Employer」、11% 為聯邦政府承包商，但兩者的非裔交互作用項皆為負值（$-0.013$ 與 $-0.035$），<strong>完全沒有比較公平</strong>。</td>
+                    <td>表面上的平權口號與法規約束，在履歷初審階段並未轉化為實際平等對待。</td>
+                </tr>
+                <tr>
+                    <td><strong>企業所在社區人口</strong></td>
+                    <td>唯一有微弱正向影響的是「企業所在地非裔人口比例」（交互作用項 $+0.117$，在芝加哥較顯著），每增加 10 個百分點約縮小 1.17 個百分點落差。</td>
+                    <td>在地多元族群社區的雇主，對非裔名字的排斥感略低。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-controls">
+            <button class="nav-arrow" onclick="switchTabByIndex(1)">← 上一頁</button>
+            <button class="nav-arrow" onclick="switchTabByIndex(3)">下一頁：歧視理論與 Desmos 訊號篩選模擬 →</button>
+        </div>
+    </div>
+
+    <!-- ==================== 分頁 4 ==================== -->
+    <div id="tab4" class="tab-content">
+        <h2>四、 經濟學理論大對決與「詞典式快速篩選」Desmos 模擬</h2>
+
+        <h3>1. 排除「社經階級替代（Social Class）」與「罕見名字」干擾（Table 8）</h3>
+        <p>有學者質疑：雇主是不是把 Lakisha 或 Leroy 當成「低收入家庭出身」的代名詞？作者利用麻州出生證明中<strong>「母親是否高中畢業」</strong>作為名字背後的社經指標，計算各組名字的等級相關係數（Spearman Rank Correlation）：</p>
+        <ul>
+            <li>四個性別種族分組的相關係數<strong>全部為負值</strong>（白人女 $-0.318$、非裔女 $-0.383$、白人男 $-0.025$、非裔男 $-0.595$）。例如母親高中畢業率高達 77.2% 的非裔名字 Aisha，回電率僅 2.2%；而母親高中畢業率僅 31.3% 的 Latonya，回電率卻有 9.1%。這證明雇主歧視的是<strong>種族本身</strong>，而非名字暗示的家庭階級。</li>
+        </ul>
+
+        <h3>2. 為什麼傳統兩大經濟學歧視模型都解釋不了實驗結果？</h3>
+        <div class="box">
+            <ul>
+                <li><strong>偏好歧視模型（Taste-Based Discrimination, Becker 1961）：</strong> 若來自顧客或同事的偏見，則客戶接觸頻繁的銷售/溝通職缺歧視應該更嚴重（與 Table 7 矛盾）；若來自雇主偏見，當非裔求職者履歷極優秀時，雇主放棄人才的機會成本變高，理應減少歧視（與「高品質履歷回報更低」矛盾）。</li>
+                <li><strong>統計歧視模型（Statistical Discrimination, Phelps / Arrow）：</strong> 若雇主只是因為資訊不完整而用種族推測能力，那麼當履歷附上「客觀可驗證的電腦證照、榮譽獎項、完整年資」時，雇主應該大幅修正評價（Bayesian Updating），讓非裔高品質履歷獲得比白人更大的回電增幅——但實驗結果恰恰相反！</li>
+            </ul>
+        </div>
+
+        <h3>📐 Desmos 互動圖解 2：貝氏統計歧視 vs. 詞典式快速篩選（Lexicographic Search）</h3>
+        <p>為什麼改善履歷品質對白人有效、對非裔卻幾乎無效？作者提出<strong>「詞典式快速篩選（Lexicographic Search）」</strong>：人資主管每天面對海量履歷，大腦採用省力捷徑——先看名字，一旦看到非裔名字就觸發內隱刻板印象並直接淘汰，<strong>根本沒有往下細看履歷內容</strong>！請切換下方 Desmos 模擬器比較兩種理論的預測差異：</p>
+
+        <div class="desmos-wrapper">
+            <div class="desmos-header">
+                <span class="desmos-title">📊 Desmos 互動模型 2：履歷品質 ($q$) 對面試回電率 ($y\%$) 的影響機制</span>
+                <div class="desmos-controls">
+                    <button class="preset-btn active-preset" onclick="setDesmos2Preset('empirical')">實證真實結果（詞典式快速篩選）</button>
+                    <button class="preset-btn" onclick="setDesmos2Preset('statistical')">傳統統計歧視理論預測（貝氏更新收斂）</button>
+                </div>
+            </div>
+            <div id="desmos-calculator-2"></div>
+            <p style="font-size: 0.9em; color: #4a5568; margin-top: 10px; margin-bottom: 0;">
+                <strong>圖形解讀：</strong> 橫軸 $q \in [0, 10]$ 代表履歷品質分數。切換至「傳統統計歧視預測」時，隨著履歷品質 $q$ 提高，強力的客觀訊號會逐漸消除資訊不對稱，紅線（非裔）應該加速追上藍線（白人）；但在「實證真實結果」中，由於雇主看到非裔名字就停止往下閱讀（注意力參數 $	heta_B \ll 	heta_W$），紅線斜率極為平緩，導致<strong>越優秀的履歷，種族落差反而越大</strong>！
+            </p>
+        </div>
+
+        <div class="page-controls">
+            <button class="nav-arrow" onclick="switchTabByIndex(2)">← 上一頁</button>
+            <button class="nav-arrow" onclick="switchTabByIndex(4)">下一頁：生活經歷對照（台灣求職與打工現場） →</button>
+        </div>
+    </div>
+
+    <!-- ==================== 分頁 5 ==================== -->
+    <div id="tab5" class="tab-content">
+        <h2>五、 生活經歷對照與課堂延伸思考（台灣求職與打工現場）</h2>
+        <p>在建廷的報告最後，同學們與老師針對「這篇 20 年前的美國研究，放到今天的台灣求職與打工環境會有什麼異同？」展開了非常精彩且貼近生活的討論：</p>
+
+        <div class="life-example">
+            <strong>🇹🇼 台灣在地求職現場對照（結合建廷的真實打工與求職觀察）：</strong>
+            <ol>
+                <li><strong>台灣也有隱形歧視，但「標籤維度」不同：</strong>
+                    <p>在台灣雖然沒有美式的黑白種族名字對立，但類似的「第一眼標籤偏見」依然存在——例如對<strong>新住民二代、原住民姓氏、中高齡求職者</strong>，或是履歷上要求附上<strong>大頭貼（外貌偏見）、年齡、婚姻與生育計畫（性別偏見）</strong>。雇主同樣可能透過「詞典式快速篩選」，在看到年齡或照片的瞬間就刷掉履歷，根本沒看後面的工作能力。</p>
+                </li>
+                <li><strong>為什麼這套「紙本履歷實驗」在台灣較難直接複製？（缺工與通路差異）：</strong>
+                    <p>以建廷從高一、高二開始在<strong>五花馬（鍋貼水餃）、美廉社、住家對面小火鍋店，到後來公關公司</strong>的豐富打工與工作經歷為例：台灣服務業與基層職缺目前處於<strong>高度缺工狀態</strong>，求職者透過 104、1111 或小雞上工投遞履歷，只要資料正常、能基本溝通，<strong>面試邀約率往往高達 80%～90%（幾乎投一間中一間）</strong>。當整體回電率趨近天花板時，實驗就很難測出顯著的篩選落差。</p>
+                </li>
+                <li><strong>台灣職場的「人脈推薦（Social Networks）」效應：</strong>
+                    <p>建廷在分享進入公關公司的經歷時也提到，因為大學時期參與活動團隊認識了業界前輩，後來是透過<strong>人脈引薦</strong>協助現場與媒體體驗工作。這正好呼應了論文 Section I.E 指出的研究限制：<strong>正式徵才廣告只是求職管道之一，在公關、行銷或高階職位中，人脈網絡往往比冷冰冰的書面履歷更具決定性。</strong></p>
+                </li>
+                <li><strong>從打工到專業職涯的「學歷與資歷訊號」：</strong>
+                    <p>討論中也提到，若未來想從公關活動執行轉向更高薪的專業職位，<strong>碩士學歷</strong>在初階篩選時能提供正向加分；但正如本篇論文所提醒的——如果遇到存在刻板印象的產業，單靠個人累積證照與學歷有時仍會撞上隱形天花板，還需要靠制度面（如匿名履歷審查）與跨領域轉型來突破。</p>
+                </li>
+            </ol>
+        </div>
+
+        <div class="discussion-box">
+            <strong>💬 課堂反思與政策意涵總結：</strong>
+            <ul>
+                <li><strong>職業訓練政策的盲點：</strong> 如果招募端存在「看到名字就先淘汰」的篩選高牆，政府單靠補助弱勢族群參加職業訓練，可能無法換來對等的面試機會，甚至會打擊受訓者投資自我的誘因。</li>
+                <li><strong>法規宣示的極限 vs. 制度設計：</strong> 法律雖然禁止就業歧視，但「內隱偏見（Implicit Bias）」發生在人資主管瀏覽履歷的前三秒鐘，連雇主自己都未必察覺。因此，推動<strong>「盲選履歷（遮蔽姓名、照片、年齡、性別）」</strong>與<strong>「結構化技能測驗」</strong>，才是現代人力資源管理消除無意識歧視最有效的解方。</li>
+            </ul>
+        </div>
+
+        <div class="page-controls">
+            <button class="nav-arrow" onclick="switchTabByIndex(3)">← 上一頁</button>
+            <button class="nav-arrow" disabled>已達最後一頁</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>個體經濟理論 課堂互動導讀講義（建廷報告整合版） | Bertrand &amp; Mullainathan (2004), <em>American Economic Review</em></p>
+    </div>
+</div>
+
+<script>
+    const tabIds = ['tab1', 'tab2', 'tab3', 'tab4', 'tab5'];
+    let calc1 = null;
+    let calc2 = null;
+    let calc1Initialized = false;
+    let calc2Initialized = false;
+
+    function openTab(evt, tabId) {
+        const contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) {
+            contents[i].classList.remove("active");
+        }
+
+        const buttons = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < buttons.length; i++) {
+            buttons[i].classList.remove("active");
+        }
+
+        document.getElementById(tabId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+
+        // 延遲初始化 Desmos 以確保容器寬度正確渲染
+        if (tabId === 'tab2') {
+            setTimeout(initDesmos1, 50);
+        } else if (tabId === 'tab4') {
+            setTimeout(initDesmos2, 50);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTabByIndex(index) {
+        if (index < 0 || index >= tabIds.length) return;
+        const buttons = document.getElementsByClassName("tab-btn");
+        buttons[index].click();
+    }
+
+    // ==================== Desmos 圖表 1：年資與回電率換算 ====================
+    function initDesmos1() {
+        if (calc1Initialized) {
+            calc1.resize();
+            return;
+        }
+        const elt1 = document.getElementById('desmos-calculator-1');
+        calc1 = Desmos.GraphingCalculator(elt1, {
+            keypad: false,
+            settingsMenu: false,
+            zoomButtons: true,
+            expressions: true
+        });
+        calc1Initialized = true;
+        setDesmos1Preset('average');
+    }
+
+    function setDesmos1Preset(mode) {
+        if (!calc1) return;
+        const btns = document.querySelectorAll('#tab2 .preset-btn');
+        btns.forEach(b => b.classList.remove('active-preset'));
+
+        calc1.setBlank();
+        calc1.setMathBounds({ left: -1, right: 16, bottom: 0, top: 18 });
+
+        if (mode === 'average') {
+            btns[0].classList.add('active-preset');
+            calc1.setExpressions([
+                { id: 'w_line', latex: 'y = 9.65 + 0.4x \\{x \ge 0\\}', color: '#2b6cb0', label: '白人名字回電率 (基準 9.65% + 0.4%/年)', showLabel: true },
+                { id: 'b_line', latex: 'y = 6.45 + 0.4x \\{x \ge 0\\}', color: '#e53e3e', label: '非裔名字回電率 (基準 6.45% + 0.4%/年)', showLabel: true },
+                { id: 'x0', latex: 'x_0 = 8', sliderBounds: { min: 0, max: 15, step: 0.5 } },
+                { id: 'pt_w', latex: '(0, 9.65)', color: '#2b6cb0', label: '白人起點 (0年, 9.65%)', showLabel: true },
+                { id: 'pt_b', latex: '(x_0, 6.45 + 0.4x_0)', color: '#e53e3e', label: '非裔累積額外年資後回電率', showLabel: true },
+                { id: 'ref_y', latex: 'y = 9.65 \\{0 \le x \le x_0\\}', color: '#718096', lineStyle: Desmos.Styles.DASHED }
+            ]);
+        } else {
+            btns[1].classList.add('active-preset');
+            calc1.setExpressions([
+                { id: 'w_line', latex: 'y = 9.65 + 0.7x \\{x \ge 0\\}', color: '#2b6cb0', label: '白人實際報酬 (+0.7%/年, 顯著)', showLabel: true },
+                { id: 'b_line', latex: 'y = 6.45 + 0.1x \\{x \ge 0\\}', color: '#e53e3e', label: '非裔實際報酬 (+0.1%/年, 不顯著)', showLabel: true },
+                { id: 'x0', latex: 'x_0 = 8', sliderBounds: { min: 0, max: 15, step: 0.5 } },
+                { id: 'pt_w', latex: '(x_0, 9.65 + 0.7x_0)', color: '#2b6cb0', label: '白人累積年資表現', showLabel: true },
+                { id: 'pt_b', latex: '(x_0, 6.45 + 0.1x_0)', color: '#e53e3e', label: '非裔累積年資表現（差距持續擴大）', showLabel: true }
+            ]);
+        }
+    }
+
+    // ==================== Desmos 圖表 2：履歷品質與篩選機制 ====================
+    function initDesmos2() {
+        if (calc2Initialized) {
+            calc2.resize();
+            return;
+        }
+        const elt2 = document.getElementById('desmos-calculator-2');
+        calc2 = Desmos.GraphingCalculator(elt2, {
+            keypad: false,
+            settingsMenu: false,
+            zoomButtons: true,
+            expressions: true
+        });
+        calc2Initialized = true;
+        setDesmos2Preset('empirical');
+    }
+
+    function setDesmos2Preset(mode) {
+        if (!calc2) return;
+        const btns = document.querySelectorAll('#tab4 .preset-btn');
+        btns.forEach(b => b.classList.remove('active-preset'));
+
+        calc2.setBlank();
+        calc2.setMathBounds({ left: -0.5, right: 11, bottom: 2, top: 16 });
+
+        if (mode === 'empirical') {
+            btns[0].classList.add('active-preset');
+            calc2.setExpressions([
+                { id: 'theta_w', latex: '\\theta_W = 0.65', sliderBounds: { min: 0, max: 1, step: 0.05 } },
+                { id: 'theta_b', latex: '\\theta_B = 0.10', sliderBounds: { min: 0, max: 1, step: 0.05 } },
+                { id: 'w_curve', latex: 'y = 7.2 + \\theta_W \\cdot x \\{0 \le x \le 10\\}', color: '#2b6cb0', label: '白人履歷 (雇主仔細閱讀細節)', showLabel: true },
+                { id: 'b_curve', latex: 'y = 5.4 + \\theta_B \\cdot x \\{0 \le x \le 10\\}', color: '#e53e3e', label: '非裔履歷 (看到名字即停止細看)', showLabel: true },
+                { id: 'q_low', latex: 'x = 2', color: '#a0aec0', lineStyle: Desmos.Styles.DASHED, label: '普通履歷 (q=2)', showLabel: true },
+                { id: 'q_high', latex: 'x = 8', color: '#38a169', lineStyle: Desmos.Styles.DASHED, label: '高品質履歷 (q=8)', showLabel: true }
+            ]);
+        } else {
+            btns[1].classList.add('active-preset');
+            calc2.setExpressions([
+                { id: 'w_stat', latex: 'y = 7.2 + 0.65x \\{0 \le x \le 10\\}', color: '#2b6cb0', label: '白人履歷 (傳統統計歧視預測)', showLabel: true },
+                { id: 'b_stat', latex: 'y = 4.5 + 0.90x \\{0 \le x \le 10\\}', color: '#e53e3e', label: '非裔履歷 (理論預測：強訊號應縮小差距)', showLabel: true },
+                { id: 'q_low', latex: 'x = 2', color: '#a0aec0', lineStyle: Desmos.Styles.DASHED },
+                { id: 'q_high', latex: 'x = 8', color: '#38a169', lineStyle: Desmos.Styles.DASHED }
+            ]);
+        }
+    }
+</script>
+
+</body>
+</html>
