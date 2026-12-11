@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第 7 章練習題解析（7.1–7.4）：合併 PPF、分工與自給自足、收入極大化求解與 AI 學習主權（裕芳報告）</title>
+
+    <!-- MathJax 3 數學公式渲染庫 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true,
+                processEnvironments: true
+            },
+            options: {
+                ignoreHtmlClass: 'tex2jax_ignore',
+                processHtmlClass: 'tex2jax_process'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Desmos Graphing Calculator API -->
+    <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #0284c7;
+            --accent-color: #d97706;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+            --border-color: #e2e8f0;
+            --highlight-bg: #f0f9ff;
+            --callout-bg: #fffbe3;
+            --warning-bg: #fef2f2;
+            --warning-border: #ef4444;
+            --success-bg: #f0fdf4;
+            --success-border: #16a34a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px 48px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.06);
+        }
+
+        .header-tag {
+            font-size: 0.85rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 14px;
+            line-height: 1.35;
+        }
+
+        /* 分頁導覽列 (Pagination Tabs) */
+        .page-nav-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            background: #f8fafc;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+
+        .tab-btn {
+            flex: 1 1 auto;
+            padding: 10px 14px;
+            border: 1px solid var(--border-color);
+            background: #ffffff;
+            color: #475569;
+            font-weight: 600;
+            font-size: 0.92rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            background: var(--highlight-bg);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+        }
+
+        .tab-btn.active {
+            background: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 10px rgba(30, 58, 138, 0.2);
+        }
+
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .book-card {
+            background-color: var(--highlight-bg);
+            border-left: 5px solid var(--secondary-color);
+            padding: 18px 24px;
+            margin: 20px 0 28px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .book-card h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+            font-size: 1.15rem;
+        }
+
+        .book-card p {
+            margin: 6px 0;
+            font-size: 0.95rem;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.48rem;
+            margin-top: 32px;
+            border-bottom: 1.5px solid var(--border-color);
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.18rem;
+            margin-top: 26px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 22px 0;
+        }
+
+        .card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .card-header {
+            font-weight: bold;
+            color: var(--primary-color);
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+        }
+
+        .concept-box {
+            background-color: var(--callout-bg);
+            border: 1px solid #fef08a;
+            border-left: 5px solid var(--accent-color);
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .concept-title {
+            font-weight: bold;
+            color: #9a3412;
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+        }
+
+        .warning-box {
+            background-color: var(--warning-bg);
+            border: 1px solid #fecaca;
+            border-left: 5px solid var(--warning-border);
+            padding: 20px 24px;
+            border-radius: 8px;
+            margin: 24px 0;
+        }
+
+        .warning-title {
+            font-weight: bold;
+            color: #991b1b;
+            font-size: 1.08rem;
+            margin-bottom: 8px;
+        }
+
+        .case-study {
+            background-color: #f8fafc;
+            border: 1px solid var(--border-color);
+            padding: 22px 24px;
+            border-radius: 8px;
+            margin: 22px 0;
+        }
+
+        .case-tag {
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+
+        .math-block {
+            background-color: #f1f5f9;
+            padding: 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.12rem;
+            margin: 18px 0;
+            overflow-x: auto;
+        }
+
+        .discussion-box {
+            background-color: var(--success-bg);
+            border: 1px solid #bbf7d0;
+            border-left: 5px solid var(--success-border);
+            padding: 22px 26px;
+            border-radius: 8px;
+            margin: 28px 0;
+        }
+
+        .discussion-title {
+            font-weight: bold;
+            color: #14532d;
+            font-size: 1.12rem;
+            margin-bottom: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--highlight-bg);
+            color: var(--primary-color);
+        }
+
+        ol, ul {
+            padding-left: 22px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        /* Desmos 容器樣式 */
+        .desmos-wrapper {
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0 30px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            background: #fff;
+        }
+
+        .desmos-header {
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .desmos-reset-btn {
+            background: var(--secondary-color);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .desmos-reset-btn:hover {
+            background: #0369a1;
+        }
+
+        .desmos-canvas {
+            width: 100%;
+            height: 460px;
+        }
+
+        /* 底部上下頁按鈕列 */
+        .page-footer-nav {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1.5px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            background: var(--secondary-color);
+        }
+
+        .nav-btn:disabled {
+            background: #cbd5e1;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        .page-indicator {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #475569;
+        }
+    </style>
+</head>
+<body class="tex2jax_process">
+
+<div class="container">
+    <div class="header-tag">個體經濟學第 7 章：課後習題演練與課堂深度對話（第五部分）</div>
+    <h1>第 7 章習題解析（7.1–7.4）：三塊農地合併 PPF、分工與自給自足、收入極大化與學習主權</h1>
+
+    <div class="book-card">
+        <h3>章節架構與簡報資訊</h3>
+        <p><strong>核心主題：</strong>習題 7.1（三塊不同性質農地合併之分段線性 PPF 與機會成本遞增）、習題 7.2（各自為營 vs. 比較利益分工之產量比較與消費比例 $x$）、習題 7.3（雙變數函數與無異曲線／等產量線相切之均衡條件）、習題 7.4（$P_R = P_W = 4$ 下的等收益線外推與轉折點最大收益 $\$160$）</p>
+        <p><strong>課堂指導核心：</strong>池秉聰 教授針對「解題必須先看懂題目設定與符號定義」以及「善用 AI 作為幕僚而非被 AI 架空學習主權」的深度指導</p>
+        <p><strong>簡報導讀人：</strong>裕芳 ｜ <strong>課堂指導點評：</strong>池秉聰 教授</p>
+    </div>
+
+    <!-- 頂部分頁導覽列 -->
+    <div class="page-nav-bar" id="topNav">
+        <button class="tab-btn active" onclick="goToPage(1)">第 1 頁：習題 7.1 三塊農地合併 PPF</button>
+        <button class="tab-btn" onclick="goToPage(2)">第 2 頁：習題 7.2 各自為營 vs. 合作分工</button>
+        <button class="tab-btn" onclick="goToPage(3)">第 3 頁：習題 7.3 均衡相切與雙變數解析</button>
+        <button class="tab-btn" onclick="goToPage(4)">第 4 頁：習題 7.4 收入極大化與 Desmos</button>
+        <button class="tab-btn" onclick="goToPage(5)">第 5 頁：教授指導：題目拆解與 AI 學習主權</button>
+    </div>
+
+    <!-- ==================== 第 1 頁（習題 7.1 三塊農地合併 PPF） ==================== -->
+    <div class="page-section active" id="page-1">
+        <h2>一、 習題 7.1：三塊不同性質農地合併後的生產可能曲線（PPF）</h2>
+        <p>本題探討當農民擁有<strong>三塊不同性質的農地</strong>（低機會成本地塊、中等機會成本地塊、高機會成本地塊）並將其產能合併時，整座農場的總生產可能曲線（Combined PPF）呈現什麼幾何形狀，以及背後的機會成本變化法則。</p>
+
+        <div class="warning-box">
+            <div class="warning-title">⚠️ 課堂重點釐清：坐標軸定義與「機會成本遞增（非遞減）」</div>
+            <ul>
+                <li><strong>坐標軸配置：</strong> <strong>橫軸（$X$）為稻米產量（$Q_R$）</strong>，<strong>縱軸（$Y$）為小麥產量（$Q_W$）</strong>。</li>
+                <li><strong>斜率絕對值代表誰的機會成本？</strong> 因為橫軸是<strong>稻米（$Q_R$）</strong>，所以 PPF 斜率的絕對值（$MRT_{R,W} = \left|\frac{\Delta Q_W}{\Delta Q_R}\right|$）代表<strong>「每多生產 $1$ 單位稻米，必須放棄的小麥產量（即稻米的機會成本）」</strong>！</li>
+                <li><strong>機會成本「遞增（Increasing）」而非遞減：</strong> 隨著稻米產量逐步增加（$0 \rightarrow 20 \rightarrow 30 \rightarrow \dots$），農民必須從「最適合種稻的土地」一路動用到「越來越不適合種稻的土地」，因此每增產 $1$ 單位稻米所犧牲的小麥越來越多（斜率從 $-0.5 \rightarrow -1 \rightarrow -2$ 越來越陡），使整條 PPF 呈現<strong>向外凸出（Bowed Outward / Concave to the Origin）</strong>的形狀！</li>
+            </ul>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>合併 PPF 區段（橫軸稻米 $Q_R$ 區間）</th>
+                    <th>優先動用之農地性質</th>
+                    <th>PPF 斜率 ($\frac{\Delta Q_W}{\Delta Q_R}$)</th>
+                    <th>稻米機會成本 ($MRT_{R,W}$)</th>
+                    <th>經濟直覺解讀</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>第一段：$0 \le Q_R \le 20$</strong></td>
+                    <td>最適合種稻的農地（地塊一）</td>
+                    <td><strong>$-0.5$</strong>（最平緩）</td>
+                    <td>$0.5$ 單位小麥</td>
+                    <td>優先把最適合種稻的土地拿來種稻，犧牲的小麥最少。</td>
+                </tr>
+                <tr>
+                    <td><strong>第二段：$20 &lt; Q_R \le 30$</strong></td>
+                    <td>中等適合度的農地（地塊二）</td>
+                    <td><strong>$-1.0$</strong>（中等傾斜）</td>
+                    <td>$1.0$ 單位小麥</td>
+                    <td>第一塊地用完後，動用第二塊地繼續增產稻米，放棄小麥變多。</td>
+                </tr>
+                <tr>
+                    <td><strong>第三段：$Q_R &gt; 30$</strong></td>
+                    <td>最適合種麥的農地（地塊三）</td>
+                    <td><strong>$-2.0$</strong>（最陡峭）</td>
+                    <td>$2.0$ 單位小麥</td>
+                    <td>連適合種小麥的土地都改種稻米，每多 $1$ 單位稻米需放棄 $2$ 單位小麥。</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ==================== 第 2 頁（習題 7.2 各自為營 vs. 合作分工） ==================== -->
+    <div class="page-section" id="page-2">
+        <h2>一、 習題 7.2：各自為營（Autarky）vs. 比較利益專業化合作分工</h2>
+        <p>在報告過程中，池秉聰教授特別提醒：「在解釋解答數據前，必須先把<strong>題目的設定與符號定義</strong>講清楚！」以下為習題 7.2 完整的題目設定與符號還原：</p>
+
+        <div class="case-study">
+            <span class="case-tag">題目完整設定與符號定義還原（針對課堂提問補充）</span>
+            <ul>
+                <li><strong>題目核心問題：</strong> 比較兩塊農地（或兩位農民）在<strong>「各自為營（自己種自己所需的作物）」</strong>與<strong>「依比較利益合作分工後再合併分配」</strong>兩種制度下，哪一種能產出更高的總產量？</li>
+                <li><strong>符號 $x$ 的完整定義（課堂重點追問）：</strong>
+                    <ul>
+                        <li>許多同學在看 AI 解答時只知道「$x$ 是比例」，卻說不出分子與分母是什麼。</li>
+                        <li>在本題設定中，<strong>$x$ 代表消費者（或農民）偏好的「稻米與小麥消費比率（Consumption Ratio）」</strong>，即：
+                        $$x = \frac{Q_R}{Q_W} = \frac{\text{稻米消費量（分子）}}{\text{小麥消費量（分母）}}$$</li>
+                        <li>當兩塊地各自為營時，每一塊地都必須同時滿足這個固定的消費比例 $x = \frac{Q_R}{Q_W}$ 才能自給自足；而當兩塊地合作分工時，則是先各自依照<strong>比較利益（低機會成本）</strong>專業化生產，最後把總產出合併，再按消費比例 $x$ 分配！</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">模式 A：各自為營（無分工、無交換）</div>
+                <ul>
+                    <li>每塊農地（或每位生產者）都必須在自己的 PPF 上獨立滿足消費比例 $x = \frac{Q_R}{Q_W}$。</li>
+                    <li>被迫在「不擅長的土地」上硬種不適合的作物，造成嚴重的機會成本浪費。</li>
+                    <li><strong>結果：</strong> 兩塊地加總後的稻米與小麥總產量明顯較低。</li>
+                </ul>
+            </div>
+            <div class="card">
+                <div class="card-header">模式 B：依比較利益專業化合作分工</div>
+                <ul>
+                    <li><strong>第一步（專業化生產）：</strong> 讓機會成本低的農地專心種稻米、機會成本高的農地專心種小麥。</li>
+                    <li><strong>第二步（合併與分配）：</strong> 將兩塊地的總產量合併後，依相同的消費比例 $x = \frac{Q_R}{Q_W}$ 進行分配。</li>
+                    <li><strong>結果：</strong> 無論 $x$ 為何，合作分工後的稻米與小麥總產量<strong>全面高於</strong>各自為營！</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 第 3 頁（習題 7.3 均衡相切與雙變數解析） ==================== -->
+    <div class="page-section" id="page-3">
+        <h2>一、 習題 7.3：相切條件與最佳產出組合求解（$Q_R = 10, Q_W = 10$）</h2>
+        <p>在習題 7.3 中，題目進一步引入「目標函數（如總收益線或無異曲線）」與「生產可能曲線（PPF）」的互動，並透過兩條曲線的幾何關係求解最適均衡點。</p>
+
+        <div class="case-study">
+            <span class="case-tag">圖形線條與符號意義拆解（回應課堂「紅線與紫線代表什麼？」）</span>
+            <ul>
+                <li><strong>紫色曲線（生產可能曲線 PPF）：</strong> 代表在既定資源限制下，稻米（$Q_R$）與小麥（$Q_W$）所有可行的最大產量邊界。</li>
+                <li><strong>紅色直線（等收益線 Isorevenue Line）：</strong> 代表能帶來相同總收入（$R = P_R Q_R + P_W Q_W$）的產量組合。等收益線越往<strong>右上方平行外推</strong>，代表農民賺取的總收益金額越高！</li>
+                <li><strong>相切點（Tangency Point, $(Q_R, Q_W) = (10, 10)$）的經濟意義：</strong>
+                    <ul>
+                        <li>農民為了在紫色 PPF 的限制下賺最多錢，會將紅色等收益線盡可能往右上方推移，直到兩者在<strong> $(10, 10)$ 處剛好相切</strong>。</li>
+                        <li>在相切點上，兩條線的<strong>斜率完全相等</strong>，即滿足內部最適均衡條件：
+                        $$MRT_{R,W} = \frac{P_R}{P_W}$$</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="concept-box">
+            <div class="concept-title">💡 讀圖與解題標準 SOP（避免只背數字不知道意義）</div>
+            <p>面對任何經濟學圖形題，向聽眾報告時必須依序交代四個要素：</p>
+            <ol>
+                <li><strong>題目在問什麼？</strong>（給定資源與價格條件，求最大收益下的稻米與小麥產量組合）。</li>
+                <li><strong>橫軸與縱軸是什麼？</strong>（橫軸稻米產量 $Q_R$，縱軸小麥產量 $Q_W$）。</li>
+                <li><strong>圖上每條線代表什麼？</strong>（紫線為產能限制 PPF；紅線為收入目標等收益線）。</li>
+                <li><strong>為何相切點 $(10, 10)$ 是最佳解？</strong>（因為在此點邊際轉換率 $MRT$ 恰好等於相對價格 $\frac{P_R}{P_W}$，若再往右上方移動就會超出產能限制）。</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- ==================== 第 4 頁（習題 7.4 收入極大化與 Desmos） ==================== -->
+    <div class="page-section" id="page-4">
+        <h2>一、 習題 7.4：分段線性 PPF 下的收入極大化求解（$P_R = P_W = 4$）</h2>
+        <p>在報告最後一部分（習題 7.4），池秉聰教授提醒：「直接把 AI 產出的解答圖貼出來，卻不說明題目給的價格條件與問法，聽眾會完全看不懂這張圖在解什麼！」以下完整還原習題 7.4 的題目條件與幾何求解過程：</p>
+
+        <div class="case-study">
+            <span class="case-tag">習題 7.4 完整題目設定與計算過程</span>
+            <ul>
+                <li><strong>題目給定條件：</strong>
+                    <ul>
+                        <li>已知農民的生產可能曲線（PPF）是由不同農地合併而成的<strong>折線（分段線性 PPF）</strong>，在轉折點（Kink Point）處的產量組合為 <strong>$(Q_R, Q_W) = (20, 20)$</strong>（即 $20$ 單位稻米與 $20$ 單位小麥）。</li>
+                        <li>市場上稻米與小麥的價格皆為每單位 <strong>$4$ 元</strong>（即 $P_R = 4$，$P_W = 4$）。</li>
+                    </ul>
+                </li>
+                <li><strong>等收益線斜率計算：</strong>
+                    $$\text{等收益線斜率} = -\frac{P_R}{P_W} = -\frac{4}{4} = \mathbf{-1}$$
+                </li>
+                <li><strong>平行外推與最適轉折點解：</strong>
+                    <ul>
+                        <li>將斜率為 $-1$ 的紅色等收益線（$4 Q_R + 4 Q_W = R$）不斷往右上方平行外推，直到它剛好碰觸到 PPF 最外側的<strong>轉折點 $(Q_R, Q_W) = (20, 20)$</strong>（因為轉折點左側斜率為 $-0.5$ 較平緩，右側斜率為 $-2$ 較陡峭，斜率 $-1$ 恰好介於 $-0.5$ 與 $-2$ 之間！）。</li>
+                    </ul>
+                </li>
+                <li><strong>最大總收益計算：</strong>
+                    $$R_{\max} = P_R \cdot Q_R^* + P_W \cdot Q_W^* = (4 \times 20) + (4 \times 20) = 80 + 80 = \mathbf{160}\text{ 元}$$
+                </li>
+            </ul>
+        </div>
+
+        <div class="desmos-wrapper">
+            <div class="desmos-header">
+                <span><strong>Desmos 互動圖表（習題 7.4 轉折點極大化）：</strong>拖動滑桿調整價格比 $p = \frac{P_R}{P_W}$，觀察轉折點 $(20, 20)$ 的最適性</span>
+                <button class="desmos-reset-btn" onclick="resetEx74Graph()">重設為題目條件 ($p=1$)</button>
+            </div>
+            <div id="desmos-ex74-calc" class="desmos-canvas"></div>
+        </div>
+    </div>
+
+    <!-- ==================== 第 5 頁（教授指導：題目拆解與 AI 學習主權） ==================== -->
+    <div class="page-section" id="page-5">
+        <h2>一、 池秉聰教授課堂深度回饋：如何與 AI 協作而不被 AI 架空？</h2>
+        <p>在裕芳報告完第 7 章習題後，池秉聰教授針對研究生與大學生使用生成式 AI（如 ChatGPT、Gemini）準備課堂簡報時常見的盲點，進行了一段非常真誠且發人深省的指導：</p>
+
+        <div class="warning-box">
+            <div class="warning-title">⚠️ 學習診斷：只拿 AI 產出的「解答」卻忽略「題目與符號本質」</div>
+            <ul>
+                <li><strong>現象觀察：</strong> 遇到習題時，直接把題目丟給 AI 生成計算過程與圖表貼進簡報，卻沒有先弄清楚「題目原本在問什麼」、「橫軸與縱軸是什麼」、「符號 $x$ 的分子與分母代表什麼」，以及「圖上紅線與紫線背後的經濟意義」。</li>
+                <li><strong>被 AI 架空的風險：</strong> 池教授直言：<em>「AI 現在只差不能上台幫你報告而已；如果 AI 能上台報告，它一定講得比你好。如果連你自己都不知道投影片上的符號代表什麼意思，那你的存在還有什麼價值？」</em></li>
+            </ul>
+        </div>
+
+        <div class="grid-2">
+            <div class="card">
+                <div class="card-header">1. 定位翻轉：你是「老闆」，AI 是你的「幕僚」</div>
+                <p>在職場與研究中，AI 就像一位運算速度極快的幕僚或員工。幕僚可以幫你畫圖、算數學、整理草稿，但<strong>決策者與對外簡報者是你自己</strong>。老闆絕不能在對幕僚產出的報表一無所知的情況下直接上台面對客戶與聽眾。</p>
+            </div>
+            <div class="card">
+                <div class="card-header">2. 腳踏實地的「無 AI 自我檢核法」</div>
+                <p>準備報告時，先假設「現場沒有 AI 可以幫你」，問自己三個問題：<br>
+                ① 我能用自己的白話文說出這題的題目條件嗎？<br>
+                ② 我能解釋每一個數學符號（如 $x, MRT, P_R/P_W$）的經濟直覺嗎？<br>
+                ③ 如果教授把參數改掉（例如價格或機會成本對調），我知道圖形會怎麼變嗎？</p>
+            </div>
+        </div>
+
+        <div class="discussion-box">
+            <div class="discussion-title">💬 課後行動清單：拿回屬於自己的「學習與生活主權」</div>
+            <ol>
+                <li><strong>建立「追問 AI 到底」的對話習慣：</strong> 不要在 AI 給出第一版答案時就停止對話。當看到任何不懂的符號（例如 $x$）或圖形線條時，立刻追問 AI：<em>「請用白話文解釋這個符號的分子分母是什麼？為什麼這條線在這個轉折點會達到最大收益？」</em>，直到自己完全內化為止。</li>
+                <li><strong>簡報排版「題目與條件優先」原則：</strong> 任何習題解析投影片，第一塊版面永遠先放<strong>「題目已知條件與求解目標」</strong>，第二塊放<strong>「圖形與符號定義」</strong>，最後才放<strong>「計算結果與經濟直覺」</strong>——這不僅能幫助聽眾理解，更能確保講者自己真正掌握全局！</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- 底部分頁切換控制列 -->
+    <div class="page-footer-nav">
+        <button class="nav-btn" id="prevBtn" onclick="changePage(-1)" disabled>&larr; 上一頁</button>
+        <span class="page-indicator" id="pageIndicator">第 1 頁 / 共 5 頁</span>
+        <button class="nav-btn" id="nextBtn" onclick="changePage(1)">下一頁 &rarr;</button>
+    </div>
+</div>
+
+<script>
+    let currentPage = 1;
+    const totalPages = 5;
+    let ex74Calc = null;
+    let desmosInitialized = false;
+
+    function initDesmosGraphs() {
+        if (desmosInitialized || typeof Desmos === 'undefined') return;
+
+        const ex74Elt = document.getElementById('desmos-ex74-calc');
+        ex74Calc = Desmos.GraphingCalculator(ex74Elt, {
+            expressions: true,
+            settingsMenu: false,
+            zoomButtons: true,
+            expressionsCollapsed: false
+        });
+        setEx74Expressions();
+
+        desmosInitialized = true;
+    }
+
+    function setEx74Expressions() {
+        if (!ex74Calc) return;
+        ex74Calc.setBlank();
+        ex74Calc.setMathBounds({ left: -2, right: 35, bottom: -2, top: 35 });
+        ex74Calc.setExpressions([
+            // 分段線性 PPF：第一段斜率 -0.5 (0 <= x <= 20, y從30降到20)；第二段斜率 -2 (20 <= x <= 30, y從20降到0)
+            { id: 'ppf_seg1', latex: 'y = 30 - 0.5x \\left\\{0 \\le x \\le 20\\right\\}', color: '#1e3a8a', lineWidth: 4 },
+            { id: 'ppf_seg2', latex: 'y = 60 - 2x \\left\\{20 \\le x \\le 30\\right\\}', color: '#1e3a8a', lineWidth: 4 },
+            // 轉折點 (20, 20)
+            { id: 'kink_pt', latex: '(20, 20)', color: '#dc2626', label: '轉折點 (20, 20)：P_R=P_W=4 時最大收益 $160', showLabel: true },
+            // 市場相對價格滑桿 p = P_R / P_W (預設 1，對應 P_R = 4, P_W = 4)
+            { id: 'p_slider', latex: 'p = 1', sliderBounds: { min: 0.2, max: 2.5, step: 0.1 } },
+            // 通過轉折點 (20, 20) 且斜率為 -p 的等收益線: y = 20 + 20p - p*x
+            { id: 'iso_line', latex: 'y = 20 + 20p - p x \\left\\{x \\ge 0\\right\\} \\left\\{y \\ge 0\\right\\}', color: '#ef4444', lineWidth: 3 },
+            // 較低收益水準對照虛線
+            { id: 'iso_low', latex: 'y = 12 + 12p - p x \\left\\{x \\ge 0\\right\\} \\left\\{y \\ge 0\\right\\}', color: '#94a3b8', lineStyle: Desmos.Styles.DASHED, lineWidth: 2 }
+        ]);
+    }
+
+    function resetEx74Graph() {
+        setEx74Expressions();
+    }
+
+    function goToPage(pageNum) {
+        if (pageNum < 1 || pageNum > totalPages) return;
+        currentPage = pageNum;
+
+        document.querySelectorAll('.page-section').forEach((sec, idx) => {
+            sec.classList.toggle('active', idx + 1 === currentPage);
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((btn, idx) => {
+            btn.classList.toggle('active', idx + 1 === currentPage);
+        });
+
+        document.getElementById('prevBtn').disabled = (currentPage === 1);
+        document.getElementById('nextBtn').disabled = (currentPage === totalPages);
+        document.getElementById('pageIndicator').textContent = `第 ${currentPage} 頁 / 共 ${totalPages} 頁`;
+
+        if (currentPage === 4) {
+            initDesmosGraphs();
+            setTimeout(() => {
+                if (ex74Calc) ex74Calc.resize();
+            }, 60);
+        }
+
+        if (window.MathJax && window.MathJax.typesetPromise) {
+            window.MathJax.typesetPromise();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function changePage(delta) {
+        goToPage(currentPage + delta);
+    }
+</script>
+
+</body>
+</html>
