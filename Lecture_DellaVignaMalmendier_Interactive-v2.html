@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>個體經濟理論 - 課堂互動講義：Paying Not to Go to the Gym（DellaVigna & Malmendier, 2006）</title>
+    <!-- MathJax 數學公式渲染器 -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <!-- Desmos API 互動圖表 -->
+    <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+    
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2b6cb0;
+            --accent-color: #319795;
+            --bg-color: #f7fafc;
+            --card-bg: #ffffff;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+            --tab-bg: #edf2f7;
+            --highlight-bg: #fffaf0;
+            --life-bg: #f0fff4;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.75;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        h1 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 12px;
+            margin-top: 0;
+            font-size: 1.85em;
+        }
+
+        h2 {
+            color: var(--secondary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            margin-top: 10px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            margin-top: 25px;
+        }
+
+        .paper-meta {
+            background-color: #ebf8ff;
+            border-left: 4px solid var(--secondary-color);
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .paper-meta ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        /* 分頁導覽列樣式 */
+        .tab-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 12px;
+        }
+
+        .tab-btn {
+            background-color: var(--tab-bg);
+            color: var(--text-color);
+            border: 1px solid #cbd5e0;
+            padding: 10px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            background-color: #e2e8f0;
+        }
+
+        .tab-btn.active {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            border-color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(26, 54, 93, 0.25);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .box {
+            background-color: #f7fafc;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            padding: 18px 22px;
+            margin: 18px 0;
+        }
+
+        .life-example {
+            background-color: var(--life-bg);
+            border-left: 4px solid #38a169;
+            padding: 16px 20px;
+            margin: 18px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box {
+            background-color: var(--highlight-bg);
+            border-left: 4px solid var(--accent-color);
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .discussion-box {
+            background-color: #faf5ff;
+            border-left: 4px solid #805ad5;
+            padding: 16px 20px;
+            margin: 18px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .formula-box {
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+            margin: 18px 0;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        th, td {
+            padding: 11px 14px;
+            border: 1px solid var(--border-color);
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.85em;
+            font-weight: bold;
+            color: white;
+        }
+        .badge-gap { background-color: #e53e3e; }
+        .badge-neutral { background-color: #3182ce; }
+        .badge-local { background-color: #805ad5; }
+
+        /* Desmos 容器樣式 */
+        .desmos-wrapper {
+            margin: 24px 0;
+            border: 1px solid #cbd5e0;
+            border-radius: 10px;
+            padding: 16px;
+            background: #ffffff;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+
+        .desmos-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .desmos-title {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.05em;
+        }
+
+        .desmos-controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .preset-btn {
+            background: #edf2f7;
+            border: 1px solid #cbd5e0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.88em;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-color);
+            transition: all 0.2s;
+        }
+
+        .preset-btn:hover {
+            background: #e2e8f0;
+        }
+
+        .preset-btn.active-preset {
+            background: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        #desmos-calculator-1, #desmos-calculator-2 {
+            width: 100%;
+            height: 430px;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+
+        .page-controls {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px dashed #cbd5e0;
+        }
+
+        .nav-arrow {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.92em;
+            font-weight: 600;
+        }
+
+        .nav-arrow:disabled {
+            background-color: #cbd5e0;
+            cursor: not-allowed;
+        }
+
+        ul, ol { padding-left: 22px; }
+        li { margin-bottom: 8px; }
+
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #718096;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>個體經濟理論 文獻導讀：Paying Not to Go to the Gym</h1>
+
+    <div class="paper-meta">
+        <strong>📄 論文與課堂簡報整合資訊：</strong>
+        <ul>
+            <li><strong>論文題目：</strong> <em>Paying Not to Go to the Gym</em>（花錢「不去」健身房：契約選擇、理性預期與自我控制）</li>
+            <li><strong>作者與出處：</strong> Stefano DellaVigna &amp; Ulrike Malmendier, <em>American Economic Review</em> (June 2006, Vol. 96, No. 3, pp. 694–719)</li>
+            <li><strong>課堂報告架構（念芸導讀整理）：</strong> 結合追蹤資料（Panel Data）實證發現、準雙曲線折現模型 $(\beta, \delta)$、<strong>Desmos 互動損益兩平與折現模擬</strong>，以及日常生活中的 <strong>Spotify 家庭方案與外送平台訂閱制（Uber One）</strong>對照。</li>
+        </ul>
+    </div>
+
+    <!-- 分頁導覽按鈕 -->
+    <div class="tab-nav">
+        <button class="tab-btn active" onclick="openTab(event, 'tab1')">第 1 頁：研究動機、追蹤資料與契約結構</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab2')">第 2 頁：固定費率 vs. 單次付費（Desmos 損益兩平）</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab3')">第 3 頁：高估頻率、取消延遲與存續率實證</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab4')">第 4 頁：準雙曲線折現與 Desmos 拖延模擬</button>
+        <button class="tab-btn" onclick="openTab(event, 'tab5')">第 5 頁：生活應用對照（Spotify 家庭方案與外送平台）</button>
+    </div>
+
+    <!-- ==================== 分頁 1 ==================== -->
+    <div id="tab1" class="tab-content active">
+        <h2>一、 研究動機、追蹤資料（Panel Data）與三種健身房契約</h2>
+        <p>走進健身房時，許多人都抱著「我每週一定要來運動三、四次」的熱血決心，但往往過了幾個月後就因為惰性而只去一兩次、甚至完全沒去；更常見的是，明明已經不去運動了，卻因為忘記或懶得取消訂閱，讓信用卡每月繼續自動扣款。這篇經典行為經濟學論文正是透過<strong>契約選擇（Contract Choice）</strong>，檢驗消費者是否真的具備<strong>理性預期（Rational Expectations）</strong>與<strong>自我控制（Self-Control）</strong>。</p>
+
+        <h3>1. 獨特的追蹤資料設計（1997–2001 新英格蘭三家健身房）</h3>
+        <p>作者取得美國新英格蘭地區三家健身房（分別為 3,495 人、2,866 人與 1,391 人，合計 <strong>7,752 名有效會員</strong>）的長期追蹤資料（Panel Data），同時掌握每位會員的<strong>「簽約與扣款紀錄」</strong>以及<strong>「刷卡進場次數與最後造訪日期」</strong>：</p>
+
+        <div class="box">
+            <strong>🧹 嚴謹的樣本篩選過程（為何要排除「家庭會員」？）：</strong>
+            <ul>
+                <li>原始資料庫共有 <strong>10,175 名</strong>會員，作者依序排除了 1,867 名非主要契約會員、49 筆錯誤資料、<strong>2,470 名家庭會員（Family Memberships）</strong>，以及 260 名不符合研究條件的會員。</li>
+                <li><strong>排除家庭會員的關鍵原因：</strong> 家庭方案是由多人共用一個會籍並共同分攤費用（類似現代的 <strong>Spotify 或 Apple Music 家庭共享方案</strong>），個人付費與實際使用次數難以一一對應，因此必須排除以確保「個人付費成本」與「個人運動次數」的一致性。</li>
+            </ul>
+        </div>
+
+        <h3>2. 健身房的三種契約設計與「自動續約」機制差異</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>契約類型</th>
+                    <th>收費結構（標準無補助費率）</th>
+                    <th>邊際使用成本</th>
+                    <th>續約與取消規則（關鍵行為設計）</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>月費制 (Monthly)</strong></td>
+                    <td>每月固定約 $70～$85 美元（觀察樣本平均實際月費 <strong>$75.26</strong>）。</td>
+                    <td><strong>$0</strong>（繳完月費後每次進場不需再付錢）。</td>
+                    <td><span class="badge badge-gap">自動續約</span><br>每月自動扣款，直到會員親自到場或寄信<strong>主動申請取消</strong>為止。</td>
+                </tr>
+                <tr>
+                    <td><strong>年費制 (Annual)</strong></td>
+                    <td>一次預繳 10 個月費用（約 $850），享 12 個月會籍（平均每月約 <strong>$70.8</strong>）。</td>
+                    <td><strong>$0</strong>（一年內無限次使用）。</td>
+                    <td><span class="badge badge-neutral">自動到期</span><br>滿 12 個月後契約自動失效，若要繼續必須<strong>主動重新簽約</strong>。</td>
+                </tr>
+                <tr>
+                    <td><strong>10 次入場券 (Pay-per-visit)</strong></td>
+                    <td>購買 10 次票 $100 美元（平均每次 <strong>$10</strong>；單次購買為 $12）。</td>
+                    <td><strong>$10 / 次</strong>（去一次才花一次的錢）。</td>
+                    <td>隨買隨用，無綁約限制，也不存在忘記退費的問題。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="formula-box">
+            <strong>理性消費者的固定費率選擇條件（Equation 1）：</strong>
+            $$\frac{L}{E_F[v]} \cdot a(T) \le p \quad \text{其中 } a(T) = \frac{1 - \delta}{1 - \delta^T} \cdot T$$
+        </div>
+        <p>其中 $L$ 為固定會費，$E_F[v]$ 為預期造訪次數，$p = \$10$ 為單次券價格，$a(T)$ 為考慮貨幣時間價值（日折現因子 $\delta$）的付款時間調整係數（因為固定會費必須期初預繳，而單次券是未來運動時才逐次支付）。在標準理性模型下，只有預期單次平均成本低於 $10 美元的人，才應該選擇固定費率。</p>
+
+        <div class="page-controls">
+            <button class="nav-arrow" disabled>← 上一頁</button>
+            <button class="nav-arrow" onclick="switchTabByIndex(1)">下一頁：固定費率 vs. 單次付費（Desmos 損益兩平） →</button>
+        </div>
+    </div>
+
+    <!-- ==================== 分頁 2 ==================== -->
+    <div id="tab2" class="tab-content">
+        <h2>二、 實證發現一：平均每次運動竟花 $17.27 美元（80% 會員選錯契約）</h2>
+        <p>按照標準經濟學的成本極小化原則，固定費率雖然把「邊際入場成本」降為零，讓消費者在運動當下不會因為心疼錢而卻步，但前提是每個月去健身房的次數必須跨過損益兩平門檻。然而，真實數據卻揭露了驚人的矛盾：</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>評估指標</th>
+                    <th>月費制會員（前 6 個月）</th>
+                    <th>年費制會員（第一年）</th>
+                    <th>10 次券基準</th>
+                    <th>實證意義解讀</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>平均月付費金額 ($L$)</strong></td>
+                    <td><strong>$75.26</strong></td>
+                    <td>約 $66.32（折算月費）</td>
+                    <td>按次計費 ($10/次)</td>
+                    <td>月費制損益兩平門檻為每月 <strong>7.53 次</strong>（約 8 次）。</td>
+                </tr>
+                <tr>
+                    <td><strong>實際每月造訪次數 ($v$)</strong></td>
+                    <td><strong>4.36 次</strong></td>
+                    <td>4.36 次</td>
+                    <td>—</td>
+                    <td>遠低於損益兩平所需的 7.53 次（$85 費率下則需 8.5 次）。</td>
+                </tr>
+                <tr>
+                    <td><strong>實際單次運動成本 ($L/v$)</strong></td>
+                    <td><strong>$17.27 / 次</strong></td>
+                    <td><strong>$15.22 / 次</strong></td>
+                    <td><strong>$10.00 / 次</strong></td>
+                    <td><span class="badge badge-gap">多付 72.7% 溢價</span><br>月費制每次運動比買 10 次券貴了 $7.27 美元！</td>
+                </tr>
+                <tr>
+                    <td><strong>選錯契約的會員比例</strong></td>
+                    <td><strong>80%</strong> 會員單次成本 &gt; $10</td>
+                    <td><strong>76%</strong> 會員單次成本 &gt; $10</td>
+                    <td>—</td>
+                    <td>並非少數極端懶人拉高平均，而是絕大多數會員若改買 10 次券都能省錢（月費會員平均多花超過 <strong>$600 美元</strong>）。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>📉 逐月觀察（第 1～6 個月）：「三分鐘熱度」與單次成本飆升</h3>
+        <p>如果把月費制會員入會後前六個月的行為拆開來看，會發現非常貼近人性的「三分鐘熱度」軌跡：</p>
+        <ul>
+            <li><strong>第 1～3 個月（剛入會的衝刺期）：</strong> 單次平均成本分別為 <strong>$16.01 → $14.76 → $14.34</strong>，前幾個月努力去運動時確實有讓單次成本逐步下降。</li>
+            <li><strong>第 4～6 個月（開始鬆懈的倦怠期）：</strong> 第 4 個月起運動次數明顯下滑，單次成本隨即反彈飆升至 <strong>$17.85 → $18.89 → $20+</strong>，遠高於單次券的 $10 美元！</li>
+        </ul>
+
+        <h3>📐 Desmos 互動圖解 1：固定費率 vs. 單次付費的損益兩平分析</h3>
+        <p>請操作下方 Desmos 互動模型，切換觀察「每月總支出線」與「單次平均成本曲線」，並拖動滑桿 $v_0$（實際每月運動次數）體驗 4.36 次與 8 次的巨大落差：</p>
+
+        <div class="desmos-wrapper">
+            <div class="desmos-header">
+                <span class="desmos-title">📊 Desmos 互動模型 1：健身房契約總支出與平均單次成本曲線</span>
+                <div class="desmos-controls">
+                    <button class="preset-btn active-preset" onclick="setDesmos1Preset('total')">視角 A：每月總支出直線 ($L$ vs. $10v$)</button>
+                    <button class="preset-btn" onclick="setDesmos1Preset('average')">視角 B：平均單次成本雙曲線 ($75.26/v$ vs. $10$)</button>
+                </div>
+            </div>
+            <div id="desmos-calculator-1"></div>
+            <p style="font-size: 0.9em; color: #4a5568; margin-top: 10px; margin-bottom: 0;">
+                <strong>操作提示：</strong> 預設滑桿 $v_0 = 4.36$ 為論文觀測到的真實平均次數。在「視角 B」中，你可以清楚看到橘色曲線 $y = 75.26 / v$ 在 $v_0 = 4.36$ 時高達 <strong>$17.27</strong>，必須將滑桿向右拖動超過 <strong>$v_0 = 7.53$</strong>，月費制才會跌破 $10 美元的綠色基準線！
+            </p>
+        </div>
+
+        <div class="page-controls">
+            <button class="nav-arrow" onclick="switchTabByIndex(0)">← 上一頁</button>
+            <button class="nav-arrow" onclick="switchTabByIndex(2)">下一頁：高估頻率、取消延遲與存續率實證 →</button>
+        </div>
+    </div>
+
+    <!-- ==================== 分頁 3 ==================== -->
+    <div id="tab3" class="tab-content">
+        <h2>三、 實證發現二至八：過度樂觀預期、退費拖延與存續率反轉</h2>
+        <p>除了靜態的單次成本過高之外，作者進一步透過問卷訪談與動態追蹤資料，揭開了消費者在「入會前」與「退費時」的雙重行為偏誤：</p>
+
+        <h3>1. 自我篩選（Self-Selection）與過度樂觀預測（Findings 2 &amp; 3）</h3>
+        <ul>
+            <li><strong>高頻率者確實較偏好年費制（符合傳統理論）：</strong> 比較剛入會第 2～4 個月的造訪次數，年費制會員平均每月去 <strong>5.54～5.8 次</strong>，確實高於月費制會員的約 <strong>5.0 次</strong>，證明消費者在挑選「月費 vs. 年費」時具備基本的自我篩選能力。</li>
+            <li><strong>但所有人都嚴重高估未來的自己（違背理性預期）：</strong> 作者在購物中心隨機訪談健身房會員「預測自己下個月會去幾次」，受訪者平均回答 <strong>9.50 次</strong>；但實際刷卡紀錄卻只有 <strong>4.17 次</strong>（高估了 <strong>2.28 倍</strong>）！如果真能去 9.5 次，選固定費率非常划算；問題出在大家對未來的毅力太過樂觀。</li>
+        </ul>
+
+        <h3>2. 取消契約的嚴重拖延（Finding 4）</h3>
+        <div class="box">
+            <strong>⏳ 最後一次運動後，平均多繳 2.31 個月空轉會費：</strong>
+            <ul>
+                <li>在標準交易成本模型下（Equation 3 &amp; 4），即使親臨櫃檯取消契約需要付出一次性時間與交通成本 $K$（例如第 20 百分位取消成本 $K_{0.2} = \$10$），只要每天能省下 $S = \$2.33$（完全不去）或 $\$1.00$（偶爾去），理性消費者最多只會等待 <strong>$10 / 2.33 \approx 4.3$ 天</strong>到 <strong>$10 / 1 = 10$ 天</strong>就會去辦退費。</li>
+                <li><strong>真實數據卻高達 70 天：</strong> 月費制會員在「最後一次踏進健身房」之後，平均還拖了整整 <strong>2.31 個月（約 69～70 天）</strong> 才去辦理退費，白白多付了 <strong>$187 美元</strong>；更有高達 20% 的人拖延超過 4 個月以上！</li>
+            </ul>
+        </div>
+
+        <h3>3. 違反直覺的動態反轉：月費制存活率反而高於年費制！（Findings 5–8）</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>動態實證現象</th>
+                    <th>實證數據證據</th>
+                    <th>行為機制解析</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>發現 5：月費制 14 個月後<br>存續率反而更高</strong></td>
+                    <td>Probit 迴歸控制年齡與性別後，月費制會員在入會滿 14 個月後的留存機率比年費制高出 <strong>6.6 個百分點</strong>（46.77% vs. 40.17%，相對高出 <strong>17%</strong>，$t = 2.99$）。</td>
+                    <td>花更多錢買月費制原本是為了「隨時退出的彈性」，結果因為自動續約預設值，反而被鎖得更久！</td>
+                </tr>
+                <tr>
+                    <td><strong>發現 6：年費制留存者<br>「越留越愛去」</strong></td>
+                    <td>年費制第一年平均去 4.36 次，滿一年到期後願意主動續約的第二年留存者，平均次數躍升至 <strong>5.98 次（+27.1%）</strong>。</td>
+                    <td><strong>學習與選擇性退出：</strong> 年費制到期自動終止，發現自己懶得去的人自然不再續約，留下來的都是真愛運動者。</td>
+                </tr>
+                <tr>
+                    <td><strong>發現 7：月費制留存者<br>「越留越不去」</strong></td>
+                    <td>月費制第 1～6 個月平均去 4.36 次，第 7～12 個月跌至 <strong>3.63 次</strong>（第 13～24 個月亦僅 3.89～3.97 次），單次成本持續攀升。</td>
+                    <td><strong>惰性篩選陷阱：</strong> 懶得去運動的人，同時也懶得去櫃檯辦退費，全部沉澱在自動續約名單中。</td>
+                </tr>
+                <tr>
+                    <td><strong>發現 8：單次成本與<br>退費拖延呈正相關</strong></td>
+                    <td>排除最後一個月計算單次成本 $p_i$ 與拖延月數 $T_i$ 的對數相關係數達 <strong>$0.192$</strong>（排除最後四個月仍達 $0.182$）。</td>
+                    <td>「高估未來運動次數」與「高估未來退費行動力」源自同一個心理根源——<strong>對未來自我控制力的過度自信</strong>。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="page-controls">
+            <button class="nav-arrow" onclick="switchTabByIndex(1)">← 上一頁</button>
+            <button class="nav-arrow" onclick="switchTabByIndex(3)">下一頁：準雙曲線折現與 Desmos 拖延模擬 →</button>
+        </div>
+    </div>
+
+    <!-- ==================== 分頁 4 ==================== -->
+    <div id="tab4" class="tab-content">
+        <h2>四、 準雙曲線折現模型 $(\beta, \delta)$ 與 Desmos 拖延模擬</h2>
+        <p>為什麼傳統經濟學的「風險趨避（Risk Aversion）」、「買票交易成本」或「單純健忘」都無法同時解釋上述所有現象？作者指出，唯有引入行為經濟學的<strong>準雙曲線折現模型（Quasi-Hyperbolic Discounting）</strong>，並區分「成熟型」與「天真型」消費者，才能完美解開謎題。</p>
+
+        <div class="formula-box">
+            <strong>準雙曲線跨期效用函數：</strong>
+            $$U_t = u_t + \beta \sum_{\tau=1}^{\infty} \delta^\tau u_{t+\tau} \quad \text{（權重序列：} 1,\; \beta\delta,\; \beta\delta^2,\; \beta\delta^3, \dots \text{）}$$
+        </div>
+
+        <h3>1. 現時偏誤（$\beta &lt; 1$）如何瞬間翻轉運動決策？</h3>
+        <div class="highlight-box">
+            <strong>🧠 課堂數值範例解析（為什麼昨晚想運動，今晚卻躺平？）：</strong>
+            <p>假設今天去健身房能為明天帶來健康效益 $B = 100$，但當下必須付出流汗與疲累的努力成本 $C = 70$，日折現因子 $\delta = 0.95$，現時偏誤參數 $\beta = 0.6$：</p>
+            <ul>
+                <li><strong>昨天規劃「今天要去運動」時（事前理性評估）：</strong> 運動成本與健康效益都在未來，兩者同乘 $\beta$ 抵銷，淨效用為 $\delta B - C = 0.95 \times 100 - 70 = \mathbf{+25 &gt; 0}$ $\rightarrow$ <em>「我明天一定會去！」</em></li>
+                <li><strong>真正到了今天下班要出門時（當下現時偏誤發作）：</strong> 痛苦成本 $C = 70$ 發生在「現在」（權重為 1），健康效益 $B = 100$ 在「未來」（乘上 $\beta\delta$），淨效用變成 $\beta\delta B - C = 0.6 \times 0.95 \times 100 - 70 = 57 - 70 = \mathbf{-13 &lt; 0}$ $\rightarrow$ <em>「今天好累，明天再去吧！」</em></li>
+            </ul>
+        </div>
+
+        <h3>2. 「成熟型（Sophisticated）」vs.「天真型（Partially Naive）」的退費拖延對決</h3>
+        <p>同樣都有拖延症（$\beta = 0.8$），為什麼<strong>有自知之明的成熟型消費者（$\hat{\beta} = \beta = 0.8$）</strong>只會拖 5 天，而<strong>過度自信的天真型消費者（$\hat{\beta} \approx 1 &gt; \beta$）</strong>卻會拖超過 60 天？</p>
+        <ul>
+            <li><strong>成熟型消費者：</strong> 知道未來的自己一樣懶散，今天不退費，明天也不會退，因此寧願今天咬牙處理掉，平均只會等待 <strong>5 天</strong>（超過 120 天的機率為 0）。</li>
+            <li><strong>天真型消費者（部分天真）：</strong> 每次都樂觀誤以為「明天的我很有自制力（$\hat{\beta}$ 接近 1），明天去退費很輕鬆」，於是每天都把退費推給「明天的自己」，結果陷入無止盡的明日復明日，平均拖延超過 <strong>60 天</strong>（甚至有 20% 機率拖延超過 120 天）！</li>
+        </ul>
+
+        <h3>📐 Desmos 互動圖解 2：指數折現 vs. 準雙曲線折現（現時偏誤）</h3>
+        <p>請操作下方 Desmos 互動圖表，調整現時偏誤參數 $\beta$ 與預測參數 $\hat{\beta}$，親眼觀察未來第 1 期（明天）的效用權重是如何出現「斷崖式下跌」的：</p>
+
+        <div class="desmos-wrapper">
+            <div class="desmos-header">
+                <span class="desmos-title">📊 Desmos 互動模型 2：跨期折現權重函數 ($t = 0$ 當下 vs. $t \ge 1$ 未來)</span>
+                <div class="desmos-controls">
+                    <button class="preset-btn active-preset" onclick="setDesmos2Preset('naive')">情境 A：天真型現時偏誤 ($\beta=0.6, \hat{\beta}=0.95$)</button>
+                    <button class="preset-btn" onclick="setDesmos2Preset('rational')">情境 B：傳統指數折現模型 ($\beta = \hat{\beta} = 1$)</button>
+                </div>
+            </div>
+            <div id="desmos-calculator-2"></div>
+            <p style="font-size: 0.9em; color: #4a5568; margin-top: 10px; margin-bottom: 0;">
+                <strong>圖形解讀：</strong> 綠線代表傳統指數折現 $\delta^t$（平滑遞減），藍線代表天真型消費者主觀以為自己未來的折現權重 $\hat{\beta}\delta^t$，紅線則代表真實的準雙曲線折現權重 $\beta\delta^t$。藍線與紅線在 $t \ge 1$ 之間的垂直落差，正是消費者<strong>「高估未來自制力」</strong>而簽下錯誤合約、並一再拖延取消訂閱的心理根源！
+            </p>
+        </div>
+
+        <div class="page-controls">
+            <button class="nav-arrow" onclick="switchTabByIndex(2)">← 上一頁</button>
+            <button class="nav-arrow" onclick="switchTabByIndex(4)">下一頁：生活應用對照（Spotify 家庭方案與外送平台） →</button>
+        </div>
+    </div>
+
+    <!-- ==================== 分頁 5 ==================== -->
+    <div id="tab5" class="tab-content">
+        <h2>五、 生活應用對照與課堂討論（Spotify 訂閱制與外送平台會員）</h2>
+        <p>在念芸的報告與課堂問答中，同學們與老師將這篇 2006 年的健身房研究，延伸到現代數位生活中最常見的兩種訂閱定價模式，得出了非常精闢的經濟學洞察：</p>
+
+        <div class="life-example">
+            <strong>🎧 生活案例一：音樂串流訂閱制（Spotify / Apple Music 個人方案 vs. 家庭共享方案）</strong>
+            <ol>
+                <li><strong>邊際成本為零的定價差異：</strong> 音樂串流平台不像健身房有單次計費（聽一首歌付一次錢），而是全面採用「月費吃到飽」模式（學生方案約每月 75 元，一般個人方案費率更高）。</li>
+                <li><strong>「家庭方案（Family Plan）」的團購降本策略：</strong> 念芸分享自己原本訂閱個人方案，後來改與朋友合組<strong>「家庭方案」</strong>（一個主帳號最多可供 5～6 人共用），換算下來每人每年的花費比個人月費方案<strong>省下至少 400～500 元</strong>。</li>
+                <li><strong>呼應論文的「樣本篩選邏輯」：</strong> 這也完美解釋了為什麼 DellaVigna &amp; Malmendier 在處理健身房資料時，必須把 2,470 名「家庭會員」剔除——因為家庭方案把多人的使用需求綁在一起分攤固定成本，會改變個人的邊際成本與取消行為！</li>
+            </ol>
+        </div>
+
+        <div class="life-example">
+            <strong>🛵 生活案例二：外送平台會員制（Uber Eats / Uber One 訂閱 vs. 單次訂餐）</strong>
+            <ol>
+                <li><strong>訂餐頻率與「高估使用次數」陷阱：</strong> 就像健身房有「月費 vs. 10 次券」，外送平台也提供「月付訂閱免運」與「單次付運費」。如果每個月只叫一兩次外送，單次付費其實更便宜；但許多人訂閱時都高估了自己叫外送的頻率。</li>
+                <li><strong>意想不到的行為副作用——「為了湊免運低消而過度消費」：</strong>
+                    <p>課堂討論中大家點出了一個比健身房更微妙的現象：外送平台會員通常設有<strong>「最低消費金額門檻（低消）」</strong>才能享免運優惠。結果導致訂閱會員後，每次點餐為了湊滿低消，反而多點了原本不想吃的飲料或小菜（<strong>增加邊際消費支出</strong>）；反觀沒有訂閱會員時，偶爾還能收到平台發給非會員的 <strong>10%～20% 專屬折扣碼</strong>，且不會為了湊免運而硬買，總花費反而更少！</p>
+                </li>
+            </ol>
+        </div>
+
+        <div class="discussion-box">
+            <strong>💬 廠商契約設計與消費者自救總結：</strong>
+            <ul>
+                <li><strong>廠商如何設計「利潤極大化契約」？</strong> 面對天真的現時偏誤消費者（$\beta &lt; \hat{\beta}$），追求利潤極大化的企業會刻意組合三個要素：<strong>(1) 低邊際使用費（$0 元入場/免運）</strong> 誘使樂觀消費者入會；<strong>(2) 預設自動續約</strong> 鎖住惰性會員；<strong>(3) 適度的退費摩擦力（如必須臨櫃或繁瑣步驟）</strong> 讓拖延症患者一延再延。</li>
+                <li><strong>打破「顯示性偏好」的迷思：</strong> 消費者排隊簽下月費合約，並不代表他們真的從中獲得高福利（簽約反映的是「理想的自己」，實際使用紀錄才反映「真實的行為」）。在面對任何訂閱制服務時，<strong>先以單次付費測試三個月的真實使用頻率</strong>，並善用行事曆設定退訂提醒，才是避免「花錢買罪受」的最佳策略。</li>
+            </ul>
+        </div>
+
+        <div class="page-controls">
+            <button class="nav-arrow" onclick="switchTabByIndex(3)">← 上一頁</button>
+            <button class="nav-arrow" disabled>已達最後一頁</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>個體經濟理論 課堂互動導讀講義（念芸報告整合版） | DellaVigna &amp; Malmendier (2006), <em>American Economic Review</em></p>
+    </div>
+</div>
+
+<script>
+    const tabIds = ['tab1', 'tab2', 'tab3', 'tab4', 'tab5'];
+    let calc1 = null;
+    let calc2 = null;
+    let calc1Initialized = false;
+    let calc2Initialized = false;
+
+    function openTab(evt, tabId) {
+        const contents = document.getElementsByClassName("tab-content");
+        for (let i = 0; i < contents.length; i++) {
+            contents[i].classList.remove("active");
+        }
+
+        const buttons = document.getElementsByClassName("tab-btn");
+        for (let i = 0; i < buttons.length; i++) {
+            buttons[i].classList.remove("active");
+        }
+
+        document.getElementById(tabId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+
+        // 延遲初始化 Desmos 以確保容器寬度正確渲染
+        if (tabId === 'tab2') {
+            setTimeout(initDesmos1, 50);
+        } else if (tabId === 'tab4') {
+            setTimeout(initDesmos2, 50);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchTabByIndex(index) {
+        if (index < 0 || index >= tabIds.length) return;
+        const buttons = document.getElementsByClassName("tab-btn");
+        buttons[index].click();
+    }
+
+    // ==================== Desmos 圖表 1：健身房契約損益兩平 ====================
+    function initDesmos1() {
+        if (calc1Initialized) {
+            calc1.resize();
+            return;
+        }
+        const elt1 = document.getElementById('desmos-calculator-1');
+        calc1 = Desmos.GraphingCalculator(elt1, {
+            keypad: false,
+            settingsMenu: false,
+            zoomButtons: true,
+            expressions: true
+        });
+        calc1Initialized = true;
+        setDesmos1Preset('total');
+    }
+
+    function setDesmos1Preset(mode) {
+        if (!calc1) return;
+        const btns = document.querySelectorAll('#tab2 .preset-btn');
+        btns.forEach(b => b.classList.remove('active-preset'));
+
+        calc1.setBlank();
+
+        if (mode === 'total') {
+            btns[0].classList.add('active-preset');
+            calc1.setMathBounds({ left: -0.5, right: 13, bottom: -5, top: 130 });
+            calc1.setExpressions([
+                { id: 'm_line', latex: 'y = 75.26 \\{x \\ge 0\\}', color: '#38a169', label: '月費制總支出 ($75.26/月)', showLabel: true },
+                { id: 'a_line', latex: 'y = 70.8 \\{x \\ge 0\\}', color: '#718096', lineStyle: Desmos.Styles.DASHED, label: '年費制折算月支出 ($70.8/月)', showLabel: true },
+                { id: 'p_line', latex: 'y = 10x \\{x \\ge 0\\}', color: '#dd6b20', label: '10次券按次總支出 ($10 × 次數)', showLabel: true },
+                { id: 'v0', latex: 'v_0 = 4.36', sliderBounds: { min: 1, max: 12, step: 0.01 } },
+                { id: 'pt_real', latex: '(v_0, 10v_0)', color: '#dd6b20', label: '實際去 4.36 次按次花費 ($43.6)', showLabel: true },
+                { id: 'pt_paid', latex: '(v_0, 75.26)', color: '#e53e3e', label: '月費制實際支付 ($75.26，多花 $31.66/月)', showLabel: true },
+                { id: 'pt_be', latex: '(7.526, 75.26)', color: '#2b6cb0', label: '損益兩平點 (7.53 次)', showLabel: true }
+            ]);
+        } else {
+            btns[1].classList.add('active-preset');
+            calc1.setMathBounds({ left: -0.5, right: 13, bottom: 0, top: 45 });
+            calc1.setExpressions([
+                { id: 'avg_curve', latex: 'y = \\frac{75.26}{x} \\{x > 0\\}', color: '#dd6b20', label: '月費制平均單次成本 ($75.26 / v)', showLabel: true },
+                { id: 'pay_line', latex: 'y = 10 \\{x > 0\\}', color: '#38a169', label: '10次券單次固定價格 ($10)', showLabel: true },
+                { id: 'v0', latex: 'v_0 = 4.36', sliderBounds: { min: 1, max: 12, step: 0.01 } },
+                { id: 'pt_avg', latex: '(v_0, \\frac{75.26}{v_0})', color: '#e53e3e', label: '平均單次成本高達 $17.27！', showLabel: true },
+                { id: 'pt_be', latex: '(7.526, 10)', color: '#2b6cb0', label: '門檻 (7.53 次)', showLabel: true }
+            ]);
+        }
+    }
+
+    // ==================== Desmos 圖表 2：準雙曲線折現模擬 ====================
+    function initDesmos2() {
+        if (calc2Initialized) {
+            calc2.resize();
+            return;
+        }
+        const elt2 = document.getElementById('desmos-calculator-2');
+        calc2 = Desmos.GraphingCalculator(elt2, {
+            keypad: false,
+            settingsMenu: false,
+            zoomButtons: true,
+            expressions: true
+        });
+        calc2Initialized = true;
+        setDesmos2Preset('naive');
+    }
+
+    function setDesmos2Preset(mode) {
+        if (!calc2) return;
+        const btns = document.querySelectorAll('#tab4 .preset-btn');
+        btns.forEach(b => b.classList.remove('active-preset'));
+
+        calc2.setBlank();
+        calc2.setMathBounds({ left: -0.5, right: 10.5, bottom: 0, top: 1.15 });
+
+        if (mode === 'naive') {
+            btns[0].classList.add('active-preset');
+            calc2.setExpressions([
+                { id: 'd_val', latex: '\\delta = 0.95', sliderBounds: { min: 0.8, max: 0.99, step: 0.01 } },
+                { id: 'b_true', latex: '\\beta = 0.60', sliderBounds: { min: 0.3, max: 1, step: 0.05 } },
+                { id: 'b_hat', latex: '\\hat{\\beta} = 0.95', sliderBounds: { min: 0.3, max: 1, step: 0.05 } },
+                { id: 'exp_curve', latex: 'y = \\delta^x \\{0 \\le x \\le 10\\}', color: '#38a169', lineStyle: Desmos.Styles.DASHED, label: '標準指數折現 (δ^t)', showLabel: true },
+                { id: 'naive_curve', latex: 'y = \\hat{\\beta} \\cdot \\delta^x \\{1 \\le x \\le 10\\}', color: '#2b6cb0', label: '天真主觀預期權重 (高估未來自制力)', showLabel: true },
+                { id: 'true_curve', latex: 'y = \\beta \\cdot \\delta^x \\{1 \\le x \\le 10\\}', color: '#e53e3e', label: '真實準雙曲線權重 (當下現時偏誤)', showLabel: true },
+                { id: 'pt_now', latex: '(0, 1)', color: '#1a365d', label: '當下 t=0 (權重 = 1)', showLabel: true },
+                { id: 'pt_t1_true', latex: '(1, \\beta \\cdot \\delta)', color: '#e53e3e', label: '明天真實權重 (βδ = 0.57)', showLabel: true }
+            ]);
+        } else {
+            btns[1].classList.add('active-preset');
+            calc2.setExpressions([
+                { id: 'd_val', latex: '\\delta = 0.95', sliderBounds: { min: 0.8, max: 0.99, step: 0.01 } },
+                { id: 'exp_curve', latex: 'y = \\delta^x \\{0 \\le x \\le 10\\}', color: '#38a169', label: '傳統時間一致性指數折現 (β = 1)', showLabel: true },
+                { id: 'pt_now', latex: '(0, 1)', color: '#1a365d', label: '當下 t=0 (權重 = 1)', showLabel: true },
+                { id: 'pt_t1', latex: '(1, \\delta)', color: '#38a169', label: '明天權重 (δ = 0.95，無斷崖落差)', showLabel: true }
+            ]);
+        }
+    }
+</script>
+
+</body>
+</html>
