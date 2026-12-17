@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>激勵契約賽局：課堂即時開票儀表板</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- PapaParse for robust CSV parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F1F5F9; /* slate-100 */
+      color: #0F172A; /* slate-900 */
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.05);
+    }
+    .drop-active {
+      border-color: #0284C7 !important;
+      background-color: #F0F9FF !important;
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.2); }
+    }
+    .live-dot {
+      animation: pulseDot 1.6s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- 1. 頂部標題列 -->
+  <header class="bg-slate-900 text-white shadow-lg sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold tracking-wider uppercase text-sky-400">
+          <span>Baker, Gibbons & Murphy (1994)</span>
+          <span>•</span>
+          <span>課堂行為經濟學實驗</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-black tracking-tight mt-0.5">
+          激勵契約賽局：課堂即時開票儀表板
+        </h1>
+      </div>
+
+      <!-- 快速操作按鈕 -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button id="btn-toggle-qr" onclick="toggleQRPanel()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm font-bold text-white transition-all cursor-pointer flex items-center gap-1.5">
+          <span>📱</span>
+          <span id="qr-toggle-text">隱藏作答 QR Code</span>
+        </button>
+        <button onclick="loadDemoData()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-sm font-bold text-white shadow-sm transition-all cursor-pointer flex items-center gap-1.5">
+          <span>✨</span>
+          <span>載入示範數據（測試用）</span>
+        </button>
+        <button onclick="clearAllData()" class="px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 border border-rose-500/40 text-rose-200 hover:text-white text-sm font-bold transition-all cursor-pointer">
+          清除數據
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast 訊息提示框 (取代 alert) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl border border-slate-700 text-sm font-bold flex items-center gap-2 transition-all">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">訊息內容</span>
+  </div>
+
+  <!-- 主要內容容器 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- 2 & 3. 上半部：QR Code 作答區 + 資料來源設定區 -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- 2. 作答連結與 QR Code 區塊 (預設開啟) -->
+      <section id="qr-panel" class="lg:col-span-4 card p-5 flex flex-col sm:flex-row lg:flex-col items-center justify-between gap-4 bg-gradient-to-br from-white to-sky-50/60">
+        <div class="flex flex-col items-center text-center w-full">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-black mb-2">
+            全班學生手機掃碼作答
+          </span>
+          <div class="p-3 bg-white rounded-2xl border-2 border-slate-200 shadow-sm">
+            <img
+              id="qr-image"
+              src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://forms.gle/okTxtVVxztEv6xBJ8"
+              alt="Google 表單作答 QR Code"
+              class="w-40 h-40 sm:w-44 sm:h-44 object-contain"
+              onerror="this.onerror=null; this.src='https://placehold.co/200x200/e2e8f0/0f172a?text=QR+Code';"
+            />
+          </div>
+          <p class="text-xs text-slate-500 mt-3 font-medium">
+            表單連結：<a href="https://forms.gle/okTxtVVxztEv6xBJ8" target="_blank" class="text-sky-700 font-bold hover:underline break-all">https://forms.gle/okTxtVVxztEv6xBJ8</a>
+          </p>
+          <button onclick="copyFormLink()" class="mt-3 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition-all cursor-pointer flex items-center justify-center gap-2">
+            <span>📋</span>
+            <span>複製表單作答連結</span>
+          <!-- 兩回合遊戲規則說明（大學分組報告白話版） -->
+          <div class="mt-4 w-full text-left bg-white/95 border border-slate-200 rounded-xl p-3.5 space-y-2.5 text-xs shadow-sm">
+            <div class="font-black text-slate-900 flex items-center gap-1.5 text-sm">
+              <span>🎓</span> 課堂兩回合情境：大學分組報告
+            </div>
+            <div class="p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-950 leading-relaxed space-y-1">
+              <div class="font-black text-rose-800">回合 1：硬指標很誠實（水字數沒用）</div>
+              <div><strong>對應 Var(μ) = 0.5｜單純整理數據／抄寫任務</strong></div>
+              <div>「簡報頁數／Line 群組發言次數」幾乎等於真實貢獻，想作弊洗數據都沒門。老師退路超香（「直接看數字打分數就夠公平，省事多了！」），結果學生不敢信任老師會公平給主觀分，課堂只剩下冷冰冰的算頁數與發言次數。</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-950 leading-relaxed space-y-1">
+              <div class="font-black text-emerald-800">回合 2：硬指標大失靈（洗數據／水字數超容易）</div>
+              <div><strong>對應 Var(μ) = 4.0｜原創研究報告任務</strong></div>
+              <div>有人瘋狂在 Line 貼廢話、把 3 頁拆成 30 頁水字數（μ 超大，數據美但沒料）；有人默默找資料修圖（μ 超小，貢獻大但發言數為 0）。純看數字會逼全班比賽誰最會水字數！沒有好退路，反而逼著老師必須靠「主觀觀察」給苦工加分，學生也願意放下水字數、真正合作。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. 資料來源設定區 -->
+      <section id="data-source-panel" class="lg:col-span-8 card p-5 sm:p-6 flex flex-col justify-between gap-5">
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <h2 class="text-lg font-black text-slate-900 flex items-center gap-2">
+              <span>📡</span> 資料來源設定（Google 試算表 CSV）
+            </h2>
+            <div class="flex items-center gap-2 text-xs font-bold">
+              <span id="conn-dot" class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span>
+              <span id="conn-status" class="text-slate-600">準備連線...</span>
+              <span class="text-slate-300">|</span>
+              <span id="last-updated" class="text-slate-500 tabular-nums">最後更新：--:--:--</span>
+            </div>
+          </div>
+
+          <!-- 即時輪詢輸入框 (已預先填入 CSV 匯出網址) -->
+          <div class="space-y-2">
+            <label for="csv-url-input" class="block text-xs font-bold text-slate-600">
+              Google 試算表 CSV 匯出網址（已為您內建）：
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="csv-url-input"
+                type="url"
+                value="https://docs.google.com/spreadsheets/d/1So-NYwjCg6vNYd-tPAR_AAeENe9ZwH1vIiWfiggilr8/export?format=csv"
+                placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv"
+                class="flex-1 px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white transition-all"
+              />
+              <button
+                onclick="fetchCSVManually()"
+                class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm transition-all cursor-pointer shrink-0"
+              >
+                🔄 立即抓取
+              </button>
+              <button
+                id="btn-poll-toggle"
+                onclick="togglePolling()"
+                class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-all cursor-pointer shrink-0"
+              >
+                自動更新 (每 5 秒)
+              </button>
+            </div>
+
+            <!-- 內建 CORS / 權限友善提示 -->
+            <div id="cors-tip" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+              <strong>⚠️ 無法直接讀取試算表（可能是權限或瀏覽器 CORS 限制）：</strong><br>
+              1. 請在試算表右上角「共用」將一般存取權改為 <strong>「知道連結的任何人（檢視者）」</strong>。<br>
+              2. 或點選「檔案 → 共用 → 發布到網路」，格式選擇 <strong>「逗號分隔值 (.csv)」</strong> 後貼上新網址。<br>
+              3. 教室網路受限時，也可以直接將試算表下載為 `.csv` 後拖曳至下方區塊匯入。
+            </div>
+
+            <p class="text-[11px] text-slate-500">
+              提示：網頁載入時會自動嘗試抓取此網址一次；課堂開票期間可點擊「自動更新 (每 5 秒)」。
+            </p>
+          </div>
+        </div>
+
+        <!-- 手動上傳 / 拖曳 CSV 區 -->
+        <div
+          id="drop-zone"
+          class="border-2 border-dashed border-slate-300 rounded-2xl p-4 sm:p-5 bg-slate-50/70 text-center transition-all cursor-pointer hover:border-sky-400 hover:bg-sky-50/40"
+          onclick="document.getElementById('csv-file-input').click()"
+        >
+          <input id="csv-file-input" type="file" accept=".csv,text/csv" class="hidden" onchange="handleFileSelect(event)" />
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <span class="text-2xl">📂</span>
+            <div class="text-left">
+              <div class="text-sm font-bold text-slate-800">手動上傳或拖曳 `.csv` 檔案至此</div>
+              <div class="text-xs text-slate-500">若教室網路不穩或遇到 Google CORS 阻擋，可直接下載試算表 CSV 匯入。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- 4. 核心統計 KPI 摘要卡片 -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div class="card p-5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">總回收筆數</div>
+        <div id="kpi-total" class="mt-2 text-4xl font-black text-slate-900 tabular-nums">0</div>
+        <div id="kpi-total-sub" class="mt-1.5 text-xs font-medium text-slate-500">回合1：0 筆｜回合2：0 筆</div>
+      </div>
+
+      <div class="card p-5 border-l-4 border-l-rose-500">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">回合 1 賴帳率（退路太香）</div>
+        <div id="kpi-r1-renege" class="mt-2 text-4xl font-black text-rose-600 tabular-nums">--%</div>
+        <div id="kpi-r1-sub" class="mt-1.5 text-xs font-medium text-slate-500">硬指標很誠實（水字數沒用）</div>
+      </div>
+
+      <div class="card p-5 border-l-4 border-l-emerald-500">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">回合 2 賴帳率（沒退路）</div>
+        <div id="kpi-r2-renege" class="mt-2 text-4xl font-black text-emerald-600 tabular-nums">--%</div>
+        <div id="kpi-r2-sub" class="mt-1.5 text-xs font-medium text-slate-500">硬指標大失靈（水字數超容易）</div>
+      </div>
+
+      <div class="card p-5 border-l-4 border-l-emerald-500">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">回合 2 老闆賴帳率</div>
+        <div id="kpi-r2-renege" class="mt-2 text-4xl font-black text-emerald-600 tabular-nums">--%</div>
+        <div id="kpi-r2-sub" class="mt-1.5 text-xs font-medium text-slate-500">KPI 很爛（必須合作）</div>
+      </div>
+
+      <div class="card p-5 border-l-4 border-l-sky-600">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider">員工整體信任率</div>
+        <div id="kpi-worker-trust" class="mt-2 text-4xl font-black text-sky-700 tabular-nums">--%</div>
+        <div id="kpi-worker-sub" class="mt-1.5 text-xs font-medium text-slate-500">回合1：--%｜回合2：--%</div>
+      </div>
+    </section>
+
+    <!-- 互動式賽局解讀面板 -->
+    <section id="insight-panel" class="card p-5 sm:p-6 bg-slate-900 text-white border-slate-800">
+      <div class="flex items-start gap-4">
+        <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center text-xl shrink-0">
+          💡
+        </div>
+        <div>
+          <div class="text-xs font-bold text-sky-400 uppercase tracking-wider mb-1">
+            即時經濟學洞察（對照 Baker, Gibbons & Murphy, 1994）
+          </div>
+          <p id="insight-text" class="text-base sm:text-lg font-bold leading-relaxed text-white">
+            目前尚未載入數據。請點擊右上角「載入示範數據（測試用）」預覽效果，或請全班掃描 QR Code 填寫表單！
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 並排對比圖表 -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="card p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">評分者（老師／老闆）守信 vs. 賴帳比例</h3>
+            <p class="text-xs text-slate-500">對比「回合 1：水字數沒用（退路香）」與「回合 2：水字數超容易（沒退路）」</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">單位：%</span>
+        </div>
+        <div class="h-72 w-full">
+          <canvas id="bossChart"></canvas>
+        </div>
+      </div>
+
+      <div class="card p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-slate-900">學生／員工 信任 vs. 不信比例</h3>
+            <p class="text-xs text-slate-500">觀察學生是否看穿「退路太香」而不敢放心做苦工</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">單位：%</span>
+        </div>
+        <div class="h-72 w-full">
+          <canvas id="workerChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 即時作答名單明細表 -->
+    <section class="card overflow-hidden">
+      <div class="p-5 sm:px-6 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-black text-slate-900">即時作答名單明細</h3>
+          <p class="text-xs text-slate-500">顯示最新提交的同學紀錄（依時間倒序排列）</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="filter-round" onchange="renderTable()" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+            <option value="all">全部回合</option>
+            <option value="1">僅看回合 1（硬指標誠實／水字數沒用）</option>
+            <option value="2">僅看回合 2（硬指標失靈／水字數超容易）</option>
+          </select>
+          <button onclick="toggleTableCollapse()" id="btn-collapse-table" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold cursor-pointer">
+            收合
+          </button>
+        </div>
+      </div>
+
+      <div id="table-container" class="overflow-x-auto max-h-96 overflow-y-auto">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead class="bg-slate-50 text-slate-600 font-bold text-xs uppercase sticky top-0 border-b border-slate-200">
+            <tr>
+              <th class="py-3 px-4">時間戳記</th>
+              <th class="py-3 px-4">暱稱 / 學號</th>
+              <th class="py-3 px-4">回合情境</th>
+              <th class="py-3 px-4">角色</th>
+              <th class="py-3 px-4">決策結果</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody" class="divide-y divide-slate-100">
+            <tr>
+              <td colspan="5" class="py-10 text-center text-slate-400 font-medium">
+                尚無作答資料
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    Baker, Gibbons & Murphy (1994), <em>"Subjective Performance Measures in Optimal Incentive Contracts"</em> • 課堂即時互動教學工具
+  </footer>
+
+  <script>
+    // ==========================================
+    // 全域狀態管理
+    // ==========================================
+    const FORM_URL = 'https://forms.gle/okTxtVVxztEv6xBJ8';
+      // 更新互動式經濟學洞察（大學分組報告：退路太香 vs 水字數失靈）
+      const insightEl = document.getElementById('insight-text');
+      if (records.length === 0) {
+        insightEl.textContent = '目前尚未載入數據。請點擊右上角「載入示範數據（測試用）」預覽效果，或請全班掃描 QR Code 填寫表單！';
+      } else if (r1RenegePct !== null && r2RenegePct !== null) {
+        const keepDelta = r2KeepPct - r1KeepPct;
+        const trustDelta = (r2TrustPct ?? 0) - (r1TrustPct ?? 0);
+        if (keepDelta > 0) {
+          insightEl.textContent =
+            `當進入「原創報告、水字數／洗數據超容易」的回合 2 時，評分者守信率提升了 ${keepDelta}%，學生／員工信任率也變動了 ${trustDelta >= 0 ? '+' : ''}${trustDelta}%！完美驗證了 Baker, Gibbons & Murphy (1994) 的核心洞見：回合 1 的硬指標太誠實（退路太香／備胎效應），反而讓老師懶得給主觀分、殺死了信任；到了回合 2 水字數失靈、沒有退路時，反而逼出雙方互信的「神隊友效應」！`;
+        } else {
+          insightEl.textContent =
+            `目前回合 1（水字數沒用・退路太香）賴帳率為 ${r1RenegePct}%，回合 2（水字數超容易・沒退路）為 ${r2RenegePct}%（樣本持續回收中）。當大家發現「純看數字會逼全班比賽水字數」時，守信率與信任率通常會在後續討論中顯著拉開差距！`;
+        }
+      } else {
+        insightEl.textContent =
+          `目前已收到 ${records.length} 筆作答！請接著進行另一回合的情境投票，系統將會自動對比「硬指標誠實（水字數沒用）」與「硬指標失靈（水字數超容易）」的守信率與信任率差異。`;
+      }
+      fetchCSVFromURL(urlInput.value.trim(), true);
+    });
+
+    function showToast(msg, icon = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-icon').textContent = icon;
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function copyFormLink() {
+      const temp = document.createElement('input');
+      temp.value = FORM_URL;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製 Google 表單作答連結！', '📋');
+      } catch (e) {
+        showToast('複製失敗，請手動選取連結複製', '⚠️');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function toggleQRPanel() {
+      const qrPanel = document.getElementById('qr-panel');
+      const dsPanel = document.getElementById('data-source-panel');
+      const txt = document.getElementById('qr-toggle-text');
+      const isHidden = qrPanel.classList.contains('hidden');
+
+      if (isHidden) {
+        qrPanel.classList.remove('hidden');
+        dsPanel.classList.remove('lg:col-span-12');
+        dsPanel.classList.add('lg:col-span-8');
+        txt.textContent = '隱藏作答 QR Code';
+      } else {
+        qrPanel.classList.add('hidden');
+        dsPanel.classList.remove('lg:col-span-8');
+        dsPanel.classList.add('lg:col-span-12');
+        txt.textContent = '顯示作答 QR Code';
+      }
+    }
+
+    function toggleTableCollapse() {
+      const container = document.getElementById('table-container');
+      const btn = document.getElementById('btn-collapse-table');
+      if (container.classList.contains('hidden')) {
+        container.classList.remove('hidden');
+        btn.textContent = '收合';
+      } else {
+        container.classList.add('hidden');
+        btn.textContent = '展開';
+      }
+    }
+
+    function updateTimestampLabel() {
+      const now = new Date();
+      const timeStr = now.toTimeString().split(' ')[0];
+      document.getElementById('last-updated').textContent = `最後更新：${timeStr}`;
+    }
+
+    function setConnectionStatus(state, text) {
+      const dot = document.getElementById('conn-dot');
+      const status = document.getElementById('conn-status');
+      status.textContent = text;
+
+      if (state === 'live') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block live-dot';
+        status.className = 'text-emerald-700 font-bold';
+      } else if (state === 'error') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 inline-block';
+        status.className = 'text-rose-600 font-bold';
+      } else if (state === 'local') {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-500 inline-block';
+        status.className = 'text-sky-700 font-bold';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300 inline-block';
+        status.className = 'text-slate-600';
+      }
+    }
+
+    // ==========================================
+    // Google 試算表 CSV 即時輪詢與手動抓取
+    // ==========================================
+    function fetchCSVManually() {
+      const url = document.getElementById('csv-url-input').value.trim();
+      if (!url) {
+        showToast('請先輸入 Google 試算表 CSV 網址！', '⚠️');
+        return;
+      }
+      fetchCSVFromURL(url, false);
+    }
+
+    function togglePolling() {
+      const btn = document.getElementById('btn-poll-toggle');
+      const urlInput = document.getElementById('csv-url-input');
+
+      if (isPolling) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+        isPolling = false;
+        btn.textContent = '自動更新 (每 5 秒)';
+        btn.className = 'px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-all cursor-pointer shrink-0';
+        setConnectionStatus('idle', '已停止自動更新');
+        showToast('已停止自動更新', '⏸️');
+        return;
+      }
+
+      const url = urlInput.value.trim();
+      if (!url) {
+        showToast('請先貼上 Google 試算表發布的 CSV 網址！', '⚠️');
+        urlInput.focus();
+        return;
+      }
+
+      isPolling = true;
+      btn.textContent = '停止自動更新';
+      btn.className = 'px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition-all cursor-pointer shrink-0';
+
+      fetchCSVFromURL(url, false);
+      pollTimer = setInterval(() => fetchCSVFromURL(url, true), 5000);
+      showToast('已啟動每 5 秒自動更新開票！', '📡');
+    }
+
+    async function fetchCSVFromURL(url, isSilent = false) {
+      const corsTip = document.getElementById('cors-tip');
+      try {
+        const cacheBusted = url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
+        const res = await fetch(cacheBusted);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        parseCSVText(text, 'poll');
+        if (corsTip) corsTip.classList.add('hidden');
+        setConnectionStatus('live', isPolling ? `即時連線中（每 5 秒更新・${records.length} 筆）` : `已連線（${records.length} 筆）`);
+        if (!isSilent) showToast(`成功抓取最新資料，共 ${records.length} 筆！`, '🔄');
+      } catch (err) {
+        if (corsTip) corsTip.classList.remove('hidden');
+        setConnectionStatus('error', '連線失敗（請查看權限提示或改用上傳 CSV）');
+        if (!isSilent) showToast('抓取失敗，請確認試算表共用權限已開啟', '⚠️');
+      }
+    }
+
+    // ==========================================
+    // Google 試算表 CSV 即時輪詢
+    // ==========================================
+    function togglePolling() {
+      const btn = document.getElementById('btn-poll-toggle');
+      const urlInput = document.getElementById('csv-url-input');
+
+      if (isPolling) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+        isPolling = false;
+        btn.textContent = '開始即時輪詢（每 5 秒）';
+        btn.className = 'px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-all cursor-pointer shrink-0';
+        setConnectionStatus('idle', '已停止輪詢');
+        showToast('已停止即時輪詢', '⏸️');
+        return;
+      }
+
+      const url = urlInput.value.trim();
+      if (!url) {
+        showToast('請先貼上 Google 試算表發布的 CSV 網址！', '⚠️');
+        urlInput.focus();
+        return;
+      }
+
+      isPolling = true;
+      btn.textContent = '停止輪詢';
+      btn.className = 'px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition-all cursor-pointer shrink-0';
+
+      fetchCSVFromURL(url);
+      pollTimer = setInterval(() => fetchCSVFromURL(url), 5000);
+      showToast('已啟動每 5 秒即時輪詢開票！', '📡');
+    }
+
+    async function fetchCSVFromURL(url) {
+      try {
+        const cacheBusted = url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
+        const res = await fetch(cacheBusted);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        parseCSVText(text, 'poll');
+        setConnectionStatus('live', `即時連線中（每 5 秒更新）`);
+      } catch (err) {
+        setConnectionStatus('error', '連線失敗（請檢查網址或改用上傳 CSV）');
+      }
+    }
+
+    // ==========================================
+    // 檔案上傳與拖曳
+    // ==========================================
+    function setupDropZone() {
+      const dz = document.getElementById('drop-zone');
+      ['dragenter', 'dragover'].forEach(evt => {
+        dz.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dz.classList.add('drop-active');
+        });
+      });
+      ['dragleave', 'drop'].forEach(evt => {
+        dz.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dz.classList.remove('drop-active');
+        });
+      });
+      dz.addEventListener('drop', (e) => {
+        const file = e.dataTransfer.files[0];
+        if (file) readCSVFile(file);
+      });
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (file) readCSVFile(file);
+      event.target.value = '';
+    }
+
+    function readCSVFile(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => parseCSVText(e.target.result, 'file');
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    // ==========================================
+    // 示範數據與清除
+    // ==========================================
+    function loadDemoData() {
+      // 產生符合論文預測（回合1備胎香賴帳高、信任低；回合2沒退路守信高、信任高）的 60 筆示範數據
+      const demo = [];
+      const names = ['王小明', '陳怡君', '林志豪', '張雅婷', '李冠宇', '黃詩涵', '劉建宏', '吳佳穎', '鄭宇軒', '周子瑜'];
+      const now = Date.now();
+
+      for (let i = 0; i < 60; i++) {
+        const round = i < 30 ? 1 : 2;
+        const role = (i % 2 === 0) ? 'boss' : 'worker';
+        let decision = '';
+        let rawDecision = '';
+
+        if (round === 1) {
+          if (role === 'boss') {
+            const isRenege = Math.random() < 0.72; // KPI 很準，老闆高機率賴帳
+            decision = isRenege ? 'renege' : 'keep';
+            rawDecision = isRenege ? '賴帳：宣稱表現不夠好，不發獎金' : '守信：照承諾發放獎金';
+          } else {
+            const isTrust = Math.random() < 0.28; // 員工看穿老闆，信任率低
+            decision = isTrust ? 'trust' : 'distrust';
+            rawDecision = isTrust ? '信任：全力衝刺 (高努力)' : '不信：只做最低限度 (低努力)';
+          }
+        } else {
+          if (role === 'boss') {
+            const isRenege = Math.random() < 0.20; // KPI 很爛，老闆為了維持長期合作而守信
+            decision = isRenege ? 'renege' : 'keep';
+            rawDecision = isRenege ? '賴帳：宣稱表現不夠好，不發獎金' : '守信：照承諾發放獎金';
+          } else {
+            const isTrust = Math.random() < 0.78; // 員工信任度顯著提升
+            decision = isTrust ? 'trust' : 'distrust';
+            rawDecision = isTrust ? '信任：全力衝刺 (高努力)' : '不信：只做最低限度 (低努力)';
+          }
+        }
+
+        const t = new Date(now - (60 - i) * 4000).toTimeString().split(' ')[0];
+        demo.push({
+          timestamp: t,
+          name: names[i % names.length] + ` #${i + 1}`,
+          round,
+          role,
+          decision,
+          rawDecision
+        });
+      }
+
+      records = demo;
+      updateTimestampLabel();
+      setConnectionStatus('local', '示範數據模式（60 筆）');
+      refreshDashboard();
+      showToast('已載入 60 筆符合論文預測的示範數據！', '✨');
+    }
+
+    function clearAllData() {
+      records = [];
+      if (isPolling) togglePolling();
+      setConnectionStatus('idle', '尚未連線');
+      document.getElementById('last-updated').textContent = '最後更新：--:--:--';
+      refreshDashboard();
+      showToast('已清除所有數據', '🗑️');
+    }
+
+    // ==========================================
+    // 計算統計並更新 UI
+    // ==========================================
+    function refreshDashboard() {
+      const r1Boss = records.filter(r => r.round === 1 && r.role === 'boss');
+      const r2Boss = records.filter(r => r.round === 2 && r.role === 'boss');
+      const r1Worker = records.filter(r => r.round === 1 && r.role === 'worker');
+      const r2Worker = records.filter(r => r.round === 2 && r.role === 'worker');
+
+      const pct = (num, den) => den > 0 ? Math.round((num / den) * 100) : null;
+
+      const r1RenegePct = pct(r1Boss.filter(r => r.decision === 'renege').length, r1Boss.length);
+      const r1KeepPct = r1RenegePct !== null ? 100 - r1RenegePct : 0;
+
+      const r2RenegePct = pct(r2Boss.filter(r => r.decision === 'renege').length, r2Boss.length);
+      const r2KeepPct = r2RenegePct !== null ? 100 - r2RenegePct : 0;
+
+      const r1TrustPct = pct(r1Worker.filter(r => r.decision === 'trust').length, r1Worker.length);
+      const r1DistrustPct = r1TrustPct !== null ? 100 - r1TrustPct : 0;
+
+      const r2TrustPct = pct(r2Worker.filter(r => r.decision === 'trust').length, r2Worker.length);
+      const r2DistrustPct = r2TrustPct !== null ? 100 - r2TrustPct : 0;
+
+      const allWorkers = [...r1Worker, ...r2Worker];
+      const overallTrustPct = pct(allWorkers.filter(r => r.decision === 'trust').length, allWorkers.length);
+
+      // 更新 KPI 卡片
+      const r1Count = r1Boss.length + r1Worker.length;
+      const r2Count = r2Boss.length + r2Worker.length;
+      document.getElementById('kpi-total').textContent = records.length;
+      document.getElementById('kpi-total-sub').textContent = `回合1：${r1Count} 筆｜回合2：${r2Count} 筆`;
+
+      document.getElementById('kpi-r1-renege').textContent = r1RenegePct !== null ? `${r1RenegePct}%` : '--%';
+      document.getElementById('kpi-r2-renege').textContent = r2RenegePct !== null ? `${r2RenegePct}%` : '--%';
+      document.getElementById('kpi-worker-trust').textContent = overallTrustPct !== null ? `${overallTrustPct}%` : '--%';
+      document.getElementById('kpi-worker-sub').textContent =
+        `回合1：${r1TrustPct !== null ? r1TrustPct + '%' : '--%'}｜回合2：${r2TrustPct !== null ? r2TrustPct + '%' : '--%'}`;
+
+      // 更新互動式經濟學洞察
+      const insightEl = document.getElementById('insight-text');
+      if (records.length === 0) {
+        insightEl.textContent = '目前尚未載入數據。請點擊右上角「載入示範數據（測試用）」預覽效果，或請全班掃描 QR Code 填寫表單！';
+      } else if (r1RenegePct !== null && r2RenegePct !== null) {
+        const keepDelta = r2KeepPct - r1KeepPct;
+        const trustDelta = (r2TrustPct ?? 0) - (r1TrustPct ?? 0);
+        if (keepDelta > 0) {
+          insightEl.textContent =
+            `當客觀 KPI 變爛、沒有退路時（回合 2），老闆守信率提升了 ${keepDelta}%，員工信任率也變動了 ${trustDelta >= 0 ? '+' : ''}${trustDelta}%！完美驗證了 Baker, Gibbons & Murphy (1994) 的核心洞見：「顯性 KPI 太完美反而會摧毀信任，而當雙方必須仰賴彼此時，隱性契約與顯性契約反而成為神隊友！」`;
+        } else {
+          insightEl.textContent =
+            `目前回合 1 老闆賴帳率為 ${r1RenegePct}%，回合 2 為 ${r2RenegePct}%（樣本持續回收中）。當同學體驗到「沒有客觀退路時賴帳的長期代價」，守信率與信任率通常會在後續討論中顯著拉開差距！`;
+        }
+      } else {
+        insightEl.textContent =
+          `目前已收到 ${records.length} 筆作答！請接著進行另一回合的情境投票，系統將會自動對比「KPI 很準」與「KPI 很爛」的守信率與信任率差異。`;
+      }
+
+      // 更新圖表
+      if (bossChart) {
+        bossChart.data.datasets[0].data = [r1RenegePct !== null ? r1KeepPct : 0, r2RenegePct !== null ? r2KeepPct : 0];
+        bossChart.data.datasets[1].data = [r1RenegePct !== null ? r1RenegePct : 0, r2RenegePct !== null ? r2RenegePct : 0];
+        bossChart.update();
+      }
+      if (workerChart) {
+        workerChart.data.datasets[0].data = [r1TrustPct !== null ? r1TrustPct : 0, r2TrustPct !== null ? r2TrustPct : 0];
+        workerChart.data.datasets[1].data = [r1TrustPct !== null ? r1DistrustPct : 0, r2TrustPct !== null ? r2DistrustPct : 0];
+        workerChart.update();
+      }
+
+      renderTable();
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('records-tbody');
+      const filterVal = document.getElementById('filter-round').value;
+
+      let filtered = [...records].reverse();
+      if (filterVal !== 'all') {
+        filtered = filtered.filter(r => String(r.round) === filterVal);
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="py-10 text-center text-slate-400 font-medium">尚無符合條件的作答資料</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const roundBadge = r.round === 1
+          ? '<span class="px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">回合 1：水字數沒用</span>'
+          : '<span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">回合 2：水字數失靈</span>';
+
+        const roleLabel = r.role === 'boss' ? '👔 老闆／老師' : '🧑‍💻 員工／學生';
+
+        let decisionBadge = '';
+        if (r.decision === 'keep') {
+          decisionBadge = '<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-black">守信發獎金</span>';
+        } else if (r.decision === 'renege') {
+          decisionBadge = '<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-black">賴帳不發</span>';
+        } else if (r.decision === 'trust') {
+          decisionBadge = '<span class="px-2.5 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-black">信任並衝刺</span>';
+        } else {
+          decisionBadge = '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-black">不信・低努力</span>';
+        }
+
+        return `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="py-3 px-4 text-xs text-slate-500 tabular-nums">${r.timestamp}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${r.name}</td>
+            <td class="py-3 px-4">${roundBadge}</td>
+            <td class="py-3 px-4 font-medium text-slate-700">${roleLabel}</td>
+            <td class="py-3 px-4">${decisionBadge}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // ==========================================
+    // 初始化 Chart.js 圖表
+    // ==========================================
+    function initCharts() {
+      const commonOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { font: { weight: 'bold', size: 13 } }
+          },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}：${ctx.parsed.y}%`
+            }
+          }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            max: 100,
+            ticks: { callback: (v) => v + '%' },
+            grid: { color: '#F1F5F9' }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { weight: 'bold', size: 13 } }
+          }
+        }
+      };
+
+      const bossCtx = document.getElementById('bossChart').getContext('2d');
+      bossChart = new Chart(bossCtx, {
+        type: 'bar',
+        data: {
+          labels: ['回合 1：水字數沒用 (退路香)', '回合 2：水字數失靈 (沒退路)'],
+          datasets: [
+            {
+              label: '守信發獎金',
+              data: [0, 0],
+              backgroundColor: '#10B981', // emerald-500
+              borderRadius: 8
+            },
+            {
+              label: '賴帳不發',
+              data: [0, 0],
+              backgroundColor: '#F43F5E', // rose-500
+              borderRadius: 8
+            }
+          ]
+        },
+        options: commonOptions
+      });
+
+      const workerCtx = document.getElementById('workerChart').getContext('2d');
+      workerChart = new Chart(workerCtx, {
+        type: 'bar',
+        data: {
+          labels: ['回合 1：水字數沒用 (退路香)', '回合 2：水字數失靈 (沒退路)'],
+          datasets: [
+            {
+              label: '信任（高努力）',
+              data: [0, 0],
+              backgroundColor: '#0284C7', // sky-600
+              borderRadius: 8
+            },
+            {
+              label: '不信（低努力）',
+              data: [0, 0],
+              backgroundColor: '#F59E0B', // amber-500
+              borderRadius: 8
+            }
+          ]
+        },
+        options: commonOptions
+      });
+    }
+  </script>
+</body>
+</html>
