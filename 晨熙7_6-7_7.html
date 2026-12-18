@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>碩士班個體經濟理論導讀｜第7章（7.6 ~ 7.7）比較利益與線性規劃 Desmos 互動教材</title>
+  <!-- KaTeX 數學公式排版 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <!-- Desmos API -->
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.5rem;
+      font-size: 1.85rem;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+    .action-btns {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-light { background: #ffffff; color: #0f172a; }
+    .btn-light:hover { background: #e2e8f0; }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Desmos Lab */
+    .lab-section {
+      margin: 2rem auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .lab-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .lab-header h2 { margin: 0; font-size: 1.2rem; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 0.75rem 0;
+      gap: 0.4rem;
+    }
+    .tab-btn {
+      padding: 0.65rem 1rem;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--primary); background: rgba(255,255,255,0.6); }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+    .lab-body {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      min-height: 540px;
+    }
+    @media (max-width: 960px) {
+      .lab-body { grid-template-columns: 1fr; }
+    }
+    #desmos-calculator {
+      width: 100%;
+      height: 560px;
+      border-right: 1px solid var(--border);
+    }
+    .lab-sidebar {
+      padding: 1.35rem;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .model-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .lab-sidebar h3 { margin: 0.2rem 0 0.6rem; font-size: 1.15rem; color: #0f172a; }
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.92rem;
+      margin: 0.6rem 0;
+    }
+    .hint-box {
+      background: var(--amber-light);
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+    .copy-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+
+    /* Cards */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      margin: 2rem auto 3rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.2rem;
+      gap: 0.5rem;
+    }
+    .card-title { margin: 0; font-size: 1.3rem; color: var(--primary); }
+    .presenter-pill {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+    .math-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
+    .math-panel h4 { margin: 0 0 0.5rem; color: #0f172a; font-size: 1.02rem; }
+    .analogy-callout {
+      margin-top: 1.1rem;
+      background: linear-gradient(to right, #f5f3ff, #ede9fe);
+      border-left: 5px solid var(--purple);
+      border-radius: 8px;
+      padding: 0.95rem 1.2rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0;
+      font-size: 0.94rem;
+    }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.85rem; text-align: left; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    @media print {
+      .action-btns, .tabs, .copy-box { display: none !important; }
+      .lab-body { grid-template-columns: 1fr; }
+      #desmos-calculator { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <span class="badge">碩士班個體經濟理論導讀｜John P. Burkett《Microeconomics》Chapter 7</span>
+        <h1>第7章（7.6 ~ 7.7）比較利益、合併 PPF 與線性規劃</h1>
+        <p class="subtitle">報告人：晨熙｜涵蓋 7.6 習題 1～3（雙島、三兄弟、色諾芬儲藏室）與 7.7 附錄（線性規劃空間配置）</p>
+      </div>
+      <div class="action-btns">
+        <button class="btn btn-light" onclick="downloadHTML()">⬇ 下載獨立 HTML 教材</button>
+        <button class="btn btn-outline" onclick="window.print()">🖨 列印 / 存成 PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Desmos 互動繪圖實驗室 -->
+  <section class="lab-section">
+    <div class="lab-header">
+      <h2>📐 Desmos 即時互動模型實驗室（7.6 合併 PPF &amp; 7.7 線性規劃可行區域）</h2>
+      <span style="font-size:0.85rem; color:#94a3b8;">點擊下方分頁切換四個模型</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchModel(0, this)">模型 1｜7.6 題1：雙島馬鈴薯 vs. 草坪</button>
+      <button class="tab-btn" onclick="switchModel(1, this)">模型 2｜7.6 題2：三兄弟起司 vs. 葡萄酒</button>
+      <button class="tab-btn" onclick="switchModel(2, this)">模型 3｜7.7 線性規劃五邊形可行區域</button>
+      <button class="tab-btn" onclick="switchModel(3, this)">模型 4｜7.7 等酒量線移動求極大角點</button>
+    </div>
+
+    <div class="lab-body">
+      <div id="desmos-calculator"></div>
+      <div class="lab-sidebar">
+        <div>
+          <span class="model-tag" id="model-tag">Section 7.6 Exercise 1</span>
+          <h3 id="model-title">雙島各自 PPF 與合併折線 PPF</h3>
+          <p id="model-desc" style="font-size:0.93rem; color:#334155; margin:0.4rem 0;"></p>
+          <div class="formula-box" id="model-formula"></div>
+          <div class="hint-box" id="model-hint"></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+            <span style="font-size:0.82rem; font-weight:700; color:#475569;">📋 Desmos 方程式清單</span>
+            <button class="btn" style="padding:0.25rem 0.6rem; font-size:0.78rem; background:#e2e8f0; color:#0f172a;" onclick="copyEquations()">複製算式</button>
+          </div>
+          <div class="copy-box" id="model-code"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 課程四大模組精讀 -->
+  <div class="section-grid">
+
+    <!-- 模組一：7.6 題 1 -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">一、Section 7.6 第 1 題：雙島馬鈴薯與草坪的生產可能曲線</h2>
+        <span class="presenter-pill">報告人：晨熙｜Exercise 7.6.1</span>
+      </div>
+      <div class="two-col">
+        <div class="math-panel">
+          <h4>各自 PPF 與機會成本（斜率絕對值）</h4>
+          <ul>
+            <li><strong>民營洲（紅線）：</strong>全部種單一作物可得 300 噸馬鈴薯或 300 噸草坪。
+              $$S = 300 - P \quad (\text{斜率} = -1)$$
+              馬鈴薯機會成本 = $1$ 噸草坪；草坪機會成本 = $1$ 噸馬鈴薯。</li>
+            <li><strong>獨得島（藍線）：</strong>全部種單一作物可得 100 噸馬鈴薯或 300 噸草坪。
+              $$S = 300 - 3P \quad (\text{斜率} = -3)$$
+              馬鈴薯機會成本 = $3$ 噸草坪；草坪機會成本 = $\frac{1}{3}$ 噸馬鈴薯。</li>
+          </ul>
+          <p style="font-size:0.92rem;"><strong>比較利益判定：</strong>民營洲種馬鈴薯機會成本較低（$1 &lt; 3$），故在<strong>馬鈴薯</strong>具比較利益；獨得島種草坪機會成本較低（$\frac{1}{3} &lt; 1$），故在<strong>草坪</strong>具比較利益。</p>
+        </div>
+        <div class="math-panel">
+          <h4>合併 PPF 與分工增益（Gain from Specialization）</h4>
+          <ul>
+            <li><strong>無分工（各半土地）：</strong>民營洲 $(150, 150)$、獨得島 $(50, 150)$，合計 <strong>$(200, 300)$</strong>（位於合併 PPF 下方，無效率）。</li>
+            <li><strong>合併 PPF（兩段折線）：</strong>全種草坪起點 $(0, 600)$ $\rightarrow$ 先讓機會成本最低的民營洲種馬鈴薯，轉折點 <strong>$(300, 300)$</strong> $\rightarrow$ 再由獨得島接手，終點 $(400, 0)$。</li>
+            <li><strong>有效率分工（目標 200 噸馬鈴薯）：</strong>全交給民營洲生產（民營洲剩 100 噸草坪），獨得島全種 300 噸草坪，合計 <strong>$(200, 400)$</strong>，<strong>額外多出 100 噸草坪</strong>！</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 模組二：7.6 題 2 -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">二、Section 7.6 第 2 題：A、B、C 三兄弟合開公司分工（起司 vs. 葡萄酒）</h2>
+        <span class="presenter-pill">報告人：晨熙｜Exercise 7.6.2</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>兄弟</th>
+            <th>整天全做起司上限</th>
+            <th>整天全做葡萄酒上限</th>
+            <th>每公斤起司機會成本</th>
+            <th>比較利益與分工順序</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>C</strong></td>
+            <td>5 公斤</td>
+            <td>2 公升</td>
+            <td>$2 / 5 = \mathbf{0.4}$ 公升酒</td>
+            <td>起司最便宜，<strong>第 1 位做起司</strong></td>
+          </tr>
+          <tr>
+            <td><strong>B</strong></td>
+            <td>3 公斤</td>
+            <td>3 公升</td>
+            <td>$3 / 3 = \mathbf{1.0}$ 公升酒</td>
+            <td>居中，<strong>第 2 位做起司</strong></td>
+          </tr>
+          <tr>
+            <td><strong>A</strong></td>
+            <td>2 公斤</td>
+            <td>5 公升</td>
+            <td>$5 / 2 = \mathbf{2.5}$ 公升酒</td>
+            <td>做酒機會成本最低，<strong>優先做葡萄酒</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="margin:0.6rem 0 0;">
+        <strong>合併 PPF 三段折線：</strong>$(0, 10) \xrightarrow{\text{C 先做起司}} (5, 8) \xrightarrow{\text{B 接手}} (8, 5) \xrightarrow{\text{A 最後}} (10, 0)$。<br/>
+        <strong>目標檢驗（每日 6 公斤起司）：</strong>C 整天做 5 公斤起司（0 公升酒）；還差 1 公斤由 B 花 $\frac{1}{3}$ 天做起司、剩 $\frac{2}{3}$ 天做 <strong>2 公升酒</strong>；A 整天做 <strong>5 公升酒</strong>。總計 <strong>$(6, 7)$</strong>，精準落在合併 PPF 上！
+      </p>
+    </article>
+
+    <!-- 模組三：7.6 題 3 -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">三、Section 7.6 第 3 題：色諾芬的儲藏室配置（絕對利益 vs. 比較利益）</h2>
+        <span class="presenter-pill">報告人：晨熙｜Exercise 7.6.3</span>
+      </div>
+      <div class="two-col">
+        <div class="math-panel">
+          <h4>單間容量上限與機會成本矩陣</h4>
+          <ul>
+            <li><strong>A 房（涼爽乾燥，具全面絕對利益）：</strong>上限 20 磅葡萄乾、30 蒲式耳穀物、40 加侖葡萄酒。
+              <br/><small>1 磅葡萄乾 = $\frac{3}{2}$ 穀物 = $2$ 酒；1 蒲式耳穀物 = $\frac{2}{3}$ 葡萄乾 = $\frac{4}{3}$ 酒；1 加侖酒 = $\frac{1}{2}$ 葡萄乾 = $\frac{3}{4}$ 穀物。</small>
+            </li>
+            <li><strong>B 房（昏暗）：</strong>三者上限皆為 10 單位，<strong>任兩者間機會成本皆為 1</strong>。</li>
+            <li><strong>比較利益結論：</strong><strong>B 房在葡萄乾</strong>具比較利益（$1 &lt; 1.5$ 穀物、$1 &lt; 2$ 酒）；<strong>A 房在葡萄酒</strong>具比較利益（$0.5 &lt; 1$ 葡萄乾、$0.75 &lt; 1$ 穀物）。</li>
+          </ul>
+        </div>
+        <div class="math-panel">
+          <h4>配置計算結果</h4>
+          <ul>
+            <li><strong>(c) 存 8 磅葡萄乾 + 8 蒲式耳穀物：</strong><br/>
+              B 房先放 8 磅葡萄乾（佔 $\frac{8}{10}$）＋ 2 蒲式耳穀物（佔 $\frac{2}{10}$，已滿）；剩下 6 蒲式耳穀物放 A 房（佔 $\frac{6}{30}=\frac{1}{5}$），A 房剩 $\frac{4}{5}$ 空間全存酒：$\frac{4}{5} \times 40 = \mathbf{32}$ <strong>加侖葡萄酒</strong>。
+            </li>
+            <li><strong>(d) 存 12 磅葡萄乾 + 9 蒲式耳穀物：</strong><br/>
+              B 房放滿 10 磅葡萄乾；剩下 2 磅葡萄乾（佔 A 房 $\frac{1}{10}$）＋ 9 蒲式耳穀物（佔 A 房 $\frac{3}{10}$）放 A 房，剩 $\frac{6}{10}$ 存酒：$\frac{6}{10} \times 40 = \mathbf{24}$ <strong>加侖葡萄酒</strong>。
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="analogy-callout">
+        <strong>🥤 生活實例聯想（飲料店打工）：</strong>資深員工無論站櫃、調飲或備料都比新人快（絕對利益），但若讓資深員工去做簡單備料、新人去調飲，反而會損失寶貴的出杯產能。讓<strong>新人負責備料、資深員工專注調飲</strong>，正是比較利益分工的體現！
+      </div>
+    </article>
+
+    <!-- 模組四：7.7 線性規劃 -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">四、Section 7.7 附錄：以線性規劃（Linear Programming）解空間配置</h2>
+        <span class="presenter-pill">報告人：晨熙｜Appendix 7.7</span>
+      </div>
+      <p>重新回到課本 7.1.2 原始問題（無花果 $F$、穀物 $G$、葡萄酒 $W$）：<strong>A 房上限 $(100, 100, 100)$</strong>，<strong>B 房上限 $(40, 80, 60)$</strong>。須存放總計 $F_A+F_B = 50$ 磅無花果、$G_A+G_B = 60$ 蒲式耳穀物，最大化總酒量 $W = W_A + W_B$。</p>
+      <div class="two-col">
+        <div class="math-panel">
+          <h4>消元後的四大限制式（可行區域五邊形）</h4>
+          <p>以 $F_B = 50 - F_A$、$G_B = 60 - G_A$ 消去變數後，只剩 $(F_A, G_A)$ 兩變數：</p>
+          <ul>
+            <li><strong>(7.1)</strong> $F_A \le 50$（$F_B \ge 0$）</li>
+            <li><strong>(7.2)</strong> $G_A \le 60$（$G_B \ge 0$）</li>
+            <li><strong>(7.3)</strong> $G_A \le 100 - F_A$（A 房空間上限）</li>
+            <li><strong>(7.4)</strong> $G_A \ge 80 - 2F_A$（由 B 房 $G_B \le 80 - 2F_B$ 整理得）</li>
+          </ul>
+          <p style="font-size:0.9rem; color:#475569;">註：五個角點為 $(40,0),\; (50,0),\; (50,50),\; (40,60),\; (10,60)$。</p>
+        </div>
+        <div class="math-panel">
+          <h4>目標函數（等酒量線）與唯一最適角點</h4>
+          <ul>
+            <li><strong>(7.5)</strong> $W_A = 100 - F_A - G_A$</li>
+            <li><strong>(7.6)</strong> $W_B = 60 - 1.5 F_B - 0.75 G_B$</li>
+            <li><strong>(7.7)</strong> 相加並代入消元後得總酒量：
+              $$W = 40 + 0.5 F_A - 0.25 G_A$$
+            </li>
+          </ul>
+          <p style="font-size:0.92rem;"><strong>經濟意義：</strong>A 房每多放 1 磅無花果，總酒量 $+0.5$ 加侖；每多放 1 蒲式耳穀物，總酒量 $-0.25$ 加侖。因此最適解為 <strong>$(F_A, G_A) = (50, 0)$</strong>（無花果全放 A 房、穀物全放 B 房），此時 $W_A = 50$、$W_B = 15$，總酒量達極大值 <strong>$65$ 加侖</strong>！</p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  碩士班個體經濟理論導讀課程數位教材｜整合 Desmos Graphing Calculator API 與 KaTeX 數學排版引擎
+</footer>
+
+<script>
+  const elt = document.getElementById('desmos-calculator');
+  const calculator = Desmos.GraphingCalculator(elt, {
+    expressions: true,
+    settingsMenu: true,
+    zoomButtons: true,
+    expressionsTopbar: true
+  });
+
+  const models = [
+    {
+      tag: "Section 7.6 Exercise 1",
+      title: "模型 1：雙島馬鈴薯 vs. 草坪（各自與合併 PPF）",
+      desc: "紅線為民營洲 PPF，藍線為獨得島 PPF，粗綠折線為兩島合併 PPF（轉折點 300,300）。直接比較「各半無效率點 (200,300)」與「分工有效率點 (200,400)」的 100 噸草坪增益！",
+      formula: "$$S_{\\text{民}} = 300 - P, \\quad S_{\\text{獨}} = 300 - 3P$$",
+      hint: "💡 觀察重點：綠線斜率在 x=300 處從 -1 轉陡為 -3，代表先用機會成本較低的民營洲種馬鈴薯，用完才輪到獨得島。",
+      bounds: { left: -30, right: 440, bottom: -40, top: 640 },
+      expressions: [
+        { id: "m1", latex: "y = 300 - x \\{0 \\le x \\le 300\\}", color: "#dc2626", lineStyle: Desmos.Styles.DASHED, lineWidth: 2 },
+        { id: "d1", latex: "y = 300 - 3x \\{0 \\le x \\le 100\\}", color: "#2563eb", lineStyle: Desmos.Styles.DASHED, lineWidth: 2 },
+        { id: "c1", latex: "y = 600 - x \\{0 \\le x \\le 300\\}", color: "#059669", lineWidth: 3.5 },
+        { id: "c2", latex: "y = 1200 - 3x \\{300 \\le x \\le 400\\}", color: "#059669", lineWidth: 3.5 },
+        { id: "p_kink", latex: "(300, 300)", color: "#059669", showLabel: true, label: "轉折點 (300, 300)" },
+        { id: "p_b", latex: "(200, 300)", color: "#64748b", showLabel: true, label: "(b) 各半無效率 (200, 300)" },
+        { id: "p_f", latex: "(200, 400)", color: "#ea580c", showLabel: true, label: "(f) 分工有效率 (200, 400)" }
+      ]
+    },
+    {
+      tag: "Section 7.6 Exercise 2",
+      title: "模型 2：A、B、C 三兄弟起司 vs. 葡萄酒合併 PPF",
+      desc: "虛線為 A、B、C 三兄弟各自 PPF，粗紫折線為合開公司後的三段式合併 PPF。紅點 (6, 7) 為題目 (d) 每日生產 6 公斤起司時的有效率最適組合。",
+      formula: "$$(0,10) \\xrightarrow{C} (5,8) \\xrightarrow{B} (8,5) \\xrightarrow{A} (10,0)$$",
+      hint: "💡 觀察重點：機會成本由低到高依序排列（C: 0.4 → B: 1.0 → A: 2.5），形成向外凸出（越來越陡）的合併 PPF。",
+      bounds: { left: -1, right: 11.5, bottom: -1, top: 11.5 },
+      expressions: [
+        { id: "c", latex: "y = 2 - 0.4x \\{0 \\le x \\le 5\\}", color: "#0f766e", lineStyle: Desmos.Styles.DASHED },
+        { id: "b", latex: "y = 3 - x \\{0 \\le x \\le 3\\}", color: "#2563eb", lineStyle: Desmos.Styles.DASHED },
+        { id: "a", latex: "y = 5 - 2.5x \\{0 \\le x \\le 2\\}", color: "#dc2626", lineStyle: Desmos.Styles.DASHED },
+        { id: "m1", latex: "y = 10 - 0.4x \\{0 \\le x \\le 5\\}", color: "#7c3aed", lineWidth: 3.5 },
+        { id: "m2", latex: "y = 13 - x \\{5 \\le x \\le 8\\}", color: "#7c3aed", lineWidth: 3.5 },
+        { id: "m3", latex: "y = 25 - 2.5x \\{8 \\le x \\le 10\\}", color: "#7c3aed", lineWidth: 3.5 },
+        { id: "k1", latex: "(5, 8)", color: "#7c3aed", showLabel: true, label: "(5, 8)" },
+        { id: "k2", latex: "(8, 5)", color: "#7c3aed", showLabel: true, label: "(8, 5)" },
+        { id: "pd", latex: "(6, 7)", color: "#ea580c", showLabel: true, label: "(d) 最適點 (6, 7)" }
+      ]
+    },
+    {
+      tag: "Section 7.7 Appendix",
+      title: "模型 3：線性規劃五邊形可行區域（圖 7.12）",
+      desc: "橫軸 x = F_A（A 房無花果），縱軸 y = G_A（A 房穀物）。橘色陰影即同時滿足 (7.1)~(7.4) 四條限制式與非負條件的可行區域五邊形。",
+      formula: "$$F_A \\le 50, \\quad G_A \\le 60, \\quad G_A \\le 100 - F_A, \\quad G_A \\ge 80 - 2F_A$$",
+      hint: "💡 觀察重點：五個角點為 (40,0)、(50,0)、(50,50)、(40,60)、(10,60)，最適解必出現在角點上。",
+      bounds: { left: -8, right: 75, bottom: -8, top: 85 },
+      expressions: [
+        { id: "r1", latex: "0 \\le y \\le 60 \\{x \\le 50\\} \\{y \\le 100 - x\\} \\{y \\ge 80 - 2x\\}", color: "#ea580c" },
+        { id: "l1", latex: "x = 50 \\{0 \\le y \\le 80\\}", color: "#2563eb", lineWidth: 2 },
+        { id: "l2", latex: "y = 60 \\{0 \\le x \\le 70\\}", color: "#059669", lineWidth: 2 },
+        { id: "l3", latex: "y = 100 - x \\{0 \\le x \\le 100\\}", color: "#dc2626", lineWidth: 2 },
+        { id: "l4", latex: "y = 80 - 2x \\{0 \\le x \\le 45\\}", color: "#7c3aed", lineWidth: 2 },
+        { id: "v1", latex: "(40, 0)", color: "#0f172a", showLabel: true, label: "(40,0)" },
+        { id: "v2", latex: "(50, 0)", color: "#dc2626", showLabel: true, label: "最適解 (50,0)" },
+        { id: "v3", latex: "(50, 50)", color: "#0f172a", showLabel: true, label: "(50,50)" },
+        { id: "v4", latex: "(40, 60)", color: "#0f172a", showLabel: true, label: "(40,60)" },
+        { id: "v5", latex: "(10, 60)", color: "#0f172a", showLabel: true, label: "(10,60)" }
+      ]
+    },
+    {
+      tag: "Section 7.7 Appendix",
+      title: "模型 4：拖曳等酒量線 W_0 尋找唯一極大角點",
+      desc: "保留可行區域五邊形，並加入目標函數等酒量線 y = 2x + 160 - 4W_0。試著將滑桿 W_0 往右拖曳至最大值 65，觀察等酒量線最後觸碰哪個角點！",
+      formula: "$$W = 40 + 0.5 F_A - 0.25 G_A \\implies G_A = 2 F_A + 160 - 4W$$",
+      hint: "💡 操作提示：將 W_0 拉到 65 時，等酒量線恰好只在 (50, 0) 觸碰可行區域；超過 65 則完全脫離可行區域（放不下）。",
+      bounds: { left: -8, right: 75, bottom: -8, top: 85 },
+      expressions: [
+        { id: "W0", latex: "W_0 = 65", sliderBounds: { min: 40, max: 75, step: 1 } },
+        { id: "r1", latex: "0 \\le y \\le 60 \\{x \\le 50\\} \\{y \\le 100 - x\\} \\{y \\ge 80 - 2x\\}", color: "#fed7aa" },
+        { id: "iso", latex: "y = 2x + 160 - 4W_0", color: "#dc2626", lineWidth: 3.5 },
+        { id: "opt", latex: "(50, 0)", color: "#dc2626", showLabel: true, label: "唯一極大角點 (50,0), W=65" }
+      ]
+    }
+  ];
+
+  let currentCodeText = "";
+
+  function switchModel(idx, btnEl) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+
+    const m = models[idx];
+    document.getElementById('model-tag').textContent = m.tag;
+    document.getElementById('model-title').textContent = m.title;
+    document.getElementById('model-desc').textContent = m.desc;
+    document.getElementById('model-formula').innerHTML = m.formula;
+    document.getElementById('model-hint').textContent = m.hint;
+
+    currentCodeText = m.expressions.map(e => e.latex).join('\n');
+    document.getElementById('model-code').textContent = currentCodeText;
+
+    calculator.setBlank();
+    calculator.setMathBounds(m.bounds);
+    m.expressions.forEach(exp => calculator.setExpression(exp));
+
+    if (window.renderMathInElement) {
+      renderMathInElement(document.querySelector('.lab-sidebar'), {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ]
+      });
+    }
+  }
+
+  function copyEquations() {
+    navigator.clipboard.writeText(currentCodeText).then(() => {
+      alert('已複製本模型所有 Desmos 方程式！可直接貼入 Desmos 網頁左側算式欄。');
+    });
+  }
+
+  function downloadHTML() {
+    const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "microeconomics_ch7_6_7_7_desmos.html";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  switchModel(0, document.querySelector('.tab-btn'));
+</script>
+</body>
+</html>
