@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>碩士班個體經濟理論導讀｜第8章（8.2）艾吉沃斯箱型圖與柏拉圖效率 Desmos 互動教材</title>
+  <!-- KaTeX 數學公式排版 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <!-- Desmos API -->
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.5rem;
+      font-size: 1.85rem;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+    .action-btns {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-light { background: #ffffff; color: #0f172a; }
+    .btn-light:hover { background: #e2e8f0; }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Desmos Lab */
+    .lab-section {
+      margin: 2rem auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .lab-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .lab-header h2 { margin: 0; font-size: 1.2rem; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 0.75rem 0;
+      gap: 0.4rem;
+    }
+    .tab-btn {
+      padding: 0.65rem 1rem;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--primary); background: rgba(255,255,255,0.6); }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+    .lab-body {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      min-height: 540px;
+    }
+    @media (max-width: 960px) { .lab-body { grid-template-columns: 1fr; } }
+    #desmos-calculator {
+      width: 100%;
+      height: 560px;
+      border-right: 1px solid var(--border);
+    }
+    .lab-sidebar {
+      padding: 1.35rem;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .model-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .lab-sidebar h3 { margin: 0.2rem 0 0.6rem; font-size: 1.15rem; color: #0f172a; }
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.92rem;
+      margin: 0.6rem 0;
+    }
+    .hint-box {
+      background: var(--amber-light);
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+    .copy-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+
+    /* Cards */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      margin: 2rem auto 3rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.2rem;
+      gap: 0.5rem;
+    }
+    .card-title { margin: 0; font-size: 1.3rem; color: var(--primary); }
+    .presenter-pill {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+    .math-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
+    .math-panel h4 { margin: 0 0 0.5rem; color: #0f172a; font-size: 1.02rem; }
+    .prof-callout {
+      margin-top: 1.2rem;
+      background: linear-gradient(to right, #fffbeb, #fef3c7);
+      border-left: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .prof-callout-title {
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 0.35rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0;
+      font-size: 0.94rem;
+    }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.85rem; text-align: left; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    @media print {
+      .action-btns, .tabs, .copy-box { display: none !important; }
+      .lab-body { grid-template-columns: 1fr; }
+      #desmos-calculator { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <span class="badge">碩士班個體經濟理論導讀｜John P. Burkett《Microeconomics》Chapter 8</span>
+        <h1>第8章（8.2）艾吉沃斯箱型圖、柏拉圖效率與要素重分配</h1>
+        <p class="subtitle">報告人：韋辰｜涵蓋 8.2 契約曲線（柏拉圖集合）、彎曲曲線推導、資本密集擴張效應與池秉聰教授「輝達士林搶地」案例</p>
+      </div>
+      <div class="action-btns">
+        <button class="btn btn-light" onclick="downloadHTML()">⬇ 下載獨立 HTML 教材</button>
+        <button class="btn btn-outline" onclick="window.print()">🖨 列印 / 存成 PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Desmos 互動繪圖實驗室 -->
+  <section class="lab-section">
+    <div class="lab-header">
+      <h2>📐 Desmos 艾吉沃斯箱型圖（Edgeworth Box）即時互動實驗室</h2>
+      <span style="font-size:0.85rem; color:#94a3b8;">點擊下方分頁切換三個課堂幾何模型</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchModel(0, this)">模型 1｜同技術：200×100 箱型圖與對角契約線</button>
+      <button class="tab-btn" onclick="switchModel(1, this)">模型 2｜Ex 8.1：彎曲柏拉圖集合 y = 20x/(20+x)</button>
+      <button class="tab-btn" onclick="switchModel(2, this)">模型 3｜食品業擴張：從 A 點移至 B 點與射線斜率</button>
+    </div>
+
+    <div class="lab-body">
+      <div id="desmos-calculator"></div>
+      <div class="lab-sidebar">
+        <div>
+          <span class="model-tag" id="model-tag">Section 8.2 基礎模型</span>
+          <h3 id="model-title">對稱技術下的艾吉沃斯箱型圖</h3>
+          <p id="model-desc" style="font-size:0.93rem; color:#334155; margin:0.4rem 0;"></p>
+          <div class="formula-box" id="model-formula"></div>
+          <div class="hint-box" id="model-hint"></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+            <span style="font-size:0.82rem; font-weight:700; color:#475569;">📋 Desmos 方程式清單</span>
+            <button class="btn" style="padding:0.25rem 0.6rem; font-size:0.78rem; background:#e2e8f0; color:#0f172a;" onclick="copyEquations()">複製算式</button>
+          </div>
+          <div class="copy-box" id="model-code"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 課程核心內容 -->
+  <div class="section-grid">
+
+    <!-- 模組一：艾吉沃斯箱型圖與柏拉圖效率 -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">一、艾吉沃斯箱型圖（Edgeworth Box）與柏拉圖效率</h2>
+        <span class="presenter-pill">報告人：韋辰｜Section 8.2</span>
+      </div>
+      <div class="two-col">
+        <div class="math-panel">
+          <h4>1. 箱型圖的座標讀法（總資本 200、總勞動 100）</h4>
+          <ul>
+            <li><strong>左下角原點 $O_C$（成衣業 Clothing）：</strong>向右為成衣業資本 $K_C$，向上為成衣業勞動 $L_C$。</li>
+            <li><strong>右上角原點 $O_F$（食品業 Food）：</strong>向左為食品業資本 $K_F$，向下為食品業勞動 $L_F$。</li>
+            <li><strong>配置點示例：</strong>若點位於 $(150, 25)$，代表成衣業使用 $K_C=150,\; L_C=25$，食品業自動分得剩餘的 $K_F=50,\; L_F=75$。</li>
+          </ul>
+        </div>
+        <div class="math-panel">
+          <h4>2. 為何等產量線相切時達成柏拉圖最適？</h4>
+          <p>兩產業在完全競爭要素市場面臨相同的租金 $r$ 與工資 $w$，利潤極大化條件為 $P\cdot MP_K = r$、$P\cdot MP_L = w$，故兩者邊際技術替代率相等：</p>
+          $$MRTS_C = \frac{r}{w} = MRTS_F$$
+          <p style="font-size:0.9rem; color:#475569;">未相切時，兩條等產量線之間會圍出一個<strong>「透鏡狀改善區域」</strong>，在總資源不變下重新配置就能讓雙方產出同時增加。</p>
+        </div>
+      </div>
+
+      <div class="prof-callout">
+        <div class="prof-callout-title">💡 池秉聰教授叮嚀：精準區分三個核心名詞</div>
+        <ul style="margin:0.3rem 0 0; padding-left:1.2rem;">
+          <li><strong>柏拉圖改善（Pareto Improvement）：</strong>在不傷害任何一方（產出不減少）的前提下，讓至少一方變得更好（移動到透鏡狀區域內）。</li>
+          <li><strong>柏拉圖最適（Pareto Optimality / Efficiency）：</strong>已經<strong>無法</strong>在不傷害對方的情況下讓自己更好；想增加食品產出，勢必減少成衣產出（等產量線相切點）。</li>
+          <li><strong>柏拉圖集合（Pareto Set / 契約曲線）：</strong>將箱型圖內<strong>所有柏拉圖最適點</strong>連接起來所形成的軌跡。</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 模組二：習題 8.1 彎曲柏拉圖集合推導 -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">二、習題推導：為何柏拉圖集合會變成一條「彎曲的曲線」？</h2>
+        <span class="presenter-pill">報告人：韋辰｜Exercise 8.1</span>
+      </div>
+      <div class="two-col">
+        <div class="math-panel">
+          <h4>題目設定與契約曲線求解</h4>
+          <p>社會總資源：<strong>總資本 $\bar{K} = 20$</strong>、<strong>總勞動 $\bar{L} = 10$</strong>。<br/>
+            兩產業邊際技術替代率不同：</p>
+          $$MRTS_C = \frac{L_C}{2 K_C}, \qquad MRTS_F = \frac{L_F}{K_F}$$
+          <p>設成衣業資本 $K_C = x$、勞動 $L_C = y$，則食品業分得 $K_F = 20 - x$、$L_F = 10 - y$。令兩產業 $MRTS$ 相等：</p>
+          $$\frac{y}{2x} = \frac{10 - y}{20 - x}$$
+          <p>交叉相乘整理：$y(20 - x) = 2x(10 - y) \implies 20y - xy = 20x - 2xy \implies (20 + x)y = 20x$，即：</p>
+          $$y = \frac{20x}{20 + x} \quad (0 \le x \le 20)$$
+        </div>
+        <div class="math-panel">
+          <h4>幾何意義與要素密集度判定</h4>
+          <ul>
+            <li><strong>為何彎曲？</strong>先前對稱技術（$MRTS_C = MRTS_F$）時契約曲線為對角直線；當兩產業生產技術不同（要素密集度不同）時，契約曲線就會彎曲。</li>
+            <li><strong>如何判斷誰是勞動密集？</strong>從各自原點 $O_C$、$O_F$ 畫射線連到契約曲線上的最適點，<strong>射線斜率 $\frac{L}{K}$ 越陡</strong>，代表每單位資本搭配越多勞動。</li>
+            <li><strong>本題結論：</strong>成衣業射線較陡，屬於<strong>勞動密集產業</strong>；食品業射線較平緩，屬於<strong>資本密集產業</strong>。</li>
+          </ul>
+        </div>
+      </div>
+    </article>
+
+    <!-- 模組三：資本密集產業擴張與輝達搶地案例 -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">三、商品需求變動如何傳導至要素報酬？（食品業擴張 &amp; 輝達士林搶地）</h2>
+        <span class="presenter-pill">韋辰報告 ＆ 教授實例補充</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>傳導步驟</th>
+            <th>市場與經濟變數變化</th>
+            <th>邏輯與所得分配影響</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. 需求衝擊</strong></td>
+            <td>食品業（資本密集）需求增加、成衣業縮減</td>
+            <td>均衡點沿契約曲線由 <strong>A 點</strong>（例：成衣 $K_C=80, L_C=60$）移往 <strong>B 點</strong>（成衣 $K_C=40, L_C=40$），資源由成衣流向食品。</td>
+          </tr>
+          <tr>
+            <td><strong>2. 要素相對價格</strong></td>
+            <td>資本變貴（$r \uparrow$）、勞動相對變便宜（$w \downarrow$）</td>
+            <td>食品業較依賴資本，擴張後引發市場搶資本；資本競爭加劇推升租金 $r$，使廠商改用便宜勞動替代資本。</td>
+          </tr>
+          <tr>
+            <td><strong>3. 勞動資本比 $L/K$</strong></td>
+            <td><strong>兩個產業</strong>的 $\dfrac{L}{K}$ 同時上升（射線變陡）</td>
+            <td>雖然全社會總 $\bar{L}/\bar{K}$ 固定不變，但因為資本變貴、勞動變便宜，成衣與食品兩產業都會同時提高每單位資本搭配的勞動量。</td>
+          </tr>
+          <tr>
+            <td><strong>4. 實質報酬購買力</strong></td>
+            <td>資本實質報酬 $\dfrac{r}{P} = MP_K \uparrow$；勞動 $\dfrac{w}{P} = MP_L \downarrow$</td>
+            <td>$L/K$ 上升使資本邊際產量提高、勞動邊際產量下降——一單位資本租金能買到更多食品與成衣，一單位工資能買到的則變少。</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="prof-callout">
+        <div class="prof-callout-title">🏢 池秉聰教授生活實例：輝達（NVIDIA）在士林搶地設總部</div>
+        <p style="margin:0.3rem 0 0;">
+          <strong>類比「資本密集產業擴張」：</strong>當輝達這類資本密集型科技大廠要在士林搶地蓋廠／總部時，土地與資本需求暴增，推升當地地價與資本成本（$r \uparrow$）。其他原本想在士林設點的中小企業發現搶不過輝達，只能退而求其次轉往較遠地區，並<strong>改用相對便宜的勞動人力來替代昂貴的資本／土地</strong>——這就完美解釋了為何單一資本密集產業擴張，最終會讓<strong>所有產業的 $L/K$ 都上升</strong>、資本所有者得利（$r \uparrow$）、勞動相對變便宜（$w \downarrow$）。
+        </p>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  碩士班個體經濟理論導讀課程數位教材｜整合 Desmos Graphing Calculator API 與 KaTeX 數學排版引擎
+</footer>
+
+<script>
+  const elt = document.getElementById('desmos-calculator');
+  const calculator = Desmos.GraphingCalculator(elt, {
+    expressions: true,
+    settingsMenu: true,
+    zoomButtons: true,
+    expressionsTopbar: true
+  });
+
+  const models = [
+    {
+      tag: "Section 8.2 基礎箱型圖",
+      title: "模型 1：200×100 箱型圖、透鏡改善區與對角契約線",
+      desc: "左下角 O_C 為成衣業，右上角 O_F 為食品業。當兩產業技術對稱時，所有等產量線切點會連成一條綠色對角線（柏拉圖集合）。",
+      formula: "$$\\bar{K} = 200, \\quad \\bar{L} = 100, \\quad L_C = 0.5 K_C$$",
+      hint: "💡 觀察重點：配置點 (150, 25) 代表成衣業拿走 150 資本與 25 勞動，食品業拿走剩餘的 50 資本與 75 勞動；此點不在對角線上，代表仍有柏拉圖改善空間。",
+      bounds: { left: -20, right: 225, bottom: -15, top: 118 },
+      expressions: [
+        { id: "b1", latex: "y = 0 \\{0 \\le x \\le 200\\}", color: "#0f172a", lineWidth: 2.5 },
+        { id: "b2", latex: "y = 100 \\{0 \\le x \\le 200\\}", color: "#0f172a", lineWidth: 2.5 },
+        { id: "b3", latex: "x = 0 \\{0 \\le y \\le 100\\}", color: "#0f172a", lineWidth: 2.5 },
+        { id: "b4", latex: "x = 200 \\{0 \\le y \\le 100\\}", color: "#0f172a", lineWidth: 2.5 },
+        { id: "cc", latex: "y = 0.5 x \\{0 \\le x \\le 200\\}", color: "#059669", lineWidth: 3.5 },
+        { id: "p0", latex: "(150, 25)", color: "#dc2626", showLabel: true, label: "無效率點 (150, 25)" },
+        { id: "oc", latex: "(0, 0)", color: "#1e3a8a", showLabel: true, label: "O_C (成衣)" },
+        { id: "of", latex: "(200, 100)", color: "#7c3aed", showLabel: true, label: "O_F (食品)" }
+      ]
+    },
+    {
+      tag: "Section 8.2 Exercise 8.1",
+      title: "模型 2：彎曲柏拉圖集合 y = 20x / (20 + x)",
+      desc: "社會總資源為 K=20、L=10。拖曳滑桿 x_0（成衣業資本），觀察紅點如何沿著向上拱起的彎曲契約曲線移動，以及藍線（成衣射線）恆比紫虛線（食品射線）更陡！",
+      formula: "$$\\frac{y}{2x} = \\frac{10-y}{20-x} \\implies y = \\frac{20x}{20+x}$$",
+      hint: "💡 操作提示：拖曳 x_0 滑桿從 2 到 18，任何位置成衣業的 L/K 射線斜率都高於食品業，驗證「成衣是勞動密集、食品是資本密集」。",
+      bounds: { left: -2.5, right: 23, bottom: -1.5, top: 12 },
+      expressions: [
+        { id: "x0", latex: "x_0 = 8", sliderBounds: { min: 1, max: 19, step: 0.5 } },
+        { id: "b1", latex: "y = 0 \\{0 \\le x \\le 20\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b2", latex: "y = 10 \\{0 \\le x \\le 20\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b3", latex: "x = 0 \\{0 \\le y \\le 10\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b4", latex: "x = 20 \\{0 \\le y \\le 10\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "curve", latex: "y = (20x)/(20+x) \\{0 \\le x \\le 20\\}", color: "#059669", lineWidth: 3.5 },
+        { id: "y0", latex: "y_0 = (20 x_0)/(20 + x_0)" },
+        { id: "rayC", latex: "y = (y_0 / x_0) x \\{0 \\le x \\le x_0\\}", color: "#2563eb", lineWidth: 2.2 },
+        { id: "rayF", latex: "y - 10 = ((y_0 - 10) / (x_0 - 20))(x - 20) \\{x_0 \\le x \\le 20\\}", color: "#7c3aed", lineStyle: Desmos.Styles.DASHED, lineWidth: 2.2 },
+        { id: "pt", latex: "(x_0, y_0)", color: "#dc2626", showLabel: true, label: "最適配置點" }
+      ]
+    },
+    {
+      tag: "Section 8.2 食品業擴張比較",
+      title: "模型 3：食品業擴張（從 A 點移至 B 點）與兩產業 L/K 同時上升",
+      desc: "模擬韋辰舉例的總資源 200×100：A 點成衣業 (K=80, L=60)，B 點食品業擴張後成衣業退至 (K=40, L=40)。直接比較從原點出發的射線斜率！",
+      formula: "$$\\text{A 點}: \\frac{L_C}{K_C}=\\frac{60}{80}=0.75 \\quad \\longrightarrow \\quad \\text{B 點}: \\frac{L_C}{K_C}=\\frac{40}{40}=1.00$$",
+      hint: "💡 觀察重點：從 A 點移到 B 點，藍色實線（成衣業 L/K）從 0.75 變陡成 1.00，代表資本變貴（r↑）、兩產業都改用更多勞動替代資本。",
+      bounds: { left: -20, right: 225, bottom: -15, top: 118 },
+      expressions: [
+        { id: "b1", latex: "y = 0 \\{0 \\le x \\le 200\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b2", latex: "y = 100 \\{0 \\le x \\le 200\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b3", latex: "x = 0 \\{0 \\le y \\le 100\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b4", latex: "x = 200 \\{0 \\le y \\le 100\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "rA", latex: "y = (60/80)x \\{0 \\le x \\le 80\\}", color: "#94a3b8", lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+        { id: "rB", latex: "y = (40/40)x \\{0 \\le x \\le 40\\}", color: "#2563eb", lineWidth: 3 },
+        { id: "rFA", latex: "y - 100 = ((60-100)/(80-200))(x - 200) \\{80 \\le x \\le 200\\}", color: "#cbd5e1", lineStyle: Desmos.Styles.DASHED, lineWidth: 2 },
+        { id: "rFB", latex: "y - 100 = ((40-100)/(40-200))(x - 200) \\{40 \\le x \\le 200\\}", color: "#7c3aed", lineWidth: 3 },
+        { id: "pA", latex: "(80, 60)", color: "#64748b", showLabel: true, label: "A (80, 60)" },
+        { id: "pB", latex: "(40, 40)", color: "#dc2626", showLabel: true, label: "B (40, 40)" }
+      ]
+    }
+  ];
+
+  let currentCodeText = "";
+
+  function switchModel(idx, btnEl) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+
+    const m = models[idx];
+    document.getElementById('model-tag').textContent = m.tag;
+    document.getElementById('model-title').textContent = m.title;
+    document.getElementById('model-desc').textContent = m.desc;
+    document.getElementById('model-formula').innerHTML = m.formula;
+    document.getElementById('model-hint').textContent = m.hint;
+
+    currentCodeText = m.expressions.map(e => e.latex).join('\n');
+    document.getElementById('model-code').textContent = currentCodeText;
+
+    calculator.setBlank();
+    calculator.setMathBounds(m.bounds);
+    m.expressions.forEach(exp => calculator.setExpression(exp));
+
+    if (window.renderMathInElement) {
+      renderMathInElement(document.querySelector('.lab-sidebar'), {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ]
+      });
+    }
+  }
+
+  function copyEquations() {
+    navigator.clipboard.writeText(currentCodeText).then(() => {
+      alert('已複製本模型所有 Desmos 方程式！可直接貼入 Desmos 網頁左側算式欄。');
+    });
+  }
+
+  function downloadHTML() {
+    const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "microeconomics_ch8_2_desmos.html";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  switchModel(0, document.querySelector('.tab-btn'));
+</script>
+</body>
+</html>
