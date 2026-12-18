@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>碩士班個體經濟理論導讀｜第8章（8.3）一般均衡理論應用：租稅歸屬與國際貿易 Desmos 互動教材</title>
+  <!-- KaTeX 數學公式排版 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <!-- Desmos API -->
+  <script src="https://www.desmos.com/api/v1.9/calculator.js?apiKey=dcb31709b452b1cf9dc26972add0fda6"></script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --primary: #1e3a8a;
+      --primary-light: #eff6ff;
+      --accent: #0f766e;
+      --accent-light: #f0fdfa;
+      --amber: #b45309;
+      --amber-light: #fffbeb;
+      --purple: #6d28d9;
+      --purple-light: #f5f3ff;
+      --rose: #be123c;
+      --rose-light: #fff1f2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #0f766e 100%);
+      color: #fff;
+      padding: 2.2rem 1.5rem;
+      border-bottom: 4px solid #38bdf8;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-bottom: 0.6rem;
+    }
+    h1 {
+      margin: 0.2rem 0 0.5rem;
+      font-size: 1.85rem;
+      letter-spacing: 0.02em;
+    }
+    .subtitle {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+    .action-btns {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-light { background: #ffffff; color: #0f172a; }
+    .btn-light:hover { background: #e2e8f0; }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Desmos Lab */
+    .lab-section {
+      margin: 2rem auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .lab-header {
+      background: #0f172a;
+      color: #fff;
+      padding: 1.1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+    }
+    .lab-header h2 { margin: 0; font-size: 1.2rem; }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      padding: 0.5rem 0.75rem 0;
+      gap: 0.4rem;
+    }
+    .tab-btn {
+      padding: 0.65rem 1rem;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 10px 10px 0 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--primary); background: rgba(255,255,255,0.6); }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      border-color: var(--border);
+    }
+    .lab-body {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      min-height: 540px;
+    }
+    @media (max-width: 960px) { .lab-body { grid-template-columns: 1fr; } }
+    #desmos-calculator {
+      width: 100%;
+      height: 560px;
+      border-right: 1px solid var(--border);
+    }
+    .lab-sidebar {
+      padding: 1.35rem;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .model-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+    .lab-sidebar h3 { margin: 0.2rem 0 0.6rem; font-size: 1.15rem; color: #0f172a; }
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.92rem;
+      margin: 0.6rem 0;
+    }
+    .hint-box {
+      background: var(--amber-light);
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 0.8rem 0.95rem;
+      font-size: 0.9rem;
+      color: #78350f;
+    }
+    .copy-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+
+    /* Cards */
+    .section-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.6rem;
+      margin: 2rem auto 3rem;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      padding: 1.6rem 1.8rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 0.8rem;
+      margin-bottom: 1.2rem;
+      gap: 0.5rem;
+    }
+    .card-title { margin: 0; font-size: 1.3rem; color: var(--primary); }
+    .presenter-pill {
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #99f6e4;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+    .math-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+    }
+    .math-panel h4 { margin: 0 0 0.5rem; color: #0f172a; font-size: 1.02rem; }
+    .prof-callout {
+      margin-top: 1.2rem;
+      background: linear-gradient(to right, #fffbeb, #fef3c7);
+      border-left: 5px solid #d97706;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+    .prof-callout-title {
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 0.35rem;
+    }
+    .flow-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      margin: 0.8rem 0;
+    }
+    .flow-pill {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .flow-arrow { color: var(--accent); font-weight: 800; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.8rem 0;
+      font-size: 0.94rem;
+    }
+    th, td { border: 1px solid var(--border); padding: 0.65rem 0.85rem; text-align: left; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 700; }
+    footer {
+      text-align: center;
+      padding: 1.8rem 1rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+    @media print {
+      .action-btns, .tabs, .copy-box { display: none !important; }
+      .lab-body { grid-template-columns: 1fr; }
+      #desmos-calculator { height: 400px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <span class="badge">碩士班個體經濟理論導讀｜John P. Burkett《Microeconomics》Chapter 8</span>
+        <h1>第8章（8.3）一般均衡理論應用：租稅歸屬、國際貿易與所得分配</h1>
+        <p class="subtitle">報告人：紹培｜涵蓋 8.3.1 哈伯格租稅歸屬、8.3.2 國際貿易 Stolper-Samuelson 定理、Ex 8.2 槍砲與奶油，以及美國關稅與 AI 衝擊思辨</p>
+      </div>
+      <div class="action-btns">
+        <button class="btn btn-light" onclick="downloadHTML()">⬇ 下載獨立 HTML 教材</button>
+        <button class="btn btn-outline" onclick="window.print()">🖨 列印 / 存成 PDF</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- Desmos 互動繪圖實驗室 -->
+  <section class="lab-section">
+    <div class="lab-header">
+      <h2>📐 Desmos 一般均衡政策衝擊模擬實驗室（拖曳滑桿觀察 L/K 與實質報酬變化）</h2>
+      <span style="font-size:0.85rem; color:#94a3b8;">點擊下方分頁切換三個課堂應用模型</span>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchModel(0, this)">模型 1｜8.3.1 奢侈品稅：勞力密集收縮與 L/K 上升</button>
+      <button class="tab-btn" onclick="switchModel(1, this)">模型 2｜8.3.2 美國對進口成衣課稅：L/K 下降與工資上升</button>
+      <button class="tab-btn" onclick="switchModel(2, this)">模型 3｜Ex 8.2 槍砲與奶油：軍費擴張與資本租金飆升</button>
+    </div>
+
+    <div class="lab-body">
+      <div id="desmos-calculator"></div>
+      <div class="lab-sidebar">
+        <div>
+          <span class="model-tag" id="model-tag">Section 8.3.1 公共財政</span>
+          <h3 id="model-title">奢侈品稅如何壓低勞工實質工資？</h3>
+          <p id="model-desc" style="font-size:0.93rem; color:#334155; margin:0.4rem 0;"></p>
+          <div class="formula-box" id="model-formula"></div>
+          <div class="hint-box" id="model-hint"></div>
+        </div>
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+            <span style="font-size:0.82rem; font-weight:700; color:#475569;">📋 Desmos 方程式清單</span>
+            <button class="btn" style="padding:0.25rem 0.6rem; font-size:0.78rem; background:#e2e8f0; color:#0f172a;" onclick="copyEquations()">複製算式</button>
+          </div>
+          <div class="copy-box" id="model-code"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 課程核心內容 -->
+  <div class="section-grid">
+
+    <!-- 模組一：8.3.1 公共財政與租稅歸屬 -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">一、8.3.1 公共財政與哈伯格（Harberger）租稅歸屬分析</h2>
+        <span class="presenter-pill">報告人：劭培｜Section 8.3.1</span>
+      </div>
+      <p><strong>租稅歸屬（Tax Incidence）</strong>研究一筆稅負最終由誰承擔、負擔多少。自 <strong>Arnold Harberger（1959, 1962）</strong> 將一般均衡理論引入公共財政後，經濟學家發現：即使一個人沒有購買被課稅的商品，仍可能透過<strong>要素價格（薪資與資本租金）變動</strong>而承擔部分稅負。</p>
+
+      <div class="flow-row">
+        <span class="flow-pill">課徵奢侈品稅（必需品免稅）</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-pill">奢侈品產業（勞力密集）收縮</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-pill">必需品產業（資本密集）擴張</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-pill">釋出勞工過多、設備不足</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-pill">兩產業 $L/K \uparrow$、$w/P \downarrow$、$r/P \uparrow$</span>
+      </div>
+
+      <p style="margin:0.6rem 0 0;"><strong>政策反諷：</strong>政府原本想透過「奢侈品稅」讓富人多繳稅，結果卻因為奢侈品是勞力密集產業，收縮後迫使勞工競爭加劇、工資下跌、資本租金上漲，<strong>所得反而從勞工轉向資本所有者</strong>。</p>
+
+      <div class="prof-callout">
+        <div class="prof-callout-title">⌚ 池秉聰教授補充：為何「奢侈品」真的是勞力密集產業？</div>
+        <p style="margin:0.3rem 0 0;">
+          想一想生活中的頂級奢侈品：<strong>手工精品包包</strong>（大量人工縫製）、<strong>高階珠寶</strong>（精緻鑲工）、<strong>勞力士手錶</strong>（精密組裝，連名字都叫「勞力」士！）、以及<strong>勞斯萊斯／藍寶堅尼／賓利</strong>等超跑豪車——它們的共同特徵都是小批量生產、高度仰賴<strong>純手工技藝（大量勞動搭配相對少量資本）</strong>。
+        </p>
+      </div>
+    </article>
+
+    <!-- 模組二：8.3.2 國際貿易 Stolper-Samuelson 定理 -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">二、8.3.2 國際貿易：Stolper-Samuelson 定理與美國成衣關稅</h2>
+        <span class="presenter-pill">報告人：劭培｜Section 8.3.2</span>
+      </div>
+      <div class="math-panel" style="margin-bottom:1.1rem;">
+        <h4>Stolper-Samuelson 定理（史托普－薩謬爾森定理）</h4>
+        <p style="margin:0.3rem 0 0;">當某一種商品的<strong>相對價格上升</strong>時，生產該商品所<strong>密集使用的生產要素</strong>之實質報酬會<strong>上升</strong>，而另一種要素的實質報酬則會<strong>下降</strong>（無論用哪一種商品衡量購買力，方向皆相同）：
+          $$MP_L = \frac{w}{P}, \qquad MP_K = \frac{r}{P}$$
+        </p>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>情境對照（美國：成衣業＝勞力密集，食物業＝資本密集）</th>
+            <th>產業擴張／收縮</th>
+            <th>兩產業 $L/K$ 變化</th>
+            <th>實質工資 $w/P$</th>
+            <th>實質租金 $r/P$</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>對進口成衣課徵關稅</strong>（成衣相對變貴）</td>
+            <td>成衣業擴張、食物業收縮</td>
+            <td><strong>下降（$\downarrow$）</strong><br/><small>（人均設備變多）</small></td>
+            <td><strong style="color:#059669;">上升（$\uparrow$）</strong><br/><small>（買更多衣服與食物）</small></td>
+            <td><strong style="color:#dc2626;">下降（$\downarrow$）</strong></td>
+          </tr>
+          <tr>
+            <td><strong>取消成衣關稅 / 自由貿易（如 NAFTA）</strong></td>
+            <td>食物業擴張、成衣業收縮</td>
+            <td><strong>上升（$\uparrow$）</strong><br/><small>（每台設備擠更多勞工）</small></td>
+            <td><strong style="color:#dc2626;">下降（$\downarrow$）</strong><br/><small>（解釋美國工會反對原因）</small></td>
+            <td><strong style="color:#059669;">上升（$\uparrow$）</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.9rem; color:#475569; margin-bottom:0;"><strong>其他一般均衡應用文獻：</strong>包含經濟成長（Johnson）、市場不完善與技術進步及貨幣問題（Uzawa/Gordon 等）、能源價格上漲與對外投資、熟練與非熟練勞工薪資差距、價格管制，以及多市場數值均衡求解。</p>
+    </article>
+
+    <!-- 模組三：Exercise 8.2 槍砲與奶油 & 教授延伸思辨 -->
+    <article class="card">
+      <div class="card-header">
+        <h2 class="card-title">三、Exercise 8.2 槍砲與奶油（Guns vs. Butter）暨關稅與 AI 思辨</h2>
+        <span class="presenter-pill">報告人：劭培｜Exercise 8.2</span>
+      </div>
+      <div class="two-col">
+        <div class="math-panel">
+          <h4>題目設定與軍費擴張傳導結果</h4>
+          <p>社會生產<strong>槍砲（資本密集）</strong>與<strong>奶油（勞力密集）</strong>。若政府<strong>增加軍事支出</strong>：</p>
+          <ol style="padding-left:1.2rem; margin:0.4rem 0;">
+            <li>槍砲業擴張、奶油業收縮；奶油業釋出的設備不足以供應槍砲業，而釋出的勞工卻超過需求。</li>
+            <li>資本租金 $r$ 相對工資 $w$ 上升（$w/r \downarrow$）。</li>
+            <li>兩產業皆以便宜勞動替代昂貴資本，導致<strong>兩產業的 $L/K$ 同時上升</strong>。</li>
+            <li><strong>實質報酬結論：</strong>資本邊際產量 $MP_K \uparrow \implies$ <strong>實質資本租金上升（$r/P_G \uparrow,\; r/P_B \uparrow$）</strong>；勞動邊際產量 $MP_L \downarrow \implies$ <strong>實質工資下降（$w/P_G \downarrow,\; w/P_B \downarrow$）</strong>。</li>
+          </ol>
+        </div>
+        <div class="prof-callout" style="margin-top:0;">
+          <div class="prof-callout-title">🌍 池秉聰教授課後延伸思考：美國關稅戰與 AI 衝擊</div>
+          <p style="margin:0.35rem 0 0;">
+            <strong>1. 讀懂美國關稅戰的邏輯：</strong>學完 8.3 節後，去看美國究竟「對哪些產業課徵高關稅」——被保護而擴張的產業，背後密集使用的生產要素（例如特定製造業勞工或高階資本）就是政策想拉抬所得報酬的對象！<br/>
+            <strong>2. AI 的出現：</strong>如同大型技術進步與資本擴張衝擊，AI 會重塑跨產業的資本與勞動配置比例，建議同學課後用一般均衡框架推演它對不同技能勞工與資本報酬的長期影響。
+          </p>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  碩士班個體經濟理論導讀課程數位教材｜整合 Desmos Graphing Calculator API 與 KaTeX 數學排版引擎
+</footer>
+
+<script>
+  const elt = document.getElementById('desmos-calculator');
+  const calculator = Desmos.GraphingCalculator(elt, {
+    expressions: true,
+    settingsMenu: true,
+    zoomButtons: true,
+    expressionsTopbar: true
+  });
+
+  const models = [
+    {
+      tag: "Section 8.3.1 哈伯格租稅歸屬",
+      title: "模型 1：奢侈品稅（勞力密集收縮 → L/K 上升）",
+      desc: "橫軸為奢侈品（勞力密集）資本 K_L，縱軸為勞動 L_L。拖曳政策滑桿 t（稅率強度），觀察配置點沿彎曲契約曲線往左下收縮，且兩產業射線（L/K）同時變陡（w/P 下降、r/P 上升）！",
+      formula: "$$L_L = \\frac{20 K_L}{20 + K_L}, \\quad t \\uparrow \\implies \\text{奢侈品收縮} \\implies \\frac{L}{K} \\uparrow$$",
+      hint: "💡 操作提示：把滑桿 t 從 0 往右拉（加稅），藍線（奢侈品）與紫虛線（必需品）的斜率都會變陡，代表勞工變便宜、資本租金上漲。",
+      bounds: { left: -2.5, right: 23, bottom: -1.5, top: 12 },
+      expressions: [
+        { id: "t", latex: "t = 4", sliderBounds: { min: 0, max: 7, step: 0.5 } },
+        { id: "b1", latex: "y = 0 \\{0 \\le x \\le 20\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b2", latex: "y = 10 \\{0 \\le x \\le 20\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b3", latex: "x = 0 \\{0 \\le y \\le 10\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b4", latex: "x = 20 \\{0 \\le y \\le 10\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "cc", latex: "y = (20x)/(20+x) \\{0 \\le x \\le 20\\}", color: "#059669", lineWidth: 3 },
+        { id: "x1", latex: "x_1 = 10 - t" },
+        { id: "y1", latex: "y_1 = (20 x_1)/(20 + x_1)" },
+        { id: "rayL", latex: "y = (y_1/x_1)x \\{0 \\le x \\le x_1\\}", color: "#2563eb", lineWidth: 2.5 },
+        { id: "rayN", latex: "y - 10 = ((y_1-10)/(x_1-20))(x-20) \\{x_1 \\le x \\le 20\\}", color: "#7c3aed", lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+        { id: "pt", latex: "(x_1, y_1)", color: "#dc2626", showLabel: true, label: "課稅後均衡" }
+      ]
+    },
+    {
+      tag: "Section 8.3.2 國際貿易關稅",
+      title: "模型 2：美國對進口成衣課稅（成衣擴張 → L/K 下降）",
+      desc: "左下為成衣業（勞力密集），右上為食物業（資本密集）。向右拖曳關稅滑桿 τ（保護成衣業），觀察均衡點往右上擴張，兩產業射線（L/K）同時變平緩（人均設備變多 → w/P 上升、r/P 下降）！",
+      formula: "$$\\tau \\uparrow \\implies \\text{成衣業擴張} \\implies \\frac{L}{K} \\downarrow \\implies \\frac{w}{P} \\uparrow,\\; \\frac{r}{P} \\downarrow$$",
+      hint: "💡 操作提示：把關稅滑桿 τ 從 0 往右拉，藍色成衣射線與紫色食物射線都變平緩，這就是 Stolper-Samuelson 定理的幾何證明。",
+      bounds: { left: -2.5, right: 23, bottom: -1.5, top: 12 },
+      expressions: [
+        { id: "tau", latex: "\\tau = 5", sliderBounds: { min: 0, max: 9, step: 0.5 } },
+        { id: "b1", latex: "y = 0 \\{0 \\le x \\le 20\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b2", latex: "y = 10 \\{0 \\le x \\le 20\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b3", latex: "x = 0 \\{0 \\le y \\le 10\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b4", latex: "x = 20 \\{0 \\le y \\le 10\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "cc", latex: "y = (20x)/(20+x) \\{0 \\le x \\le 20\\}", color: "#059669", lineWidth: 3 },
+        { id: "x1", latex: "x_1 = 8 + \\tau" },
+        { id: "y1", latex: "y_1 = (20 x_1)/(20 + x_1)" },
+        { id: "rayC", latex: "y = (y_1/x_1)x \\{0 \\le x \\le x_1\\}", color: "#2563eb", lineWidth: 2.5 },
+        { id: "rayF", latex: "y - 10 = ((y_1-10)/(x_1-20))(x-20) \\{x_1 \\le x \\le 20\\}", color: "#7c3aed", lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+        { id: "pt", latex: "(x_1, y_1)", color: "#059669", showLabel: true, label: "關稅後均衡" }
+      ]
+    },
+    {
+      tag: "Exercise 8.2 槍砲與奶油",
+      title: "模型 3：軍事支出增加（槍砲擴張 → 資本租金 r/P 上升）",
+      desc: "左下為奶油業（勞力密集），右上為槍砲業（資本密集）。拖曳軍費滑桿 g 往右增加，奶油業向左下方收縮、槍砲業大幅擴張，兩產業 L/K 皆上升，實質工資 w/P 下降、實質資本租金 r/P 上升。",
+      formula: "$$g \\uparrow \\implies \\text{槍砲業擴張} \\implies \\frac{L}{K} \\uparrow \\implies \\frac{r}{P} \\uparrow,\\; \\frac{w}{P} \\downarrow$$",
+      hint: "💡 觀察重點：即使沒有國際貿易，國內財政支出偏向資本密集的軍工業，也會產生與關稅相同的要素所得重分配效果。",
+      bounds: { left: -2.5, right: 23, bottom: -1.5, top: 12 },
+      expressions: [
+        { id: "g", latex: "g = 4", sliderBounds: { min: 0, max: 8, step: 0.5 } },
+        { id: "b1", latex: "y = 0 \\{0 \\le x \\le 20\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b2", latex: "y = 10 \\{0 \\le x \\le 20\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b3", latex: "x = 0 \\{0 \\le y \\le 10\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "b4", latex: "x = 20 \\{0 \\le y \\le 10\\}", color: "#0f172a", lineWidth: 2 },
+        { id: "cc", latex: "y = (20x)/(20+x) \\{0 \\le x \\le 20\\}", color: "#059669", lineWidth: 3 },
+        { id: "x1", latex: "x_1 = 12 - g" },
+        { id: "y1", latex: "y_1 = (20 x_1)/(20 + x_1)" },
+        { id: "rayB", latex: "y = (y_1/x_1)x \\{0 \\le x \\le x_1\\}", color: "#ea580c", lineWidth: 2.5 },
+        { id: "rayG", latex: "y - 10 = ((y_1-10)/(x_1-20))(x-20) \\{x_1 \\le x \\le 20\\}", color: "#be123c", lineStyle: Desmos.Styles.DASHED, lineWidth: 2.5 },
+        { id: "pt", latex: "(x_1, y_1)", color: "#be123c", showLabel: true, label: "軍費擴張後均衡" }
+      ]
+    }
+  ];
+
+  let currentCodeText = "";
+
+  function switchModel(idx, btnEl) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+
+    const m = models[idx];
+    document.getElementById('model-tag').textContent = m.tag;
+    document.getElementById('model-title').textContent = m.title;
+    document.getElementById('model-desc').textContent = m.desc;
+    document.getElementById('model-formula').innerHTML = m.formula;
+    document.getElementById('model-hint').textContent = m.hint;
+
+    currentCodeText = m.expressions.map(e => e.latex).join('\n');
+    document.getElementById('model-code').textContent = currentCodeText;
+
+    calculator.setBlank();
+    calculator.setMathBounds(m.bounds);
+    m.expressions.forEach(exp => calculator.setExpression(exp));
+
+    if (window.renderMathInElement) {
+      renderMathInElement(document.querySelector('.lab-sidebar'), {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false }
+        ]
+      });
+    }
+  }
+
+  function copyEquations() {
+    navigator.clipboard.writeText(currentCodeText).then(() => {
+      alert('已複製本模型所有 Desmos 方程式！可直接貼入 Desmos 網頁左側算式欄。');
+    });
+  }
+
+  function downloadHTML() {
+    const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "microeconomics_ch8_3_desmos.html";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  switchModel(0, document.querySelector('.tab-btn'));
+</script>
+</body>
+</html>
