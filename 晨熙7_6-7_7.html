@@ -542,7 +542,7 @@
       hint: "💡 觀察重點：五個角點為 (40,0)、(50,0)、(50,50)、(40,60)、(10,60)，最適解必出現在角點上。",
       bounds: { left: -8, right: 75, bottom: -8, top: 85 },
       expressions: [
-        { id: "r1", latex: "0 \\le y \\le 60 \\{x \\le 50\\} \\{y \\le 100 - x\\} \\{y \\ge 80 - 2x\\}", color: "#ea580c" },
+        { id: "r1", latex: "\\max(0, 80 - 2x) \\le y \\le \\min(60, 100 - x) \\{0 \\le x \\le 50\\}", color: "#ea580c" },
         { id: "l1", latex: "x = 50 \\{0 \\le y \\le 80\\}", color: "#2563eb", lineWidth: 2 },
         { id: "l2", latex: "y = 60 \\{0 \\le x \\le 70\\}", color: "#059669", lineWidth: 2 },
         { id: "l3", latex: "y = 100 - x \\{0 \\le x \\le 100\\}", color: "#dc2626", lineWidth: 2 },
