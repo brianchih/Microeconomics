@@ -563,7 +563,7 @@
       bounds: { left: -8, right: 75, bottom: -8, top: 85 },
       expressions: [
         { id: "W0", latex: "W_0 = 65", sliderBounds: { min: 40, max: 75, step: 1 } },
-        { id: "r1", latex: "0 \\le y \\le 60 \\{x \\le 50\\} \\{y \\le 100 - x\\} \\{y \\ge 80 - 2x\\}", color: "#fed7aa" },
+        { id: "r1", latex: "\\max(0, 80 - 2x) \\le y \\le \\min(60, 100 - x) \\{0 \\le x \\le 50\\}", color: "#fed7aa" },
         { id: "iso", latex: "y = 2x + 160 - 4W_0", color: "#dc2626", lineWidth: 3.5 },
         { id: "opt", latex: "(50, 0)", color: "#dc2626", showLabel: true, label: "唯一極大角點 (50,0), W=65" }
       ]
